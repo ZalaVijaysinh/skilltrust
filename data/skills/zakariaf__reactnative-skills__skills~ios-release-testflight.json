@@ -4,7 +4,7 @@
   "repo": "ReactNative-Skills",
   "path": "skills/ios-release-testflight",
   "name": "ios-release-testflight",
-  "description": "",
+  "description": "Ships iOS builds to TestFlight: API-key signing, archive, export, store gate on the .ipa, upload, VALID wait, build numbers. Use when releasing, signing or uploading an iOS build, or an upload fails. Not for eas.json (eas-build-and-submit).",
   "stars": 14,
   "category": "coding",
   "commit": "41a0e66d4d09de5b46e6537f59a97c7192473486",
@@ -12,10 +12,115 @@
   "repoCreatedAt": "2026-10-17T15:43:18Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": true,
-  "scannedAt": "2026-11-23T11:25:12.649Z",
+  "incomplete": false,
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/ios-release-testflight/SKILL.md",
+        "line": 41,
+        "excerpt": "Add the build-number lines to `app.config.ts` ([examples/app-config-version.ts](examples/app-config-version.ts)) and `\"release:ios\": \"node scripts/release/relea",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "browser-secrets",
+        "file": "skills/ios-release-testflight/examples/release-messages.md",
+        "line": 44,
+        "excerpt": "Needed: Unlock the login keychain on the Mac (security unlock-keychain ~/Library/Keychains/login.keychain-db in Terminal), or start the run from the logged-in d",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/ios-release-testflight/references/eas-lane-and-android.md",
+        "line": 21,
+        "excerpt": "curl -fsSL -o build/ios-release/export/app.ipa \"<the record's artifacts.applicationArchiveUrl>\"",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "browser-secrets",
+        "file": "skills/ios-release-testflight/references/failure-playbook.md",
+        "line": 16,
+        "excerpt": "| `errSecInternalComponent` from `codesign` during the archive | login keychain locked (SSH or non-GUI session) | **Stop** (unlock the keychain). The developer ",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/ios-release-testflight/references/failure-playbook.md",
+        "line": 33,
+        "excerpt": "| `react-native-skia: Skia prebuilt binaries not found` during `pod install` | the package's postinstall never ran (install scripts not allowed, or `node_module",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "browser-secrets",
+        "file": "skills/ios-release-testflight/references/release-pipeline.md",
+        "line": 55,
+        "excerpt": "- The login keychain is unlocked: `security show-keychain-info ~/Library/Keychains/login.keychain-db` exits 0.",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/ios-release-testflight/references/release-pipeline.md",
+        "line": 56,
+        "excerpt": "- `npx expo config --json --type public` with this run's environment resolves name, version and `ios.bundleIdentifier`, and the bundle id is the variant's own (",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/ios-release-testflight/references/release-pipeline.md",
+        "line": 77,
+        "excerpt": "npx expo prebuild --platform ios --clean     # ios/ is generated (Continuous Native Generation)",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/ios-release-testflight/references/release-pipeline.md",
+        "line": 219,
+        "excerpt": "npx expo prebuild --platform ios --clean",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "browser-secrets",
+        "file": "skills/ios-release-testflight/references/signing-and-keys.md",
+        "line": 71,
+        "excerpt": "The archive runs `codesign` with a key in the login keychain, which must be unlocked: normal in the developer's logged-in desktop session, **not** in an SSH ses",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "browser-secrets",
+        "file": "skills/ios-release-testflight/references/signing-and-keys.md",
+        "line": 73,
+        "excerpt": "- `errSecInternalComponent` from `codesign` means the keychain is locked. Stop; the developer runs `security unlock-keychain ~/Library/Keychains/login.keychain-",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/scripts/check-lib.mjs",
+        "line": 67,
+        "excerpt": "import { spawnSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/scripts/check-lib.mjs",
+        "line": 1950,
+        "excerpt": "const result = spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024 });",
+        "disclosed": false,
+        "automatic": false
+      },
       {
         "ruleId": "shell",
         "file": "skills/ios-release-testflight/scripts/check-store-artifact.mjs",
@@ -34,6 +139,22 @@
       },
       {
         "ruleId": "shell",
+        "file": "skills/ios-release-testflight/scripts/lib/artifact-rules.mjs",
+        "line": 14,
+        "excerpt": "import { spawnSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/scripts/lib/artifact-rules.mjs",
+        "line": 68,
+        "excerpt": "const result = spawnSync('codesign', ['-d', '--entitlements', '-', '--xml', ctx.app], { encoding: 'utf8' });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
         "file": "skills/ios-release-testflight/scripts/selftest.mjs",
         "line": 7,
         "excerpt": "import { spawnSync } from 'node:child_process';",
@@ -47,16 +168,132 @@
         "excerpt": "const zip = spawnSync('zip', ['-qr', words[ipaAt + 1], 'Payload'], { cwd: dir });",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/ios-release-testflight/templates/scripts/asc/asc-client.ts",
+        "line": 45,
+        "excerpt": "const response = await fetch(`${ASC_BASE_URL}${request.path}`, {",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/ios/toolchain.ts",
+        "line": 6,
+        "excerpt": "import { execFileSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/ios/toolchain.ts",
+        "line": 65,
+        "excerpt": "return execFileSync(",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/ios/toolchain.ts",
+        "line": 85,
+        "excerpt": "execFileSync('xcodebuild', ['-version'], { encoding: 'utf8', env }),",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/release/artifact-facts.ts",
+        "line": 7,
+        "excerpt": "import { execFileSync, spawnSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/release/artifact-facts.ts",
+        "line": 17,
+        "excerpt": "const json = execFileSync('plutil', ['-convert', 'json', '-o', '-', path], { encoding: 'utf8' });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/release/artifact-facts.ts",
+        "line": 40,
+        "excerpt": "const result = spawnSync('codesign', ['-d', '--entitlements', '-', '--xml', appDir], {",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/release/release-build.ts",
+        "line": 4,
+        "excerpt": "import { execFileSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/release/release-build.ts",
+        "line": 74,
+        "excerpt": "execFileSync('unzip', ['-q', ipa, '-d', unpacked]);",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "browser-secrets",
+        "file": "skills/ios-release-testflight/templates/scripts/release/release-failures.ts",
+        "line": 44,
+        "excerpt": "'Unlock the login keychain on the Mac (security unlock-keychain ~/Library/Keychains/login.keychain-db in Terminal), or start the run from the logged-in desktop.",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/release/release-preflight.ts",
+        "line": 5,
+        "excerpt": "import { spawnSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/release/release-preflight.ts",
+        "line": 57,
+        "excerpt": "const run = spawnSync('node', [REVIEW_SHEET, '--release'], { encoding: 'utf8' });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/release/release-preflight.ts",
+        "line": 114,
+        "excerpt": "if (spawnSync('security', ['show-keychain-info', keychain]).status !== 0) {",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/ios-release-testflight/templates/scripts/release/release-steps.ts",
+        "line": 5,
+        "excerpt": "import { execFileSync, spawnSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 4
+      "downloads-code": 5,
+      "browser-secrets": 6,
+      "network": 2,
+      "shell": 31
     },
-    "score": 95,
-    "band": "low",
+    "score": 64,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 11,
-    "filesSkipped": 78
+    "filesScanned": 89,
+    "filesSkipped": 0
   },
   "history": [
     {

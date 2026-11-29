@@ -4,18 +4,58 @@
   "repo": "claude-mods",
   "path": "skills/fleet-ops",
   "name": "fleet-ops",
-  "description": "",
-  "stars": 84,
+  "description": "Landing discipline for parallel work: sequential test-gated landing queue, pre-land scrub, auto-rebase of in-flight lanes, fleet status, one-shot revert, post-wave sweep. Native primitives spawn; fleet-ops lands and cleans up. Triggers: landing queue, land branches, merge queue, test gate, fleet status, land agent-team/background-agent branches, clean up after a wave, stale worktrees, archive finished sessions.",
+  "stars": 86,
   "category": "coding",
   "commit": "25a03abe26f6c595243a81104e831ab8c597bdbf",
-  "contentHash": "5640b81cf886f7d1da9d294e277ec585e48684af973437e23f15e0dce6ca5bc9",
+  "contentHash": "62b876d022801a84a60210bb373105fa4f95b088d3b7bd98a6a7bc900fd4db09",
   "repoCreatedAt": "2025-11-27T03:02:32Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": true,
-  "scannedAt": "2026-11-25T11:49:36.262Z",
+  "incomplete": false,
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
+      {
+        "ruleId": "shell",
+        "file": "skills/fleet-ops/SKILL.md",
+        "line": 99,
+        "excerpt": "bash .claude/fleet/signal.sh READY <test-log> <exit-code>   # refuses dirty trees and failing runs",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/fleet-ops/references/session-prompt.md",
+        "line": 136,
+        "excerpt": "| Node (jest) | `npx jest src/X 2>&1 \\| tee tests/test_X.log` |",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/fleet-ops/tests/queue.sh",
+        "line": 282,
+        "excerpt": "bash -c 'sleep 15; :' fleet-holder & hpid=$!",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/fleet-ops/tests/run.sh",
+        "line": 598,
+        "excerpt": "bash -c 'trap \"\" TERM; exec sleep 60' & WEDGED=$!",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/fleet-ops/tests/run.sh",
+        "line": 647,
+        "excerpt": "dead_pid(){ bash -c 'exit 0' & local p=$!; wait \"$p\" 2>/dev/null; echo \"$p\"; }",
+        "disclosed": true,
+        "automatic": false
+      },
       {
         "ruleId": "reads-secrets",
         "file": "tests/hooks.sh",
@@ -284,7 +324,7 @@
         "file": "hooks/README.md",
         "line": 257,
         "excerpt": "(`bash -c \"WORKTREE_ROOT=<root> exec bash <your-home>/.claude/hooks/worktree-create.sh\"`),",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -292,7 +332,7 @@
         "file": "hooks/README.md",
         "line": 331,
         "excerpt": "\"os.system(\"",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -300,7 +340,7 @@
         "file": "hooks/README.md",
         "line": 332,
         "excerpt": "\"subprocess.call.*shell=True\"",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -316,7 +356,7 @@
         "file": "hooks/README.md",
         "line": 503,
         "excerpt": "| `os.system(`, `subprocess.call.*shell=True` | Command injection |",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -340,7 +380,7 @@
         "file": "hooks/hooks.json",
         "line": 9,
         "excerpt": "\"command\": \"bash \\\"${CLAUDE_PLUGIN_ROOT}/hooks/pre-write-peer-guard.sh\\\"\",",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -348,7 +388,7 @@
         "file": "hooks/hooks.json",
         "line": 19,
         "excerpt": "\"command\": \"bash \\\"${CLAUDE_PLUGIN_ROOT}/hooks/pre-install-scan.sh\\\"\",",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -356,7 +396,7 @@
         "file": "hooks/hooks.json",
         "line": 24,
         "excerpt": "\"command\": \"bash \\\"${CLAUDE_PLUGIN_ROOT}/hooks/worktree-guard.sh\\\"\",",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -364,7 +404,7 @@
         "file": "hooks/hooks.json",
         "line": 34,
         "excerpt": "\"command\": \"bash \\\"${CLAUDE_PLUGIN_ROOT}/hooks/pre-tls-verify-ask.sh\\\"\",",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -372,7 +412,7 @@
         "file": "hooks/hooks.json",
         "line": 46,
         "excerpt": "\"command\": \"bash \\\"${CLAUDE_PLUGIN_ROOT}/hooks/manifest-dep-scan.sh\\\"\",",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -380,7 +420,7 @@
         "file": "hooks/hooks.json",
         "line": 51,
         "excerpt": "\"command\": \"bash \\\"${CLAUDE_PLUGIN_ROOT}/hooks/session-touched-ledger.sh\\\"\",",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -388,7 +428,7 @@
         "file": "hooks/hooks.json",
         "line": 56,
         "excerpt": "\"command\": \"bash \\\"${CLAUDE_PLUGIN_ROOT}/hooks/post-tls-verify-scan.sh\\\"\",",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -396,7 +436,7 @@
         "file": "hooks/hooks.json",
         "line": 67,
         "excerpt": "\"command\": \"bash \\\"${CLAUDE_PLUGIN_ROOT}/hooks/session-start-unicode-scan.sh\\\"\",",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -404,7 +444,7 @@
         "file": "hooks/hooks.json",
         "line": 78,
         "excerpt": "\"command\": \"bash \\\"${CLAUDE_PLUGIN_ROOT}/hooks/config-change-guard.sh\\\"\",",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": true
       },
       {
@@ -466,17 +506,17 @@
       }
     ],
     "findingTotals": {
+      "shell": 17,
+      "downloads-code": 16,
       "reads-secrets": 2,
       "network": 21,
-      "downloads-code": 15,
-      "writes-outside": 1,
-      "shell": 13
+      "writes-outside": 1
     },
-    "score": 45,
+    "score": 47,
     "band": "high",
     "rulesVersion": "1.3.0",
-    "filesScanned": 29,
-    "filesSkipped": 17
+    "filesScanned": 47,
+    "filesSkipped": 0
   },
   "history": [
     {

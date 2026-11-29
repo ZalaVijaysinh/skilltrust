@@ -1,0 +1,80 @@
+{
+  "id": "ruvnet__ruflo__plugins~ruflo-cost-tracker~skills~cost-openrouter",
+  "owner": "ruvnet",
+  "repo": "ruflo",
+  "path": "plugins/ruflo-cost-tracker/skills/cost-openrouter",
+  "name": "cost-openrouter",
+  "description": "OpenRouter real spend — key limit and usage today/week/month, one request's billed cost by generation id, account credits. Use when asked what OpenRouter charged or whether a key is near its limit. Network and API key: asks first.",
+  "stars": 82638,
+  "category": "coding",
+  "commit": "2d4180f662b44ccd9617fa7756e97e52afcc82bb",
+  "contentHash": "7c8cdf662e451d802b2daaa7342178a49a6840bbc889300eb9ce63bb46a3dfe2",
+  "repoCreatedAt": "2025-06-02T21:24:20Z",
+  "alsoFoundIn": [],
+  "status": "ok",
+  "incomplete": false,
+  "scannedAt": "2026-11-29T11:07:14.716Z",
+  "scan": {
+    "findings": [
+      {
+        "ruleId": "shell",
+        "file": "plugins/ruflo-cost-tracker/skills/cost-openrouter/SKILL.md",
+        "line": 13,
+        "excerpt": "node ${CLAUDE_PLUGIN_ROOT}/scripts/openrouter.mjs key --yes",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "plugins/ruflo-cost-tracker/scripts/openrouter.mjs",
+        "line": 16,
+        "excerpt": "const HOST = 'https://openrouter.ai/api/v1';",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/ruflo-cost-tracker/scripts/openrouter.mjs",
+        "line": 44,
+        "excerpt": "const response = await fetch(`${HOST}${plan.path}`, { headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15_000) });",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/ruflo-cost-tracker/hooks/hooks.json",
+        "line": 9,
+        "excerpt": "\"command\": \"node -e \\\"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT,'scripts','_secret-env.cjs')).bridge({openrouterApiKey:'OPENROUTER_API_KEY'})\\",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/ruflo-cost-tracker/hooks/hooks.json",
+        "line": 19,
+        "excerpt": "\"command\": \"node -e \\\"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT,'scripts','ruflo-hook.cjs'))\\\"\"",
+        "disclosed": false,
+        "automatic": true
+      }
+    ],
+    "findingTotals": {
+      "shell": 3,
+      "paid-api": 1,
+      "network": 1
+    },
+    "score": 87,
+    "band": "low",
+    "rulesVersion": "1.3.0",
+    "filesScanned": 5,
+    "filesSkipped": 0
+  },
+  "history": [
+    {
+      "commit": "2d4180f662b44ccd9617fa7756e97e52afcc82bb",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
+      "score": 87,
+      "rulesVersion": "1.3.0"
+    }
+  ]
+}

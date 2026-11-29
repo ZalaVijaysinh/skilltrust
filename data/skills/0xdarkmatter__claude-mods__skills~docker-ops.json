@@ -5,15 +5,15 @@
   "path": "skills/docker-ops",
   "name": "docker-ops",
   "description": "Docker on your machine and in your repo: Dockerfile, .dockerignore, compose.yaml, BuildKit, image hardening and supply chain, plus the engine underneath (Docker Desktop, OrbStack, Colima, Podman, Rancher Desktop): contexts and sockets, ports, disk space, file sharing, emulation. Ships a repo auditor, a read-only machine doctor, an image-tag checker. Not for Kubernetes or Helm (kubernetes-ops), DDEV projects (ddev-ops), or WSL itself (windows-ops).",
-  "stars": 84,
+  "stars": 86,
   "category": "coding",
   "commit": "25a03abe26f6c595243a81104e831ab8c597bdbf",
   "contentHash": "0897dd99b0bc9edb6392ddc1d0325f311820c0746563a72e4712365f653cd697",
   "repoCreatedAt": "2025-11-27T03:02:32Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": true,
-  "scannedAt": "2026-11-25T11:49:36.262Z",
+  "incomplete": false,
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
@@ -350,6 +350,39 @@
       },
       {
         "ruleId": "reads-secrets",
+        "file": "skills/docker-ops/tests/fixtures/doctor/docker_stub.py",
+        "line": 21,
+        "excerpt": "print(json.dumps(os.environ.get(\"STUB_CONTEXT_HOST\", \"unix:///nonexistent/docker.sock\")))",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/docker-ops/tests/fixtures/doctor/run_doctor.py",
+        "line": 97,
+        "excerpt": "p = subprocess.run([sys.executable, doctor, *rest], env=env, capture_output=True, text=True)",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/docker-ops/tests/fixtures/edge/Dockerfile",
+        "line": 17,
+        "excerpt": "HEALTHCHECK CMD wget -q -O- http://localhost/",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/docker-ops/tests/fixtures/edge/compose.yaml",
+        "line": 8,
+        "excerpt": "sh -c \"echo hello # not a comment",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "reads-secrets",
         "file": "tests/hooks.sh",
         "line": 92,
         "excerpt": "'printenv' 'env' 'ls && env' 'cat .env' 'cat config/.env.local'; do",
@@ -477,17 +510,6 @@
         "file": "tests/hooks.sh",
         "line": 247,
         "excerpt": "'curl -sS https://example.com # -k would skip verification' './scripts/serve.sh --insecure' \\",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": [
-          "example.com"
-        ]
-      },
-      {
-        "ruleId": "network",
-        "file": "tests/hooks.sh",
-        "line": 248,
-        "excerpt": "'wget https://example.com/a.tar.gz' 'NODE_TLS_REJECT_UNAUTHORIZED=1 npm test' \\",
         "disclosed": false,
         "automatic": false,
         "hosts": [
@@ -640,17 +662,17 @@
       }
     ],
     "findingTotals": {
-      "shell": 17,
+      "shell": 19,
       "writes-outside": 8,
       "downloads-code": 28,
-      "network": 31,
-      "reads-secrets": 8
+      "network": 32,
+      "reads-secrets": 9
     },
     "score": 57,
     "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 47,
-    "filesSkipped": 25
+    "filesScanned": 72,
+    "filesSkipped": 0
   },
   "history": [
     {

@@ -7,13 +7,13 @@
   "description": "",
   "stars": 13,
   "category": "other",
-  "commit": "83c12d766a25b369d349a8655d9519852b9441c1",
+  "commit": "9564bc52d38bfe63e645079968dbd0240cb288c5",
   "contentHash": "8e906f43142a839783694e8fbad3535c17149f3804e737fcf8dc6d60e31591dc",
   "repoCreatedAt": "2025-09-23T17:08:17Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": true,
-  "scannedAt": "2026-11-24T13:00:25.876Z",
+  "incomplete": false,
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
@@ -138,12 +138,42 @@
         "hosts": []
       },
       {
+        "ruleId": "shell",
+        "file": ".claude/hooks/cfn-decision-log-ingest.sh",
+        "line": 63,
+        "excerpt": "setsid bash -c \"$(declare -f sweep); sweep 9>'$LOCK_FILE'\" \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
         "ruleId": "reads-secrets",
         "file": ".claude/hooks/cfn-host-drift-check.sh",
         "line": 377,
         "excerpt": "echo \"Treat this as real until proven otherwise. Check ~/.ssh/authorized_keys, crontab -l and running ssh processes, and tell the user now.\"",
         "disclosed": true,
         "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": ".claude/hooks/cfn-invoke-post-edit.sh",
+        "line": 50,
+        "excerpt": "curl -fsSL -o \"$JQ_FALLBACK\" https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64 && chmod +x \"$JQ_FALLBACK\" || true",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": [
+          "github.com"
+        ]
+      },
+      {
+        "ruleId": "network",
+        "file": ".claude/hooks/cfn-invoke-post-edit.sh",
+        "line": 52,
+        "excerpt": "wget -q -O \"$JQ_FALLBACK\" https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64 && chmod +x \"$JQ_FALLBACK\" || true",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": [
+          "github.com"
+        ]
       },
       {
         "ruleId": "network",
@@ -165,6 +195,22 @@
       },
       {
         "ruleId": "shell",
+        "file": ".claude/hooks/cfn-pre-push-gates.sh",
+        "line": 101,
+        "excerpt": "\"$TIMEOUT_CMD\" \"$GATE_TIMEOUT\" bash -c \"$1\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".claude/hooks/cfn-pre-push-gates.sh",
+        "line": 103,
+        "excerpt": "bash -c \"$1\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
         "file": ".claude/hooks/cfn-shared-source-guard.sh",
         "line": 91,
         "excerpt": "cfn_run_bounded \"$lim\" \"$tmp\" bash -c 'cd \"$1\" && \"$2\" --project-dir \"$1\" lexical \"$3\" -n \"$4\" --db \"$5\"' _ \\",
@@ -176,6 +222,22 @@
         "file": ".claude/hooks/cfn-shared-source-guard.sh",
         "line": 98,
         "excerpt": "cfn_run_bounded \"$lim\" \"$ver\" bash -c 'cd \"$1\"; shift; xargs -d \"\\n\" grep -lIF \"$@\" -- < \"$0\" 2>/dev/null' \"$cand\" \"$ROOT\" \"${pats[@]}\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": ".claude/hooks/cfn-work-mode-guard.test.sh",
+        "line": 53,
+        "excerpt": "expect_block 'npx playwright test --headed'",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": ".claude/hooks/cfn-work-mode-guard.test.sh",
+        "line": 83,
+        "excerpt": "expect_allow 'npx playwright test'",
         "disclosed": false,
         "automatic": false
       },
@@ -228,22 +290,6 @@
         "automatic": false
       },
       {
-        "ruleId": "shell",
-        "file": ".claude/hooks/post-edit-pipeline.js",
-        "line": 557,
-        "excerpt": "const result = spawnSync(interpreter, [validatorPath, targetFile], {",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": ".claude/hooks/post-edit-pipeline.js",
-        "line": 724,
-        "excerpt": "const shellcheckProbe = spawnSync('bash', ['-c', 'command -v \"$1\"', 'bash', SHELLCHECK_BIN], {",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
         "ruleId": "downloads-code",
         "file": ".claude/hooks/post-edit-pipeline.js",
         "line": 735,
@@ -266,32 +312,30 @@
         "excerpt": "install: 'apt install shellcheck | brew install shellcheck'",
         "disclosed": false,
         "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": ".claude/hooks/post-edit-pipeline.js",
-        "line": 751,
-        "excerpt": "const shellcheckRun = spawnSync(SHELLCHECK_BIN, ['--format=gcc', filePath], {",
-        "disclosed": false,
-        "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 27,
-      "downloads-code": 8,
-      "network": 3,
+      "shell": 30,
+      "downloads-code": 10,
+      "network": 5,
       "reads-secrets": 1
     },
     "score": 65,
     "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 26,
-    "filesSkipped": 42
+    "filesScanned": 68,
+    "filesSkipped": 0
   },
   "history": [
     {
       "commit": "83c12d766a25b369d349a8655d9519852b9441c1",
       "scannedAt": "2026-11-24T13:00:25.876Z",
+      "score": 65,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "9564bc52d38bfe63e645079968dbd0240cb288c5",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
       "score": 65,
       "rulesVersion": "1.3.0"
     }

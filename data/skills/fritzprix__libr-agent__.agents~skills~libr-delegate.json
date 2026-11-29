@@ -7,27 +7,36 @@
   "description": "Delegate work to a running LibrAgent desktop/headless instance via the local HTTP Session API (`POST /api/sessions`, messages, status, children, resume, terminate, delete). Use from Cursor (or other external harnesses) when LibrAgent is up and you need a LibrAgent session to run a task — optionally with `parentSessionId` lineage. After work: extract message history (session transcript / API-side \"trace\"), then terminate+delete one-shot sessions. Triggers: Session API, /api/sessions, parentSessionId, curl session, HTTP delegate to LibrAgent, \"LibrAgent에 위임\", \"세션 API로 자식 띄워\", Harbor/bench spawn, session cleanup, delete session, extract transcript. NEVER for LibrAgent-internal `agent__spawnSession` flows (that is the in-app `delegate` skill). NEVER invent MCP tool names here.",
   "stars": 12,
   "category": "coding",
-  "commit": "0679557c88a47a5b14b020b9785e0de95e0a1f94",
-  "contentHash": "cd5ab20fb0495cbd545d971d4e6ecf191ef7bd200db2f6893258eab107692555",
+  "commit": "b6ea675642309a458dce5d0f17b2e63eae875eea",
+  "contentHash": "1043cb36069d3d1f815ed85b37cdc6bdddc6f1a14e9d4e74d51708b78ba5b092",
   "repoCreatedAt": "2025-07-14T09:23:11Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-12T10:25:14.233Z",
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": ".agents/skills/libr-delegate/SKILL.md",
         "line": 33,
-        "excerpt": "PORT=$(cat ~/.libragent/http_port 2>/dev/null || echo 3030)",
+        "excerpt": "PORT=\"\"",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/SKILL.md",
-        "line": 71,
+        "line": 36,
+        "excerpt": "curl -sf -m 1 \"http://127.0.0.1:$p/api/health\" >/dev/null 2>&1 && PORT=$p && break",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": ".agents/skills/libr-delegate/SKILL.md",
+        "line": 77,
         "excerpt": "curl -sS \"$BASE/api/sessions/$SID/messages?limit=500\" \\",
         "disclosed": false,
         "automatic": false,
@@ -36,7 +45,7 @@
       {
         "ruleId": "shell",
         "file": ".agents/skills/libr-delegate/SKILL.md",
-        "line": 71,
+        "line": 77,
         "excerpt": "curl -sS \"$BASE/api/sessions/$SID/messages?limit=500\" \\",
         "disclosed": true,
         "automatic": false
@@ -44,7 +53,7 @@
       {
         "ruleId": "shell",
         "file": ".agents/skills/libr-delegate/SKILL.md",
-        "line": 119,
+        "line": 125,
         "excerpt": "./.agents/skills/libr-delegate/scripts/poll-until-done.sh \"$SID\" \"$BASE\"",
         "disclosed": true,
         "automatic": false
@@ -52,7 +61,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/SKILL.md",
-        "line": 125,
+        "line": 131,
         "excerpt": "status=$(curl -sS \"$BASE/api/sessions/$SID\" \\",
         "disclosed": false,
         "automatic": false,
@@ -61,7 +70,7 @@
       {
         "ruleId": "shell",
         "file": ".agents/skills/libr-delegate/SKILL.md",
-        "line": 125,
+        "line": 131,
         "excerpt": "status=$(curl -sS \"$BASE/api/sessions/$SID\" \\",
         "disclosed": true,
         "automatic": false
@@ -69,7 +78,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/SKILL.md",
-        "line": 159,
+        "line": 165,
         "excerpt": "- `curl -d @file` without checking the file is non-empty valid JSON first",
         "disclosed": false,
         "automatic": false,
@@ -87,7 +96,16 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 13,
+        "line": 9,
+        "excerpt": "curl -sf -m 1 \"http://127.0.0.1:$p/api/health\" >/dev/null 2>&1 && PORT=$p && break",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": ".agents/skills/libr-delegate/references/session-api.md",
+        "line": 17,
         "excerpt": "curl -sS \"$BASE/api/health\"",
         "disclosed": false,
         "automatic": false,
@@ -96,7 +114,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 14,
+        "line": 18,
         "excerpt": "curl -sS \"$BASE/api/assistants\"",
         "disclosed": false,
         "automatic": false,
@@ -105,7 +123,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 51,
+        "line": 55,
         "excerpt": "curl -sS -X POST \"$BASE/api/sessions\" \\",
         "disclosed": false,
         "automatic": false,
@@ -114,7 +132,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 59,
+        "line": 63,
         "excerpt": "curl -sS -X POST \"$BASE/api/sessions\" \\",
         "disclosed": false,
         "automatic": false,
@@ -123,7 +141,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 83,
+        "line": 87,
         "excerpt": "curl -sS -X POST \"$BASE/api/sessions\" \\",
         "disclosed": false,
         "automatic": false,
@@ -132,7 +150,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 91,
+        "line": 95,
         "excerpt": "curl -sS -X POST \"$BASE/api/sessions/$SID/messages\" \\",
         "disclosed": false,
         "automatic": false,
@@ -141,7 +159,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 101,
+        "line": 105,
         "excerpt": "curl -sS \"$BASE/api/sessions/$SID\"",
         "disclosed": false,
         "automatic": false,
@@ -150,7 +168,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 102,
+        "line": 106,
         "excerpt": "curl -sS \"$BASE/api/sessions/$SID/messages?limit=50\"",
         "disclosed": false,
         "automatic": false,
@@ -159,7 +177,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 103,
+        "line": 107,
         "excerpt": "curl -sS \"$BASE/api/sessions/$SID/children\"",
         "disclosed": false,
         "automatic": false,
@@ -168,7 +186,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 122,
+        "line": 126,
         "excerpt": "curl -sS \"$BASE/api/sessions/$SID/messages?limit=500\" > \"$OUT\"",
         "disclosed": false,
         "automatic": false,
@@ -177,7 +195,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 133,
+        "line": 137,
         "excerpt": "curl -sS -X POST \"$BASE/api/sessions/$SID/resume\"",
         "disclosed": false,
         "automatic": false,
@@ -186,7 +204,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 134,
+        "line": 138,
         "excerpt": "curl -sS -X POST \"$BASE/api/sessions/$SID/terminate\"",
         "disclosed": false,
         "automatic": false,
@@ -195,7 +213,7 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 135,
+        "line": 139,
         "excerpt": "curl -sS -X DELETE \"$BASE/api/sessions/$SID\"",
         "disclosed": false,
         "automatic": false,
@@ -204,26 +222,8 @@
       {
         "ruleId": "network",
         "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 146,
+        "line": 150,
         "excerpt": "curl -sS -X POST \"$BASE/api/sessions/$SID/channel\" \\",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "network",
-        "file": ".agents/skills/libr-delegate/references/session-api.md",
-        "line": 166,
-        "excerpt": "status=$(curl -sS --max-time 10 \"$BASE/api/sessions/$SID\" \\",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "network",
-        "file": ".agents/skills/libr-delegate/scripts/poll-until-done.sh",
-        "line": 26,
-        "excerpt": "raw=\"$(curl -sS --max-time 10 \"${BASE}/api/sessions/${SID}\")\"",
         "disclosed": false,
         "automatic": false,
         "hosts": []
@@ -231,7 +231,7 @@
     ],
     "findingTotals": {
       "shell": 4,
-      "network": 20
+      "network": 23
     },
     "score": 92,
     "band": "low",
@@ -243,6 +243,12 @@
     {
       "commit": "0679557c88a47a5b14b020b9785e0de95e0a1f94",
       "scannedAt": "2026-11-12T10:25:14.233Z",
+      "score": 92,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "b6ea675642309a458dce5d0f17b2e63eae875eea",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
       "score": 92,
       "rulesVersion": "1.3.0"
     }

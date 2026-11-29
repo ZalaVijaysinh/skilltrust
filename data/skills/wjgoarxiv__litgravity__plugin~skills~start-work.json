@@ -5,21 +5,21 @@
   "path": "plugin/skills/start-work",
   "name": "start-work",
   "description": "Execute an approved plans/<slug>.md row by row: failing proof first, evidence per row, tick the row, final review gate. Use after lit-plan.",
-  "stars": 168,
+  "stars": 173,
   "category": "coding",
-  "commit": "de4bd2901552891bef177ceab6781c42c89bfcb0",
-  "contentHash": "0c8bbd9bd6ab9682bff5a0513581448c0903ec036241735f4b15226e36a72936",
+  "commit": "1da53eaa1772e9ae1c9464cae1df0a71fa978647",
+  "contentHash": "61df1b991b13e47dea4254b6a40d02a2acd013be8013cb2c9369cec43b00d1c6",
   "repoCreatedAt": "2026-01-17T18:22:36Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-23T11:25:12.649Z",
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
         "ruleId": "network",
         "file": "plugin/skills/start-work/SKILL.md",
-        "line": 112,
+        "line": 113,
         "excerpt": "**Gate D, surface and adversarial QA (SURFACE).** Run the row's QA scenario yourself on the real surface and save `task-N-accept.<ext>`. A green suite, `--dry-r",
         "disclosed": true,
         "automatic": false,
@@ -28,9 +28,25 @@
       {
         "ruleId": "shell",
         "file": "plugin/skills/start-work/SKILL.md",
-        "line": 143,
-        "excerpt": "node \"<skill-folder>/scripts/ledger-append.mjs\" --conversation <conversation-id> --kind note \\",
+        "line": 144,
+        "excerpt": "node \"<skill-folder>/scripts/ledger-append.mjs\" --conversation <conversation-id> --kind park \\",
         "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "plugin/skills/start-work/references/autopilot.md",
+        "line": 65,
+        "excerpt": "agy shows Stop text to the model only, so the hook asks you to repeat the inbox word for word and end the turn. Repeat it exactly; do not summarise it, and run ",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "plugin/skills/start-work/references/autopilot.md",
+        "line": 94,
+        "excerpt": "- BLOCKED: a snapshot seal the model cannot reach. Drawing the inbox writes a digest of the shown steps to `<conversation>.seal` beside the run state and prints",
+        "disclosed": false,
         "automatic": false
       },
       {
@@ -91,6 +107,46 @@
         "automatic": true
       },
       {
+        "ruleId": "shell",
+        "file": "plugin/hooks/lib/autopilot.mjs",
+        "line": 1,
+        "excerpt": "import { spawn, spawnSync } from 'node:child_process';",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugin/hooks/lib/autopilot.mjs",
+        "line": 132,
+        "excerpt": "? spawnSync(process.execPath, [GROUP_RUN, String(ms), cmd, ...args], { cwd, stdio: 'ignore', timeout: ms + 2_000, killSignal: 'SIGKILL' })",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugin/hooks/lib/autopilot.mjs",
+        "line": 133,
+        "excerpt": ": spawnSync(cmd, args, { cwd, stdio: 'ignore', timeout: ms, shell: false, killSignal: 'SIGKILL' });",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "plugin/hooks/lib/autopilot.mjs",
+        "line": 372,
+        "excerpt": "if (steps.length) lines.push(`Snapshot ${digest}: \\`npx @litfamily/litgravity inbox\\` (after the next release) shows the same digest and steps from the hooks' o",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugin/hooks/lib/autopilot.mjs",
+        "line": 544,
+        "excerpt": "const r = spawnSync('git', ['add', '--', ...args.slice(1).filter((a) => a !== '--')], { cwd, encoding: 'utf8', timeout: left, killSignal: 'SIGKILL' });",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
         "ruleId": "downloads-code",
         "file": "plugin/hooks/lib/extensions.mjs",
         "line": 28,
@@ -101,8 +157,16 @@
       {
         "ruleId": "shell",
         "file": "plugin/hooks/lib/goal.mjs",
-        "line": 18,
+        "line": 20,
         "excerpt": "import { spawnSync } from 'node:child_process';",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugin/hooks/lib/group-run.mjs",
+        "line": 4,
+        "excerpt": "import { spawn } from 'node:child_process';",
         "disclosed": true,
         "automatic": true
       },
@@ -131,6 +195,14 @@
         "automatic": true
       },
       {
+        "ruleId": "reads-secrets",
+        "file": "plugin/hooks/lib/steps.mjs",
+        "line": 27,
+        "excerpt": "const SECRET_FILE = /^(?:\\.env(?:\\..+)?|\\.envrc|\\.npmrc|\\.pypirc|\\.netrc|\\.pgpass|\\.git-credentials|\\.mcp\\.json|id_(?:rsa|dsa|ecdsa|ed25519)(?:\\.pub)?|.+\\.pem|.",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
         "ruleId": "downloads-code",
         "file": "plugin/hooks/session-start.mjs",
         "line": 41,
@@ -141,13 +213,14 @@
     ],
     "findingTotals": {
       "network": 2,
-      "shell": 10,
-      "downloads-code": 3
+      "shell": 15,
+      "downloads-code": 6,
+      "reads-secrets": 1
     },
-    "score": 79,
+    "score": 69,
     "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 43,
+    "filesScanned": 48,
     "filesSkipped": 0
   },
   "history": [
@@ -179,6 +252,12 @@
       "commit": "de4bd2901552891bef177ceab6781c42c89bfcb0",
       "scannedAt": "2026-11-23T11:25:12.649Z",
       "score": 79,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "1da53eaa1772e9ae1c9464cae1df0a71fa978647",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
+      "score": 69,
       "rulesVersion": "1.3.0"
     }
   ]

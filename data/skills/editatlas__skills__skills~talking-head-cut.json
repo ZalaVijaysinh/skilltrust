@@ -4,24 +4,64 @@
   "repo": "skills",
   "path": "skills/talking-head-cut",
   "name": "talking-head-cut",
-  "description": "",
-  "stars": 53,
-  "category": "design",
-  "commit": "cde1ede63a7c88be6ef9fcc3bce4120f43e1b76e",
+  "description": "Cut a raw talking-head recording (one person speaking to camera, a lesson, a vlog, a voice-over take) into a clean video. Takes out false starts, failed and repeated takes, words said to the editor (\"take two\", \"nói lại nhé\"), doubled words and um/uh/ờ/ừm, and shortens long pauses to a breath, also with music or noise under the voice. When the script was recorded several times across files, picks the best take of each line. You quote the words; the scripts find them, put every cut in silence, render picture and sound in step, then transcribe the cut again to catch leftovers and clipped words. Use it for \"cut my mistakes out\", \"clean up this take\", \"remove the retakes\", \"pick the best takes\", \"cắt video nói chuyện\", \"cắt chỗ nói hỏng\", \"bỏ đoạn nói lại\", \"chọn take tốt nhất\", \"cắt ờ ừm và khoảng lặng\". Needs the transcribe skill's word-level transcript. Not for subtitles alone (transcribe), highlights from a long video, multi-camera edits, or adding music, B-roll or captions (after the cut).",
+  "stars": 55,
+  "category": "media",
+  "commit": "84c0bbf35299b084f11276991752e2f8182acdce",
   "contentHash": "32655192d74c462916f894b30df76643548cb49dd37e8fc61955f530b7fc9db2",
   "repoCreatedAt": "2026-11-07T04:38:51Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": true,
-  "scannedAt": "2026-11-24T13:00:25.876Z",
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
-        "ruleId": "shell",
-        "file": "skills/talking-head-cut/scripts/takes.py",
-        "line": 116,
-        "excerpt": "subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-nostdin\", \"-ss\", f\"{max(0.0, s):.3f}\", \"-t\", f\"{e - s:.3f}\", \"-i\",",
+        "ruleId": "downloads-code",
+        "file": "skills/talking-head-cut/evals/make_raw.py",
+        "line": 11,
+        "excerpt": "Needs: pip install edge-tts numpy, FFmpeg, network access to Microsoft's speech service. No media is stored in this",
         "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/talking-head-cut/evals/make_raw.py",
+        "line": 109,
+        "excerpt": "r = subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-nostdin\", \"-i\", str(src), \"-ac\", \"1\", \"-ar\", str(SR), \"-f\", \"f32le\", \"-\"],",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/talking-head-cut/evals/make_raw.py",
+        "line": 172,
+        "excerpt": "enc = subprocess.Popen([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-f\", \"rawvideo\", \"-pix_fmt\", \"rgb24\", \"-s\", f\"{W}x{H}\",",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/talking-head-cut/evals/make_raw.py",
+        "line": 175,
+        "excerpt": "\"-c:a\", \"aac\", \"-b:a\", \"192k\", \"-shortest\", str(out)], stdin=subprocess.PIPE)",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/talking-head-cut/scripts/common.py",
+        "line": 48,
+        "excerpt": "return subprocess.run([str(c) for c in cmd], capture_output=True, text=True, encoding=\"utf-8\", errors=\"replace\", **kw)",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/talking-head-cut/scripts/common.py",
+        "line": 86,
+        "excerpt": "r = subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-nostdin\", \"-i\", str(path), \"-map\", \"0:a:0\", \"-vn\", \"-ac\", \"1\",",
+        "disclosed": true,
         "automatic": false
       },
       {
@@ -29,7 +69,7 @@
         "file": "skills/talking-head-cut/scripts/verify.py",
         "line": 72,
         "excerpt": "r = subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-ss\", f\"{x:.3f}\", \"-i\", str(film), \"-frames:v\", \"1\",",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": false
       },
       {
@@ -37,18 +77,19 @@
         "file": "skills/talking-head-cut/scripts/verify.py",
         "line": 86,
         "excerpt": "subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-f\", \"rawvideo\", \"-pix_fmt\", \"rgb24\", \"-s\", f\"{img.shape[1]}x{img.shape[0]}\",",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 3
+      "downloads-code": 1,
+      "shell": 7
     },
-    "score": 95,
+    "score": 82,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 11,
-    "filesSkipped": 24
+    "filesScanned": 18,
+    "filesSkipped": 17
   },
   "history": [
     {
@@ -61,6 +102,12 @@
       "commit": "cde1ede63a7c88be6ef9fcc3bce4120f43e1b76e",
       "scannedAt": "2026-11-24T13:00:25.876Z",
       "score": 95,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "84c0bbf35299b084f11276991752e2f8182acdce",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
+      "score": 82,
       "rulesVersion": "1.3.0"
     }
   ]

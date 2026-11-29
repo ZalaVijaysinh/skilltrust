@@ -7,20 +7,28 @@
   "description": "把一个 MMF 的 Spec 切成 MR 分支内可并发开发的 ticket：合同票先冻结 Interface，行为票按 T/R 唯一归属切分，脚本核对覆盖与依赖图后经用户裁决发布；也用于审查现有拆票。用于用户显式调用 /to-tickets 或 $to-tickets。",
   "stars": 107,
   "category": "other",
-  "commit": "e00715e6c6ad0e081e757a7951ee6795205af92a",
-  "contentHash": "2acbc3bef577794563c7f7cf18ac53e3d4aa9d5bba0200cc6598829c65696edf",
+  "commit": "80d3b722f4556efb6c7950975586bee98d0d0a55",
+  "contentHash": "18d1d642150dcd209b6a3959ad6cadaaeff479da665759dc530410452eb60853",
   "repoCreatedAt": "2025-09-17T13:36:21Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-24T13:00:25.876Z",
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": "skills/to-tickets/SKILL.md",
-        "line": 33,
-        "excerpt": "node <本 Skill 目录>/scripts/check-tickets.js --require-scenarios <spec.md> <tickets.md>",
+        "line": 30,
+        "excerpt": "node <spec-preview Skill 目录>/spec-preview.mjs changes <repo> <Spec 标识> <version> <sha256>",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/to-tickets/SKILL.md",
+        "line": 40,
+        "excerpt": "node <本 Skill 目录>/scripts/check-tickets.js --require-scenarios --preview <spec-vN.json> <spec.md> <tickets.md>",
         "disclosed": false,
         "automatic": false
       },
@@ -55,10 +63,26 @@
         "excerpt": "const result = spawnSync(process.execPath, [require.resolve(script)], { input: JSON.stringify(payload), encoding: 'utf8' });",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/to-tickets/tests/check-tickets.test.js",
+        "line": 8,
+        "excerpt": "const { spawnSync } = require(\"node:child_process\");",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/to-tickets/tests/check-tickets.test.js",
+        "line": 231,
+        "excerpt": "const run = options => spawnSync(process.execPath, [cli, ...options, specPath, ticketsPath], { encoding: 'utf8' });",
+        "disclosed": false,
+        "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 5
+      "shell": 8
     },
     "score": 95,
     "band": "low",
@@ -76,6 +100,12 @@
     {
       "commit": "e00715e6c6ad0e081e757a7951ee6795205af92a",
       "scannedAt": "2026-11-24T13:00:25.876Z",
+      "score": 95,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "80d3b722f4556efb6c7950975586bee98d0d0a55",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
       "score": 95,
       "rulesVersion": "1.3.0"
     }

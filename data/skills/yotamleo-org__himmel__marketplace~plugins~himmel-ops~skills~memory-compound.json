@@ -7,28 +7,28 @@
   "description": "Use when memory nears the first 200 lines or 25 KB, whichever comes first — compound it into qmd notes",
   "stars": 15,
   "category": "productivity",
-  "commit": "8fd9ba0a0cf67e9ee2dd1c2f33ca78d75757a035",
-  "contentHash": "bd25f8b1775defc4f67092eea7679303af242b698ad0fef2d29e6663343a7209",
+  "commit": "ad09b150f1d20a04e2d4e23814da3823b8635036",
+  "contentHash": "414d3dee3310cedada996602f698ba784f18407a0488f5f5d05d8e2e276491a7",
   "repoCreatedAt": "2026-06-16T13:17:11Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-23T11:25:12.649Z",
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
-        "line": 78,
-        "excerpt": "R=\"${HIMMEL_REPO:-}\"; [ -f \"$R/scripts/memory/memory-snapshot.sh\" ] || R=\"$(git rev-parse --show-toplevel)\"",
+        "line": 72,
+        "excerpt": "git rev-parse --path-format=absolute --git-common-dir",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
-        "line": 95,
-        "excerpt": "ls -1 \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}\"/projects/*/memory/MEMORY.md",
+        "line": 81,
+        "excerpt": "ls <himmel>/scripts/memory/memory-snapshot.sh",
         "disclosed": true,
         "automatic": false
       },
@@ -36,63 +36,87 @@
         "ruleId": "shell",
         "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
         "line": 102,
-        "excerpt": "export MEMDIR=\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/<project-slug>/memory\"",
+        "excerpt": "ls -1 <home>/.claude/projects/*/memory/MEMORY.md",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
-        "line": 111,
-        "excerpt": "\"$HIMMEL/scripts/memory/audit-memory-capture.sh\" --structure",
+        "line": 128,
+        "excerpt": "bash <himmel>/scripts/memory/audit-memory-capture.sh --structure",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
-        "line": 125,
-        "excerpt": "\"$HIMMEL/scripts/memory/audit-memory-capture.sh\" --structure",
+        "line": 132,
+        "excerpt": "bash <himmel>/scripts/memory/check-memory-truth.sh",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
-        "line": 186,
-        "excerpt": "source \"$HIMMEL/scripts/lib/qmd-bin.sh\"",
+        "line": 202,
+        "excerpt": "bash <himmel>/scripts/lib/qmd-bounded.sh update -c <name>",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
-        "line": 214,
-        "excerpt": "SNAPS=\"$HOME/.himmel/state/memory-snapshots\"",
+        "line": 206,
+        "excerpt": "bash <himmel>/scripts/lib/qmd-bounded.sh embed",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
-        "line": 226,
-        "excerpt": "\"$HIMMEL/scripts/memory/memory-snapshot.sh\" restore \"$BEFORE\" --expect \"$BEFORE-cp<N>\"",
+        "line": 234,
+        "excerpt": "bash <himmel>/scripts/memory/memory-snapshot.sh take <snap>",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
-        "line": 291,
-        "excerpt": "rm \"$MEMDIR/<compounded-topic>.md\"",
+        "line": 238,
+        "excerpt": "bash <himmel>/scripts/memory/memory-snapshot.sh verify <snap>",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
-        "line": 302,
-        "excerpt": "\"$HIMMEL/scripts/memory/audit-memory-capture.sh\" --structure",
+        "line": 247,
+        "excerpt": "bash <himmel>/scripts/memory/memory-snapshot.sh restore <snap> --expect <snap>-cp<N>",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
+        "line": 312,
+        "excerpt": "rm <memdir>/<compounded-topic>.md",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
+        "line": 325,
+        "excerpt": "bash <himmel>/scripts/memory/audit-memory-capture.sh --structure",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "marketplace/plugins/himmel-ops/skills/memory-compound/SKILL.md",
+        "line": 329,
+        "excerpt": "bash <himmel>/scripts/memory/audit-memory-capture.sh --lost-lines <snap> --explained <snap>-explained.txt",
         "disclosed": true,
         "automatic": false
       },
@@ -177,34 +201,19 @@
         "automatic": true
       },
       {
-        "ruleId": "shell",
-        "file": "marketplace/plugins/himmel-ops/hooks/hooks.json",
-        "line": 59,
-        "excerpt": "\"command\": \"command -p sh \\\"${CLAUDE_PLUGIN_ROOT}/hooks/run-node.sh\\\" \\\"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook-with-bash.js\\\" --optional --fail-closed-when \\\"HIMM",
-        "disclosed": true,
-        "automatic": true
-      },
-      {
-        "ruleId": "shell",
-        "file": "marketplace/plugins/himmel-ops/hooks/hooks.json",
-        "line": 69,
-        "excerpt": "\"command\": \"command -p sh \\\"${CLAUDE_PLUGIN_ROOT}/hooks/run-node.sh\\\" \\\"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook-with-bash.js\\\" --optional \\\"$CLAUDE_PROJECT_DIR/scr",
-        "disclosed": true,
-        "automatic": true
-      },
-      {
-        "ruleId": "shell",
-        "file": "marketplace/plugins/himmel-ops/hooks/hooks.json",
-        "line": 79,
-        "excerpt": "\"command\": \"command -p sh \\\"${CLAUDE_PLUGIN_ROOT}/hooks/run-node.sh\\\" \\\"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook-with-bash.js\\\" --optional \\\"$CLAUDE_PROJECT_DIR/scr",
-        "disclosed": true,
-        "automatic": true
-      },
-      {
         "ruleId": "network",
         "file": "marketplace/plugins/himmel-ops/hooks/hooks.json",
         "line": 175,
         "excerpt": "\"matcher\": \"WebFetch\",",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/hooks.json",
+        "line": 195,
+        "excerpt": "\"matcher\": \"WebSearch|WebFetch\",",
         "disclosed": false,
         "automatic": true,
         "hosts": []
@@ -348,18 +357,144 @@
         "excerpt": "rm -f \"$HOME/.config/claude-glm/phi-roots\"",
         "disclosed": false,
         "automatic": true
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 70,
+        "excerpt": "search_payload() { jq -n --arg q \"$1\" '{session_id:\"s-web\",hook_event_name:\"PreToolUse\",cwd:\"/\",tool_name:\"WebSearch\",tool_input:{query:$q}}'; }",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 71,
+        "excerpt": "fetch_payload() { jq -n --arg u \"$1\" '{session_id:\"s-web\",hook_event_name:\"PreToolUse\",cwd:\"/\",tool_name:\"WebFetch\",tool_input:{url:$u,prompt:\"summarize\"}}'; }",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 74,
+        "excerpt": "for t in WebSearch WebFetch; do",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 89,
+        "excerpt": "refused \"WebSearch query with gh${l}_ token, ${kind%%:*} checksum\"",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 90,
+        "excerpt": "assert_lacks \"WebSearch gh${l}_ ${kind%%:*}: message omits the token body\" \"$body30\" \"$ERR\"",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 92,
+        "excerpt": "refused \"WebFetch url with gh${l}_ token, ${kind%%:*} checksum\"",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 99,
+        "excerpt": "refused \"WebFetch url with a percent-encoded character of a token\"",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 101,
+        "excerpt": "allowed \"WebFetch url with an encoded percent sign passes\"",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 105,
+        "excerpt": "refused \"WebSearch query with a github_pat_ token\"",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 107,
+        "excerpt": "refused \"WebFetch url with a github_pat_ token\"",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 110,
+        "excerpt": "refused \"WebSearch query with a repeated-character github_pat_ body\"",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 113,
+        "excerpt": "refused \"WebFetch url with a repeated-character ghr_ body\"",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 158,
+        "excerpt": "run_nojq \"$(printf '{\"tool_name\":\"WebSearch\",\"tool_input\":{\"query\":\"x %su0067%s\"}}' \"$bs\" \"${tok:1}\")\"",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "marketplace/plugins/himmel-ops/hooks/test-block-token-shaped-web-query.sh",
+        "line": 162,
+        "excerpt": "run_nojq \"$(printf '{\"tool_name\":\"WebSearch\",\"tool_input\":{\"query\":\"the %s%su0067 escape syntax\"}}' \"$bs\" \"$bs\")\"",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
       }
     ],
     "findingTotals": {
-      "shell": 52,
+      "shell": 74,
       "downloads-code": 3,
-      "network": 5,
+      "network": 21,
       "writes-outside": 13
     },
     "score": 67,
     "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 27,
+    "filesScanned": 40,
     "filesSkipped": 0
   },
   "history": [
@@ -384,6 +519,12 @@
     {
       "commit": "8fd9ba0a0cf67e9ee2dd1c2f33ca78d75757a035",
       "scannedAt": "2026-11-23T11:25:12.649Z",
+      "score": 67,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "ad09b150f1d20a04e2d4e23814da3823b8635036",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
       "score": 67,
       "rulesVersion": "1.3.0"
     }

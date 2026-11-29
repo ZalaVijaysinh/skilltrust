@@ -5,15 +5,15 @@
   "path": "plugin/skills/lsp-setup",
   "name": "lsp-setup",
   "description": "Fallback setup for language servers and checker CLIs on agy: detect what a project needs, print per-OS install commands, verify a real diagnostics roundtrip.",
-  "stars": 168,
+  "stars": 173,
   "category": "coding",
-  "commit": "de4bd2901552891bef177ceab6781c42c89bfcb0",
-  "contentHash": "58bf212ea21cb150dd95eed7a98e4ea2a7a1676cdffbe8d232e9288f5fe947a0",
+  "commit": "1da53eaa1772e9ae1c9464cae1df0a71fa978647",
+  "contentHash": "f35d7aca5c19c90ab469161d547aad5be8da781ab4468a4d611a43fad4d8ea83",
   "repoCreatedAt": "2026-01-17T18:22:36Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-23T11:25:12.649Z",
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
@@ -347,9 +347,49 @@
       },
       {
         "ruleId": "shell",
+        "file": "plugin/hooks/lib/autopilot.mjs",
+        "line": 1,
+        "excerpt": "import { spawn, spawnSync } from 'node:child_process';",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugin/hooks/lib/autopilot.mjs",
+        "line": 132,
+        "excerpt": "? spawnSync(process.execPath, [GROUP_RUN, String(ms), cmd, ...args], { cwd, stdio: 'ignore', timeout: ms + 2_000, killSignal: 'SIGKILL' })",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugin/hooks/lib/autopilot.mjs",
+        "line": 133,
+        "excerpt": ": spawnSync(cmd, args, { cwd, stdio: 'ignore', timeout: ms, shell: false, killSignal: 'SIGKILL' });",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugin/hooks/lib/autopilot.mjs",
+        "line": 544,
+        "excerpt": "const r = spawnSync('git', ['add', '--', ...args.slice(1).filter((a) => a !== '--')], { cwd, encoding: 'utf8', timeout: left, killSignal: 'SIGKILL' });",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
         "file": "plugin/hooks/lib/goal.mjs",
-        "line": 18,
+        "line": 20,
         "excerpt": "import { spawnSync } from 'node:child_process';",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugin/hooks/lib/group-run.mjs",
+        "line": 4,
+        "excerpt": "import { spawn } from 'node:child_process';",
         "disclosed": true,
         "automatic": true
       },
@@ -368,18 +408,27 @@
         "excerpt": "const defaultExec = (file, args, options) => execFileSync(file, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], ...options });",
         "disclosed": true,
         "automatic": true
+      },
+      {
+        "ruleId": "reads-secrets",
+        "file": "plugin/hooks/lib/steps.mjs",
+        "line": 27,
+        "excerpt": "const SECRET_FILE = /^(?:\\.env(?:\\..+)?|\\.envrc|\\.npmrc|\\.pypirc|\\.netrc|\\.pgpass|\\.git-credentials|\\.mcp\\.json|id_(?:rsa|dsa|ecdsa|ed25519)(?:\\.pub)?|.+\\.pem|.",
+        "disclosed": true,
+        "automatic": true
       }
     ],
     "findingTotals": {
-      "shell": 15,
-      "downloads-code": 129,
+      "shell": 20,
+      "downloads-code": 130,
       "writes-outside": 5,
-      "network": 3
+      "network": 3,
+      "reads-secrets": 1
     },
-    "score": 81,
-    "band": "low",
+    "score": 71,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 60,
+    "filesScanned": 64,
     "filesSkipped": 0
   },
   "history": [
@@ -411,6 +460,12 @@
       "commit": "de4bd2901552891bef177ceab6781c42c89bfcb0",
       "scannedAt": "2026-11-23T11:25:12.649Z",
       "score": 81,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "1da53eaa1772e9ae1c9464cae1df0a71fa978647",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
+      "score": 71,
       "rulesVersion": "1.3.0"
     }
   ]

@@ -7,13 +7,13 @@
   "description": "Autonomous worker loop for LibrAgent. Each tick fixes open PRs that need action; if PRs require no action (even while waiting for CI or gatekeeper approval), continuously implements remaining `approved` issues in one PR as long as any remain. Never merges. Use when the user types \"/worker-loop\", \"/worker-loop 10m\", \"worker loop\", \"워커 루프\".",
   "stars": 12,
   "category": "coding",
-  "commit": "0679557c88a47a5b14b020b9785e0de95e0a1f94",
-  "contentHash": "37a8c491415a436b0fca2b3056e3206ffa7e735b19ff8546bedc02fe018e6a39",
+  "commit": "b6ea675642309a458dce5d0f17b2e63eae875eea",
+  "contentHash": "c5864988c0ba66d0b5b5527a40bc43c90fee2503b46846dd2c2be7d35c6ccb10",
   "repoCreatedAt": "2025-07-14T09:23:11Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-12T10:25:14.233Z",
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
@@ -78,7 +78,7 @@
       {
         "ruleId": "shell",
         "file": ".agents/skills/worker-loop/scripts/issue_candidates.py",
-        "line": 29,
+        "line": 53,
         "excerpt": "result = subprocess.run([\"gh\", *args], capture_output=True, text=True, encoding=\"utf-8\")",
         "disclosed": true,
         "automatic": false
@@ -134,15 +134,33 @@
       {
         "ruleId": "shell",
         "file": ".agents/skills/worker-loop/scripts/pr_status.py",
-        "line": 49,
+        "line": 68,
         "excerpt": "result = subprocess.run([\"gh\", *args], capture_output=True, text=True, encoding=\"utf-8\")",
         "disclosed": true,
         "automatic": false
       },
       {
+        "ruleId": "network",
+        "file": ".agents/skills/worker-loop/scripts/pr_status.py",
+        "line": 133,
+        "excerpt": "pr = fetch()",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": ".agents/skills/worker-loop/scripts/pr_status.py",
+        "line": 138,
+        "excerpt": "pr = fetch()",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
         "ruleId": "shell",
         "file": ".agents/skills/worker-loop/scripts/test_concurrency_regression.py",
-        "line": 81,
+        "line": 88,
         "excerpt": "result = subprocess.run(",
         "disclosed": true,
         "automatic": false
@@ -150,7 +168,7 @@
       {
         "ruleId": "shell",
         "file": ".agents/skills/worker-loop/scripts/test_concurrency_regression.py",
-        "line": 209,
+        "line": 216,
         "excerpt": "result = subprocess.run(",
         "disclosed": true,
         "automatic": false
@@ -158,7 +176,7 @@
       {
         "ruleId": "shell",
         "file": ".agents/skills/worker-loop/scripts/test_concurrency_regression.py",
-        "line": 285,
+        "line": 292,
         "excerpt": "out = subprocess.run([sys.executable, \"-c\", code, str(SCRIPTS), str(lock)], capture_output=True, text=True)",
         "disclosed": true,
         "automatic": false
@@ -166,7 +184,7 @@
       {
         "ruleId": "shell",
         "file": ".agents/skills/worker-loop/scripts/test_concurrency_regression.py",
-        "line": 351,
+        "line": 364,
         "excerpt": "result = subprocess.run(",
         "disclosed": true,
         "automatic": false
@@ -174,7 +192,15 @@
       {
         "ruleId": "shell",
         "file": ".agents/skills/worker-loop/scripts/test_concurrency_regression.py",
-        "line": 462,
+        "line": 436,
+        "excerpt": "result = subprocess.run(",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/worker-loop/scripts/test_concurrency_regression.py",
+        "line": 549,
         "excerpt": "return subprocess.run(",
         "disclosed": true,
         "automatic": false
@@ -182,7 +208,7 @@
       {
         "ruleId": "shell",
         "file": ".agents/skills/worker-loop/scripts/test_concurrency_regression.py",
-        "line": 544,
+        "line": 631,
         "excerpt": "with self.assertRaises(subprocess.CalledProcessError):",
         "disclosed": true,
         "automatic": false
@@ -190,24 +216,16 @@
       {
         "ruleId": "shell",
         "file": ".agents/skills/worker-loop/scripts/test_concurrency_regression.py",
-        "line": 637,
+        "line": 772,
+        "excerpt": "rebase = subprocess.run([\"git\", \"-C\", str(dead_wt), \"rebase\", \"conflicting\"], capture_output=True)",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/worker-loop/scripts/test_concurrency_regression.py",
+        "line": 867,
         "excerpt": "return subprocess.run(",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": ".agents/skills/worker-loop/scripts/test_concurrency_regression.py",
-        "line": 681,
-        "excerpt": "proc = subprocess.Popen(",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": ".agents/skills/worker-loop/scripts/test_concurrency_regression.py",
-        "line": 684,
-        "excerpt": "env={**os.environ, \"PYTHONDONTWRITEBYTECODE\": \"1\"}, stderr=subprocess.PIPE, text=True,",
         "disclosed": true,
         "automatic": false
       },
@@ -258,8 +276,8 @@
       }
     ],
     "findingTotals": {
-      "shell": 35,
-      "network": 8,
+      "shell": 39,
+      "network": 10,
       "reads-secrets": 1
     },
     "score": 72,
@@ -272,6 +290,12 @@
     {
       "commit": "0679557c88a47a5b14b020b9785e0de95e0a1f94",
       "scannedAt": "2026-11-12T10:25:14.233Z",
+      "score": 72,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "b6ea675642309a458dce5d0f17b2e63eae875eea",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
       "score": 72,
       "rulesVersion": "1.3.0"
     }

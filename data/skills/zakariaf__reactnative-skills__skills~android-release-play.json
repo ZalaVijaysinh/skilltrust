@@ -4,7 +4,7 @@
   "repo": "ReactNative-Skills",
   "path": "skills/android-release-play",
   "name": "android-release-play",
-  "description": "",
+  "description": "Ships Android App Bundles to Google Play: upload key, Play App Signing, AAB gate, versionCode, tracks, rollout. Use when releasing or signing for Play, or an upload, rollout or version code fails. Not for eas.json (eas-build-and-submit).",
   "stars": 14,
   "category": "coding",
   "commit": "41a0e66d4d09de5b46e6537f59a97c7192473486",
@@ -12,10 +12,70 @@
   "repoCreatedAt": "2026-10-17T15:43:18Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": true,
-  "scannedAt": "2026-11-23T11:25:12.649Z",
+  "incomplete": false,
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
+      {
+        "ruleId": "network",
+        "file": "skills/android-release-play/examples/release-run.md",
+        "line": 26,
+        "excerpt": "$ curl -fsSL -o build/release-android/app-release.aab \"https://expo.dev/artifacts/eas/....aab\"",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": [
+          "expo.dev"
+        ]
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/android-release-play/references/release-pipeline.md",
+        "line": 43,
+        "excerpt": "curl -fsSL -o build/release-android/app-release.aab \"<artifacts.applicationArchiveUrl>\"",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/android-release-play/references/release-pipeline.md",
+        "line": 108,
+        "excerpt": "| prebuild | `npx expo prebuild --platform android --clean` with `APP_VARIANT` and `EXPO_PUBLIC_APP_VARIANT` = production for the whole run; afterwards `package",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/android-release-play/references/release-pipeline.md",
+        "line": 129,
+        "excerpt": "npx expo prebuild --platform android --clean",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/android-release-play/references/release-pipeline.md",
+        "line": 161,
+        "excerpt": "npx expo prebuild --platform android --clean",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "writes-outside",
+        "file": "skills/android-release-play/references/signing-and-keys.md",
+        "line": 66,
+        "excerpt": "mkdir -p ~/.android-keys && chmod 700 ~/.android-keys",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/android-release-play/references/signing-and-keys.md",
+        "line": 116,
+        "excerpt": "Verified on 2026-10-14 by a real `npx expo prebuild --platform android` of the reference app:",
+        "disclosed": false,
+        "automatic": false
+      },
       {
         "ruleId": "shell",
         "file": "skills/android-release-play/scripts/check-lib.mjs",
@@ -29,6 +89,22 @@
         "file": "skills/android-release-play/scripts/check-lib.mjs",
         "line": 1950,
         "excerpt": "const result = spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024 });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/android-release-play/scripts/lib/release-facts.mjs",
+        "line": 18,
+        "excerpt": "import { execFileSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/android-release-play/scripts/lib/release-facts.mjs",
+        "line": 133,
+        "excerpt": "return execFileSync('git', ['-C', root, 'tag', '--list'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\\n').map((line) => line.trim()).filt",
         "disclosed": false,
         "automatic": false
       },
@@ -55,16 +131,60 @@
         "excerpt": "spawnSync(process.execPath, [join(HERE, 'check-store-aab.mjs'), dirOf('good'), '--aab', 'app-release.aab', '--tags-list', 'tags.txt', '--stamp', relative[0]], {",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/android-release-play/templates/scripts/release-android/release-android.ts",
+        "line": 16,
+        "excerpt": "import { execFileSync, spawnSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/android-release-play/templates/scripts/release-android/release-android.ts",
+        "line": 66,
+        "excerpt": "return execFileSync('git', args, { encoding: 'utf8' }).trim();",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/android-release-play/templates/scripts/release-android/release-android.ts",
+        "line": 108,
+        "excerpt": "const verify = spawnSync('npm', ['run', '-s', 'verify'], { stdio: 'inherit' });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/android-release-play/templates/scripts/release-android/release-android.ts",
+        "line": 147,
+        "excerpt": "const result = spawnSync(command.file, command.args, {",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/android-release-play/templates/scripts/release-android/release-android.ts",
+        "line": 189,
+        "excerpt": "const response = await fetch(request.url, {",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
       }
     ],
     "findingTotals": {
-      "shell": 5
+      "network": 3,
+      "downloads-code": 4,
+      "writes-outside": 1,
+      "shell": 11
     },
-    "score": 95,
-    "band": "low",
+    "score": 67,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 10,
-    "filesSkipped": 51
+    "filesScanned": 61,
+    "filesSkipped": 0
   },
   "history": [
     {

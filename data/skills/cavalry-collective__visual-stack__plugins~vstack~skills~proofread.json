@@ -4,16 +4,16 @@
   "repo": "visual-stack",
   "path": "plugins/vstack/skills/proofread",
   "name": "proofread",
-  "description": "Remove AI-sounding phrasing from user-facing copy. Passes the copy the agent is writing, such as a document, UI text, release notes, or a message, to ChatGPT in the user's own browser, then uses the reply as a reference to improve the copy. Use when the user invokes /vstack:proofread or $vstack:proofread, or asks to proofread copy or run it past ChatGPT. Do not use for code review. Run it only when asked, because it sends the copy to an external service.",
+  "description": "Remove AI-sounding phrasing from user-facing copy. Passes the copy the agent is writing, such as a document, UI text, release notes, or a message, to ChatGPT in the user's own browser, then makes the reply the new copy, keeping the agent's facts, code, links, and required formats. Use when the user invokes /vstack:proofread or $vstack:proofread, or asks to proofread copy or run it past ChatGPT. Do not use for code review. Run it only when asked, because it sends the copy to an external service.",
   "stars": 16,
   "category": "coding",
-  "commit": "aa8429b04f33fed2131c557f9b055be375065f43",
-  "contentHash": "cf1d4e7556b1c740a3d184af5598845c2c5771b53394e8142171894b01fe6de3",
+  "commit": "f3ca4c4adf725bbf669fc99340b58a64dc39f05d",
+  "contentHash": "98e4e96681c21b0e6a7efe790259d5c083b9b8e6d53fbf18ba04ca017be8f20d",
   "repoCreatedAt": "2026-07-27T06:47:30Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-24T13:00:25.876Z",
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
@@ -27,8 +27,24 @@
       {
         "ruleId": "shell",
         "file": "plugins/vstack/skills/proofread/SKILL.md",
-        "line": 50,
-        "excerpt": "cat <run-directory>/insert.js",
+        "line": 58,
+        "excerpt": "cat <run-directory>/insert-<batch>.js",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/vstack/skills/proofread/SKILL.md",
+        "line": 85,
+        "excerpt": "node assets/proofread.mjs verify <run-directory>/reply-<batch>.md",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/vstack/skills/proofread/SKILL.md",
+        "line": 103,
+        "excerpt": "node assets/proofread.mjs restore <run-directory>",
         "disclosed": true,
         "automatic": false
       },
@@ -67,6 +83,14 @@
       },
       {
         "ruleId": "shell",
+        "file": "plugins/vstack/skills/proofread/tests/proofread.mjs",
+        "line": 23,
+        "excerpt": "const run = spawnSync(process.execPath, ['--input-type=module'], { input: harness, encoding: 'utf8' })",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
         "file": "plugins/vstack/hooks/hooks.json",
         "line": 9,
         "excerpt": "\"command\": \"node \\\"${CLAUDE_PLUGIN_ROOT}/hooks/round-gate.mjs\\\"\",",
@@ -91,13 +115,13 @@
       }
     ],
     "findingTotals": {
-      "shell": 8,
+      "shell": 11,
       "network": 1
     },
     "score": 92,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 14,
+    "filesScanned": 13,
     "filesSkipped": 0
   },
   "history": [
@@ -128,6 +152,12 @@
     {
       "commit": "aa8429b04f33fed2131c557f9b055be375065f43",
       "scannedAt": "2026-11-24T13:00:25.876Z",
+      "score": 92,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "f3ca4c4adf725bbf669fc99340b58a64dc39f05d",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
       "score": 92,
       "rulesVersion": "1.3.0"
     }

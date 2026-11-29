@@ -4,30 +4,71 @@
   "repo": "vaila",
   "path": ".agents/skills/gke-node-notready",
   "name": "gke-node-notready",
-  "description": "",
+  "description": "Diagnoses GKE nodes reporting NotReady or Unknown status by inspecting node conditions, events, kubelet/containerd logs, and node metrics, then proposing safe remediations. Use when nodes show NotReady, when the kubelet stops posting node status, or when workloads are evicted or stuck Pending due to node health. Don't use for pod-level application failures (use gke-workload-troubleshooting), autoscaler scale-up/scale-down decisions (use gke-cluster-autoscaler), or non-GKE compute.",
   "stars": 21,
   "category": "data",
-  "commit": "da51ae22a70aee6028409d92b24ada657ae11c53",
+  "commit": "0144278f71f977921e3b90043e0b6a764a6b8610",
   "contentHash": "1d358602d8bd9ce0976d336e9fd4ce4147e240491a30d07a05e71e0dbb8e0149",
   "repoCreatedAt": "2024-08-01T19:40:38Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": true,
-  "scannedAt": "2026-11-24T13:00:25.876Z",
+  "incomplete": false,
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
-    "findings": [],
-    "findingTotals": {},
-    "score": 100,
+    "findings": [
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/gke-node-notready/SKILL.md",
+        "line": 51,
+        "excerpt": "kubectl get nodes -o wide",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/gke-node-notready/SKILL.md",
+        "line": 132,
+        "excerpt": "kubectl describe node \"{node_name}\" | sed -n '/Allocated resources/,/Events/p'",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/gke-node-notready/SKILL.md",
+        "line": 154,
+        "excerpt": "kubectl get pods -n kube-system -o wide --field-selector spec.nodeName={node_name}",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/gke-node-notready/SKILL.md",
+        "line": 169,
+        "excerpt": "kubectl get validatingwebhookconfigurations,mutatingwebhookconfigurations",
+        "disclosed": false,
+        "automatic": false
+      }
+    ],
+    "findingTotals": {
+      "shell": 4
+    },
+    "score": 95,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 0,
-    "filesSkipped": 1
+    "filesScanned": 1,
+    "filesSkipped": 0
   },
   "history": [
     {
       "commit": "da51ae22a70aee6028409d92b24ada657ae11c53",
       "scannedAt": "2026-11-24T13:00:25.876Z",
       "score": 100,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "0144278f71f977921e3b90043e0b6a764a6b8610",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
+      "score": 95,
       "rulesVersion": "1.3.0"
     }
   ]

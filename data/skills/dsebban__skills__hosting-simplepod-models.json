@@ -1,0 +1,156 @@
+{
+  "id": "dsebban__skills__hosting-simplepod-models",
+  "owner": "dsebban",
+  "repo": "skills",
+  "path": "hosting-simplepod-models",
+  "name": "hosting-simplepod-models",
+  "description": "Rents a SimplePod GPU, serves an open-weight GGUF model on it with Strata (or llama.cpp), exposes it over trusted HTTPS with Tailscale Funnel, and adds it to Amp as a Custom URL model the user can pick. Also checks its health and speed and stops it. Use when asked to run, host, set up, speed up, check, or stop a SimplePod model in Amp, or about SimplePod GPUs, rentals, balance, or instances. Not for Amp's built-in models or for models running on the user's own machine.",
+  "stars": 82,
+  "category": "other",
+  "commit": "e66c347427dd11d197a6430e9dd1cd639238b702",
+  "contentHash": "5439f26b448e52f85e925e7c06feccf7d399321d11d25692d1b4589b071ae6ed",
+  "repoCreatedAt": "2026-08-18T08:55:59Z",
+  "alsoFoundIn": [],
+  "status": "ok",
+  "incomplete": false,
+  "scannedAt": "2026-11-29T11:07:14.716Z",
+  "scan": {
+    "findings": [
+      {
+        "ruleId": "downloads-code",
+        "file": "hosting-simplepod-models/README.md",
+        "line": 17,
+        "excerpt": "- **Claude Code:** copy this directory to `~/.claude/skills/hosting-simplepod-models/`. The SimplePod MCP server is declared in the SKILL.md frontmatter; if you",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "hosting-simplepod-models/SKILL.md",
+        "line": 43,
+        "excerpt": "- Verify from outside: `curl -sv https://<hostname>.<tailnet>.ts.net/v1/models` shows `SSL certificate verify ok` and HTTP 401 without a key. A new name can tak",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "hosting-simplepod-models/scripts/mint-tailscale-key.sh",
+        "line": 11,
+        "excerpt": "curl -sfS -X POST -H \"Authorization: Bearer $TAILSCALE_API_KEY\" -H 'Content-Type: application/json' \\",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "hosting-simplepod-models/scripts/pod-funnel.sh",
+        "line": 13,
+        "excerpt": "curl -fsSL -o ts.tgz https://pkgs.tailscale.com/stable/tailscale_latest_amd64.tgz",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": [
+          "pkgs.tailscale.com"
+        ]
+      },
+      {
+        "ruleId": "network",
+        "file": "hosting-simplepod-models/scripts/pod-strata-launch.sh",
+        "line": 16,
+        "excerpt": "for i in $(seq 1 40); do sleep 5; curl -s -m 3 http://127.0.0.1:8080/health | grep -q '\"loaded\": true' && break; done",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "hosting-simplepod-models/scripts/pod-strata-launch.sh",
+        "line": 17,
+        "excerpt": "curl -s -m 3 http://127.0.0.1:8080/health; echo",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "hosting-simplepod-models/scripts/pod-strata-report.sh",
+        "line": 8,
+        "excerpt": "curl -s -H \"Authorization: Bearer $K\" http://127.0.0.1:8080/metrics | python3 -c '",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "hosting-simplepod-models/scripts/simplepod-start-script.sh",
+        "line": 9,
+        "excerpt": "apt-get update -qq && apt-get install -y -qq curl ca-certificates pciutils aria2",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "hosting-simplepod-models/scripts/simplepod-start-script.sh",
+        "line": 12,
+        "excerpt": "curl -fsSL --connect-timeout 15 --retry 3 -o /tmp/install.sh https://github.com/Niko1221/Strata/releases/download/v0.2.21/install.sh",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": [
+          "github.com"
+        ]
+      },
+      {
+        "ruleId": "network",
+        "file": "hosting-simplepod-models/scripts/sp.sh",
+        "line": 21,
+        "excerpt": "get() { curl -sfS \"$API$1\" -H \"X-AUTH-TOKEN: $SIMPLEPOD_API_TOKEN\" -H 'Accept: application/json'; }",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "hosting-simplepod-models/scripts/sp.sh",
+        "line": 38,
+        "excerpt": "command -v sshpass >/dev/null || sudo apt-get install -y -qq sshpass >/dev/null",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "hosting-simplepod-models/scripts/sp.sh",
+        "line": 49,
+        "excerpt": "curl -sS -X POST \"$API/instances\" -H \"X-AUTH-TOKEN: $SIMPLEPOD_API_TOKEN\" -H 'Content-Type: application/json' \\",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "hosting-simplepod-models/scripts/sp.sh",
+        "line": 52,
+        "excerpt": "curl -sS -X DELETE \"$API/instances/$1\" -H \"X-AUTH-TOKEN: $SIMPLEPOD_API_TOKEN\" -o /dev/null -w 'DELETE %{http_code}\\n' ;;",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      }
+    ],
+    "findingTotals": {
+      "downloads-code": 3,
+      "network": 10
+    },
+    "score": 80,
+    "band": "low",
+    "rulesVersion": "1.3.0",
+    "filesScanned": 10,
+    "filesSkipped": 0
+  },
+  "history": [
+    {
+      "commit": "e66c347427dd11d197a6430e9dd1cd639238b702",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
+      "score": 80,
+      "rulesVersion": "1.3.0"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "stevehuang0115__crewly__config~skills~agent~core~share-file",
+  "owner": "stevehuang0115",
+  "repo": "crewly",
+  "path": "config/skills/agent/core/share-file",
+  "name": "Share File",
+  "description": "Hand the OWNER a LARGE file you made (an HD video, an archive, up to 4 GB) as a private link they open on their phone, watch right in the page and download. Reverse of request-file. Use instead of Slack, Drive or asking the owner to come to the machine.",
+  "stars": 95,
+  "category": "media",
+  "commit": "f04365b45467060921e75c2127517c5c90777a0d",
+  "contentHash": "74804aae259ec49fe5333bf505c32291f88f35ca2f89bda098dd88cc5ec2d65b",
+  "repoCreatedAt": "2025-09-07T03:19:48Z",
+  "alsoFoundIn": [],
+  "status": "ok",
+  "incomplete": false,
+  "scannedAt": "2026-11-29T11:07:14.716Z",
+  "scan": {
+    "findings": [
+      {
+        "ruleId": "shell",
+        "file": "config/skills/agent/core/share-file/SKILL.md",
+        "line": 38,
+        "excerpt": "bash execute.sh --path out/final.mp4 --note \"the HD cut, 1.2 GB\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "config/skills/agent/core/share-file/execute.sh",
+        "line": 110,
+        "excerpt": "curl -sS -o /dev/null -w '%{http_code}' --connect-timeout 30 --retry 3 --retry-delay 3 -X PUT -T \"$file\" \"$@\" \"$url\" 2>/dev/null || printf '000'",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "config/skills/agent/core/share-file/execute.test.sh",
+        "line": 55,
+        "excerpt": "for i in $(seq 1 30); do curl -s -o /dev/null -m 0.2 \"http://127.0.0.1:${PORT}/\" 2>/dev/null && break; sleep 0.1; done",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      }
+    ],
+    "findingTotals": {
+      "shell": 1,
+      "network": 2
+    },
+    "score": 92,
+    "band": "low",
+    "rulesVersion": "1.3.0",
+    "filesScanned": 3,
+    "filesSkipped": 0
+  },
+  "history": [
+    {
+      "commit": "f04365b45467060921e75c2127517c5c90777a0d",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
+      "score": 92,
+      "rulesVersion": "1.3.0"
+    }
+  ]
+}

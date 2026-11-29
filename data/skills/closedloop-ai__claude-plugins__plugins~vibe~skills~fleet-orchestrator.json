@@ -7,27 +7,67 @@
   "description": "Use when you run delivery work for a human operator who does QA and merges: several workers at once (Codex or vibe sessions and Claude subagents) delivering parallel pull requests on one machine or several, one writer delivering one pull request, or a session with no writer at all (design, research or analysis). Covers who may write where, orchestration state that survives a reboot, restart or compaction, starting, resuming and steering Codex threads bound to a worktree, Codex budget rules, a Claude takeover of a dead Codex writer, CPU and shared e2e stack slot locks across machines, agent-first QA and review before merge, pushback on flags and extra code paths, a lessons ledger, and how to report to the operator. Pairs with codex-fleet-monitor for watching the fleet.",
   "stars": 122,
   "category": "coding",
-  "commit": "f9fbdc55c4c883e81085424ae292080132db2578",
-  "contentHash": "cb3e901fb8c603e31cbe553cc22d2eca1ca2187036bcccd92d1c54800e874ba6",
+  "commit": "39449841a51ec9a37e1eee5353726ab71fa8ff1c",
+  "contentHash": "7c023a54580fcf1459d12a3abb0fb6107169ef169f72535da51e3be9367c50b5",
   "repoCreatedAt": "2026-03-04T17:01:44Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-24T13:00:25.876Z",
+  "scannedAt": "2026-11-29T11:07:14.716Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
-        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.mjs",
-        "line": 104,
+        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board-release.mjs",
+        "line": 1,
         "excerpt": "import { execFileSync } from \"node:child_process\";",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
-        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.mjs",
-        "line": 175,
+        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board-release.mjs",
+        "line": 12,
+        "excerpt": "return execFileSync(process.env.BOARD_GH || \"gh\", [\"pr\", \"view\", String(row.pr), \"-R\", row.repo, \"--json\", field, \"-q\", `.${field}`],",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board-release.mjs",
+        "line": 23,
+        "excerpt": "return execFileSync('git', ['-C', worktree, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30_000 }).trim();",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board-scope-lock.test.mjs",
+        "line": 2,
+        "excerpt": "import { spawnSync } from \"node:child_process\";",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board-scope-lock.test.mjs",
+        "line": 46,
+        "excerpt": "const run = (args, env = ghResponse([LESSONS_PR])) => spawnSync(process.execPath, [BOARD, dir, ...args], {",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board-view.mjs",
+        "line": 3,
+        "excerpt": "import { execFileSync } from \"node:child_process\";",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board-view.mjs",
+        "line": 55,
         "excerpt": "const git = (args) => execFileSync(\"git\", [\"-C\", worktree, ...args], { encoding: \"utf8\", stdio: [\"ignore\", \"pipe\", \"ignore\"], timeout: 10_000 });",
         "disclosed": true,
         "automatic": false
@@ -35,31 +75,47 @@
       {
         "ruleId": "shell",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.mjs",
-        "line": 313,
-        "excerpt": "return execFileSync(process.env.BOARD_GH || \"gh\", [\"pr\", \"view\", String(row.pr), \"-R\", row.repo, \"--json\", field, \"-q\", `.${field}`],",
+        "line": 110,
+        "excerpt": "import { execFileSync } from \"node:child_process\";",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.mjs",
-        "line": 324,
-        "excerpt": "return execFileSync('git', ['-C', worktree, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30_000 }).trim();",
+        "line": 182,
+        "excerpt": "return capturedJson(execFileSync(process.env.BOARD_GH || \"gh\",",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.mjs",
+        "line": 245,
+        "excerpt": "execFileSync(process.env.BOARD_GH || \"gh\", [\"pr\", \"ready\", String(row.pr), \"--repo\", row.repo, ...(hold ? [\"--undo\"] : [])],",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.mjs",
+        "line": 354,
+        "excerpt": "const pulls = capturedJson(execFileSync(process.env.BOARD_GH || \"gh\",",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.test.mjs",
-        "line": 2,
-        "excerpt": "import { execFileSync, spawnSync } from 'node:child_process';",
+        "line": 3,
+        "excerpt": "import { execFile, execFileSync, spawnSync } from 'node:child_process';",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.test.mjs",
-        "line": 31,
+        "line": 35,
         "excerpt": "const run = (args, env = {}) => spawnSync(process.execPath, [path.join(HERE, 'board.mjs'), ...args], { encoding: 'utf8', env: { ...process.env, ...env } });",
         "disclosed": true,
         "automatic": false
@@ -67,7 +123,23 @@
       {
         "ruleId": "shell",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.test.mjs",
-        "line": 76,
+        "line": 77,
+        "excerpt": "const audit = spawnSync(process.execPath, [path.join(HERE, 'status-audit.mjs'), '--snapshot', file, '--board', dir], { encoding: 'utf8' });",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.test.mjs",
+        "line": 111,
+        "excerpt": "const launch = spawnSync('bash', [path.join(HERE, 'fleet.sh'), dir, 'local', 'session', 'turn', 'other',",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.test.mjs",
+        "line": 210,
         "excerpt": "const result = spawnSync('git', ['-C', wt, '-c', 'user.name=Test', '-c', 'user.email=test', ...args], { encoding: 'utf8' });",
         "disclosed": true,
         "automatic": false
@@ -75,7 +147,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.test.mjs",
-        "line": 178,
+        "line": 312,
         "excerpt": "const result = spawnSync('git', ['-C', wt, '-c', 'user.name=Test', '-c', 'user.email=test', ...args], { encoding: 'utf8' });",
         "disclosed": true,
         "automatic": false
@@ -83,7 +155,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.test.mjs",
-        "line": 245,
+        "line": 380,
         "excerpt": "const helpers = (args) => spawnSync(process.execPath, [path.join(HERE, 'helpers.mjs'), dir, ...args], { encoding: 'utf8' });",
         "disclosed": true,
         "automatic": false
@@ -91,7 +163,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.test.mjs",
-        "line": 436,
+        "line": 572,
         "excerpt": "const git = (...args) => spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8' });",
         "disclosed": true,
         "automatic": false
@@ -99,80 +171,8 @@
       {
         "ruleId": "shell",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.test.mjs",
-        "line": 562,
+        "line": 698,
         "excerpt": "execFileSync('git', ['init', '-q', worktree]);",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.test.mjs",
-        "line": 563,
-        "excerpt": "const gitDir = execFileSync('git', ['-C', worktree, 'rev-parse', '--absolute-git-dir'], { encoding: 'utf8' }).trim();",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/board.test.mjs",
-        "line": 630,
-        "excerpt": "const git = (...args) => execFileSync('git', ['-C', wt, '-c', 'user.name=t', '-c', 'user.email=t', ...args], { encoding: 'utf8' }).trim();",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/codex-session-worktree.test.mjs",
-        "line": 2,
-        "excerpt": "import { execFileSync, spawnSync } from 'node:child_process';",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/codex-session-worktree.test.mjs",
-        "line": 20,
-        "excerpt": "return execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8' }).trim();",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/codex-session-worktree.test.mjs",
-        "line": 30,
-        "excerpt": "execFileSync('git', ['init', '-q', '-b', 'main', repo]);",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/codex-session-worktree.test.mjs",
-        "line": 253,
-        "excerpt": "execFileSync('git', ['init', '-q', '-b', 'vibe/example', fake]);",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/codex-session-worktree.test.mjs",
-        "line": 297,
-        "excerpt": "const result = spawnSync(process.execPath, [new URL('./codex-session.mjs', import.meta.url).pathname,",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/codex-session-worktree.test.mjs",
-        "line": 325,
-        "excerpt": "const result = spawnSync(process.execPath, [new URL('./codex-session.mjs', import.meta.url).pathname,",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/vibe/skills/fleet-orchestrator/scripts/codex-session-worktree.test.mjs",
-        "line": 359,
-        "excerpt": "const result = spawnSync(process.execPath, [new URL('./codex-session.mjs', import.meta.url).pathname,",
         "disclosed": true,
         "automatic": false
       },
@@ -195,7 +195,7 @@
       {
         "ruleId": "writes-outside",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/fleet-capture.test.mjs",
-        "line": 12,
+        "line": 13,
         "excerpt": "writeFileSync(join(f.root, 'bin', 'node'), `#!/usr/bin/env bash\\ncase \"$1\" in *ship-plugins.mjs|*work-dir.mjs|*skill-freshness.mjs|*owned-state.mjs|*fleet-remot",
         "disclosed": true,
         "automatic": false
@@ -203,7 +203,7 @@
       {
         "ruleId": "writes-outside",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/fleet-capture.test.mjs",
-        "line": 188,
+        "line": 189,
         "excerpt": "writeFileSync(join(f.root, 'bin', 'ssh'), `#!/usr/bin/env bash\\ncase \"\\${@: -1}\" in *slot-lock.sh*) sleep 3 ;; esac\\nexec bash -c \"\\${@: -1}\"\\n`);",
         "disclosed": true,
         "automatic": false
@@ -324,7 +324,7 @@
         "ruleId": "writes-outside",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/fleet-test-support.mjs",
         "line": 28,
-        "excerpt": "writeFileSync(join(bin, 'node'), `#!/usr/bin/env bash\\ncase \"$1\" in *ship-plugins.mjs|*work-dir.mjs|*skill-freshness.mjs|*owned-state.mjs|*fleet-remote-evidence",
+        "excerpt": "writeFileSync(join(bin, 'node'), `#!/usr/bin/env bash\\nif [[ \"$1\" == *codex-session.mjs && \"$2\" == verified-plugin-root ]]; then exec ${JSON.stringify(process.e",
         "disclosed": true,
         "automatic": false
       },
@@ -332,8 +332,61 @@
         "ruleId": "writes-outside",
         "file": "plugins/vibe/skills/fleet-orchestrator/scripts/fleet-test-support.mjs",
         "line": 52,
-        "excerpt": "writeFileSync(join(f.root, 'bin', 'node'), `#!/usr/bin/env bash\\ncase \"$1\" in *ship-plugins.mjs|*work-dir.mjs|*skill-freshness.mjs|*owned-state.mjs|*fleet-remot",
+        "excerpt": "writeFileSync(join(f.root, 'bin', 'node'), `#!/usr/bin/env bash\\nif [[ \"$1\" == *codex-session.mjs && \"$2\" == verified-plugin-root ]]; then exec ${JSON.stringify",
         "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "plugins/vibe/skills/fleet-orchestrator/templates/cloud-env-setup.sh",
+        "line": 28,
+        "excerpt": "$SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "plugins/vibe/skills/fleet-orchestrator/templates/cloud-env-setup.sh",
+        "line": 37,
+        "excerpt": "curl -LsSf https://astral.sh/uv/install.sh | sh || echo \"uv failed\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/vibe/skills/fleet-orchestrator/templates/cloud-env-setup.sh",
+        "line": 37,
+        "excerpt": "curl -LsSf https://astral.sh/uv/install.sh | sh || echo \"uv failed\"",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": [
+          "astral.sh"
+        ]
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/vibe/skills/fleet-orchestrator/templates/cloud-env-setup.sh",
+        "line": 49,
+        "excerpt": "F=$(curl -fsSL \"$BASE/SHASUMS256.txt\" \\",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/vibe/skills/fleet-orchestrator/templates/cloud-env-setup.sh",
+        "line": 53,
+        "excerpt": "curl -fsSL \"$BASE/$F\" -o /tmp/n24.tar.xz || echo \"n24 dl failed\"",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "plugins/vibe/skills/fleet-orchestrator/templates/cloud-env-setup.sh",
+        "line": 62,
+        "excerpt": "for b in node npm npx corepack; do",
+        "disclosed": false,
         "automatic": false
       },
       {
@@ -359,17 +412,26 @@
         "excerpt": "\"command\": \"pnpm vibe up\"",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "plugins/vibe/lib/vibe/scripts/cloud-workflow-runner.mjs",
+        "line": 243,
+        "excerpt": "for (const tool of [\"uv\", \"uvx\"]) {",
+        "disclosed": false,
+        "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 407,
-      "writes-outside": 40,
-      "downloads-code": 3
+      "shell": 467,
+      "writes-outside": 44,
+      "downloads-code": 7,
+      "network": 3
     },
-    "score": 77,
+    "score": 74,
     "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 180,
+    "filesScanned": 228,
     "filesSkipped": 1
   },
   "history": [
@@ -377,6 +439,12 @@
       "commit": "f9fbdc55c4c883e81085424ae292080132db2578",
       "scannedAt": "2026-11-24T13:00:25.876Z",
       "score": 77,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "39449841a51ec9a37e1eee5353726ab71fa8ff1c",
+      "scannedAt": "2026-11-29T11:07:14.716Z",
+      "score": 74,
       "rulesVersion": "1.3.0"
     }
   ]
