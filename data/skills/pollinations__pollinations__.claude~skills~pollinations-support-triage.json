@@ -4,22 +4,22 @@
   "repo": "pollinations",
   "path": ".claude/skills/pollinations-support-triage",
   "name": "pollinations-support-triage",
-  "description": "Investigate Pollinations support email against production code, D1, Tinybird and Stripe; review one case at a time with a branded HTML preview and English translation. Use for email support, not GitHub triage or posting.",
-  "stars": 5331,
+  "description": "Review and answer private Pollinations support email. Use for inbox triage and individual account, usage or billing cases, with an HTML reply preview and English translation when needed.",
+  "stars": 5343,
   "category": "coding",
-  "commit": "6d838d304ff49451fcad9fda9eac979e5209ced6",
-  "contentHash": "857a35b780097376ba0b344ec5c32818f4e4ae10a456889974ed1303246ccb9d",
+  "commit": "ae89752570ac9087b61b4272135ea73df8966946",
+  "contentHash": "fa07a2337be942b08967758c04f5c307abe4acb1ea9d5a7a73b6d58bf93d7832",
   "repoCreatedAt": "2021-04-15T10:57:14Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-25T11:49:36.262Z",
+  "scannedAt": "2026-11-30T12:29:43.957Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": ".claude/skills/pollinations-support-triage/SKILL.md",
-        "line": 108,
+        "line": 112,
         "excerpt": "python3 -m http.server <free-port> --bind 127.0.0.1 --directory /absolute/session",
         "disclosed": true,
         "automatic": false
@@ -28,19 +28,62 @@
         "ruleId": "downloads-code",
         "file": ".claude/skills/pollinations-support-triage/references/local-access.md",
         "line": 76,
-        "excerpt": "| Cloudflare/D1 | `wrangler whoami`; match the account/database against `enter.pollinations.ai/wrangler.toml` production configuration. From that service direct",
+        "excerpt": "| Cloudflare/D1 | Follow [Production D1 Query Safety](../../../../AGENTS.md#production-d1-query-safety-critical). Use `wrangler whoami` and `enter.pollinations.",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "AGENTS.md",
+        "line": 65,
+        "excerpt": "curl \"http://localhost:8788/image/test?model=flux\" -H \"Authorization: Bearer $TOKEN\"",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "AGENTS.md",
+        "line": 66,
+        "excerpt": "curl \"http://localhost:8788/v1/chat/completions\" -H \"Authorization: Bearer $TOKEN\" ...",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "AGENTS.md",
+        "line": 161,
+        "excerpt": "- Run `npx @biomejs/biome check --write <file>` after edits and before commits. It runs the repo's own Biome once `npm ci` has installed it; a bare `npx biome` ",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "AGENTS.md",
+        "line": 195,
+        "excerpt": "npx vitest run --testNamePattern=\"name\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "AGENTS.md",
+        "line": 196,
+        "excerpt": "npx vitest run test/file.test.ts",
         "disclosed": false,
         "automatic": false
       }
     ],
     "findingTotals": {
       "shell": 1,
-      "downloads-code": 1
+      "downloads-code": 4,
+      "network": 2
     },
-    "score": 82,
-    "band": "low",
+    "score": 77,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 3,
+    "filesScanned": 5,
     "filesSkipped": 0
   },
   "history": [
@@ -66,6 +109,12 @@
       "commit": "6d838d304ff49451fcad9fda9eac979e5209ced6",
       "scannedAt": "2026-11-25T11:49:36.262Z",
       "score": 82,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "ae89752570ac9087b61b4272135ea73df8966946",
+      "scannedAt": "2026-11-30T12:29:43.957Z",
+      "score": 77,
       "rulesVersion": "1.3.0"
     }
   ]

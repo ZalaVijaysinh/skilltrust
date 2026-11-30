@@ -5,15 +5,15 @@
   "path": "skills/hunt-open-redirect",
   "name": "hunt-open-redirect",
   "description": "Hunt Open Redirect",
-  "stars": 30,
+  "stars": 31,
   "category": "other",
-  "commit": "2984de11956e413008c6f98121cd141c499e47a3",
-  "contentHash": "969040dd7db598b3975c765e362c178dfe1ad60713044998a51ae86932d37b5f",
+  "commit": "65fcb128b1539cd95349a0bd31c1fb348f69f782",
+  "contentHash": "37869938431d9a868b2cd8273726b0fa7ad87e4c35e36d7d4c81a329742db524",
   "repoCreatedAt": "2026-05-25T19:06:03Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-08T09:45:03.483Z",
+  "scannedAt": "2026-11-30T12:29:43.957Z",
   "scan": {
     "findings": [
       {
@@ -28,7 +28,7 @@
         "ruleId": "shell",
         "file": "skills/hunt-open-redirect/SKILL.md",
         "line": 108,
-        "excerpt": "COLLAB=\"https://evil.com\"",
+        "excerpt": "COLLAB=\"https://redirect-test.example\"",
         "disclosed": false,
         "automatic": false
       },
@@ -37,7 +37,7 @@
         "file": "skills/hunt-open-redirect/SKILL.md",
         "line": 110,
         "excerpt": "LOC=$(curl -s -I --max-redirs 0 \"$url\" | grep -i \"^location:\")",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": false,
         "hosts": []
       },
@@ -46,7 +46,7 @@
         "file": "skills/hunt-open-redirect/SKILL.md",
         "line": 111,
         "excerpt": "STATUS=$(curl -s -o /dev/null -w \"%{http_code}\" --max-redirs 0 \"$url\")",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": false,
         "hosts": []
       },
@@ -63,7 +63,7 @@
         "file": "skills/hunt-open-redirect/SKILL.md",
         "line": 128,
         "excerpt": "LOC=$(curl -s -I --max-redirs 0 \"${BASE_URL}${P}\" | grep -i \"^location:\")",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": false,
         "hosts": []
       },
@@ -87,8 +87,8 @@
         "ruleId": "network",
         "file": "skills/hunt-open-redirect/SKILL.md",
         "line": 152,
-        "excerpt": "curl -sv \"$OAUTH_URL?response_type=code&client_id=CLIENT_ID&redirect_uri=https://$TARGET/redirect%3Furl%3Dhttps%3A%2F%2Fevil.com\" 2>&1 | grep -i \"location:\"",
-        "disclosed": false,
+        "excerpt": "curl -sv \"$OAUTH_URL?response_type=code&client_id=CLIENT_ID&redirect_uri=https://$TARGET/redirect%3Furl%3Dhttps%3A%2F%2Fredirect-test.example\" 2>&1 | grep -i \"l",
+        "disclosed": true,
         "automatic": false,
         "hosts": [
           "$target"
@@ -98,19 +98,19 @@
         "ruleId": "network",
         "file": "skills/hunt-open-redirect/SKILL.md",
         "line": 158,
-        "excerpt": "curl -s \"https://$TARGET/proxy?url=https://evil.com/redirect-to-169.254.169.254/latest/meta-data/\"",
-        "disclosed": false,
+        "excerpt": "curl -s \"https://$TARGET/proxy?url=https://redirect-test.example/redirect-to-169.254.169.254/latest/meta-data/\"",
+        "disclosed": true,
         "automatic": false,
         "hosts": [
           "$target",
-          "evil.com"
+          "redirect-test.example"
         ]
       },
       {
         "ruleId": "shell",
         "file": "skills/hunt-open-redirect/SKILL.md",
         "line": 158,
-        "excerpt": "curl -s \"https://$TARGET/proxy?url=https://evil.com/redirect-to-169.254.169.254/latest/meta-data/\"",
+        "excerpt": "curl -s \"https://$TARGET/proxy?url=https://redirect-test.example/redirect-to-169.254.169.254/latest/meta-data/\"",
         "disclosed": false,
         "automatic": false
       },
@@ -119,7 +119,7 @@
         "file": "skills/hunt-open-redirect/SKILL.md",
         "line": 161,
         "excerpt": "curl -s \"https://$TARGET/fetch?url=http://169.254.169.254/latest/meta-data/\" \\",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": false,
         "hosts": [
           "$target",
@@ -147,7 +147,7 @@
         "file": "skills/hunt-open-redirect/SKILL.md",
         "line": 178,
         "excerpt": "xargs -I{} curl -s -o /dev/null -w \"%{http_code} %{redirect_url}\\n\" --max-redirs 0 {}",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": false,
         "hosts": []
       },
@@ -165,7 +165,7 @@
       "network": 7,
       "downloads-code": 1
     },
-    "score": 75,
+    "score": 77,
     "band": "review",
     "rulesVersion": "1.3.0",
     "filesScanned": 2,
@@ -182,6 +182,12 @@
       "commit": "2984de11956e413008c6f98121cd141c499e47a3",
       "scannedAt": "2026-11-08T09:45:03.483Z",
       "score": 75,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "65fcb128b1539cd95349a0bd31c1fb348f69f782",
+      "scannedAt": "2026-11-30T12:29:43.957Z",
+      "score": 77,
       "rulesVersion": "1.3.0"
     }
   ]

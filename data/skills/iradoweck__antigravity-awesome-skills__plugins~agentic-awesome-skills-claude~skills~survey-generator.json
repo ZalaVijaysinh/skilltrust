@@ -5,22 +5,22 @@
   "path": "plugins/agentic-awesome-skills-claude/skills/survey-generator",
   "name": "survey-generator",
   "description": "Generate source-backed AI/ML survey paper artifacts with curated bibliographies and Fireworks/Kimi HTML rendering.",
-  "stars": 30,
+  "stars": 31,
   "category": "research",
-  "commit": "2984de11956e413008c6f98121cd141c499e47a3",
-  "contentHash": "cf6971b97549d1338d8b58004196d591f3fce4bd1dcf0b233ad5776b9559a5d2",
+  "commit": "65fcb128b1539cd95349a0bd31c1fb348f69f782",
+  "contentHash": "e41cbaaa9c33ed4b8fca94a1885b5912afd4772cf579e45faaa48f4f7d5d3a56",
   "repoCreatedAt": "2026-05-25T19:06:03Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-08T09:45:03.483Z",
+  "scannedAt": "2026-11-30T12:29:43.957Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": "plugins/agentic-awesome-skills-claude/skills/survey-generator/SKILL.md",
         "line": 91,
-        "excerpt": "python3 build_artifact.py",
+        "excerpt": "python3 \"{SKILL_DIR}/build_artifact.py\" --bundle \"{WORKSPACE}/research_bundle.json\" --output-dir \"{WORKSPACE}/survey-output\" --model \"{VERIFIED_FIREWORKS_MODEL}",
         "disclosed": false,
         "automatic": false
       },
@@ -28,14 +28,14 @@
         "ruleId": "shell",
         "file": "plugins/agentic-awesome-skills-claude/skills/survey-generator/SKILL.md",
         "line": 99,
-        "excerpt": "FIREWORKS_MODEL=accounts/fireworks/models/kimi-k2p5 python3 build_artifact.py",
+        "excerpt": "FIREWORKS_MODEL=accounts/fireworks/models/kimi-k2p5 python3 \"{SKILL_DIR}/build_artifact.py\" --bundle \"{WORKSPACE}/research_bundle.json\" --output-dir \"{WORKSPACE",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "network",
         "file": "plugins/agentic-awesome-skills-claude/skills/survey-generator/build_artifact.py",
-        "line": 23,
+        "line": 26,
         "excerpt": "import urllib.request",
         "disclosed": true,
         "automatic": false,
@@ -44,7 +44,16 @@
       {
         "ruleId": "network",
         "file": "plugins/agentic-awesome-skills-claude/skills/survey-generator/build_artifact.py",
-        "line": 110,
+        "line": 162,
+        "excerpt": "class NoRedirect(urllib.request.HTTPRedirectHandler):",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/agentic-awesome-skills-claude/skills/survey-generator/build_artifact.py",
+        "line": 179,
         "excerpt": "req = urllib.request.Request(",
         "disclosed": true,
         "automatic": false,
@@ -53,8 +62,8 @@
       {
         "ruleId": "network",
         "file": "plugins/agentic-awesome-skills-claude/skills/survey-generator/build_artifact.py",
-        "line": 122,
-        "excerpt": "with urllib.request.urlopen(req, timeout=600) as resp:",
+        "line": 191,
+        "excerpt": "with urllib.request.build_opener(NoRedirect()).open(req, timeout=120) as resp:",
         "disclosed": true,
         "automatic": false,
         "hosts": []
@@ -62,7 +71,7 @@
     ],
     "findingTotals": {
       "shell": 2,
-      "network": 3
+      "network": 4
     },
     "score": 92,
     "band": "low",
@@ -80,6 +89,12 @@
     {
       "commit": "2984de11956e413008c6f98121cd141c499e47a3",
       "scannedAt": "2026-11-08T09:45:03.483Z",
+      "score": 92,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "65fcb128b1539cd95349a0bd31c1fb348f69f782",
+      "scannedAt": "2026-11-30T12:29:43.957Z",
       "score": 92,
       "rulesVersion": "1.3.0"
     }

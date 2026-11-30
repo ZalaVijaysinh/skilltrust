@@ -4,7 +4,7 @@
   "repo": "GeneTind-Life-Skills",
   "path": "skills/bio-workflows-tcr-pipeline",
   "name": "bio-workflows-tcr-pipeline",
-  "description": "",
+  "description": "Orchestrates an end-to-end immune-repertoire pipeline from FASTQ to clonotypes, diversity, overlap, somatic hypermutation and lineages, routing on two forks. Use when deciding bulk vs single-cell (bulk amplicon/RNA-seq -> MiXCR analyze preset -> VDJtools/immunarch depth-normalized diversity and overlap -> figures; 10x paired VDJ -> MiXCR 10x preset or Cell Ranger -> scirpy gene-expression integration, chain QC, clonotype clusters); and TCR vs BCR (TCR -> exact CDR3-nt+V/J clonotypes, VDJtools diversity is fine; BCR -> somatic hypermutation makes exact clonotypes wrong -> Immcantation distToNearest/findThreshold clonal clustering, germline reconstruction, SHM, Dowser lineages); selecting the MiXCR 4.x preset by chemistry and activating its license; downsampling to equal depth before comparing diversity or overlap; and optionally annotating antigen specificity.",
   "stars": 18,
   "category": "other",
   "commit": "908229c955510a1841b216e8bf58f6b22818d4dc",
@@ -13,22 +13,46 @@
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": true,
-  "scannedAt": "2026-11-25T11:49:36.262Z",
+  "scannedAt": "2026-11-30T12:29:43.957Z",
   "scan": {
     "findings": [
       {
-        "ruleId": "downloads-code",
-        "file": "skills/bio-workflows-tcr-pipeline/usage-guide.md",
-        "line": 23,
-        "excerpt": "pip install scirpy mudata scanpy",
+        "ruleId": "shell",
+        "file": "skills/bio-workflows-tcr-pipeline/SKILL.md",
+        "line": 102,
+        "excerpt": "mixcr activate-license                 # or: export MI_LICENSE_FILE=/path/mi.license",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/bio-workflows-tcr-pipeline/SKILL.md",
+        "line": 124,
+        "excerpt": "mixcr analyze generic-amplicon \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/bio-workflows-tcr-pipeline/SKILL.md",
+        "line": 146,
+        "excerpt": "mixcr exportClones -c TRB results/sample.clns results/sample.clones_TRB.tsv",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/bio-workflows-tcr-pipeline/SKILL.md",
+        "line": 161,
+        "excerpt": "vdjtools DownSample -x 50000 -m metadata.txt ds/",
         "disclosed": false,
         "automatic": false
       }
     ],
     "findingTotals": {
-      "downloads-code": 1
+      "shell": 4
     },
-    "score": 85,
+    "score": 95,
     "band": "low",
     "rulesVersion": "1.3.0",
     "filesScanned": 1,

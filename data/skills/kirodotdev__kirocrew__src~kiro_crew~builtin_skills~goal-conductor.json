@@ -5,21 +5,29 @@
   "path": "src/kiro_crew/builtin_skills/goal-conductor",
   "name": "goal-conductor",
   "description": "Own a goal too large for one session ('clear the flaky-test backlog', 'push N PRs green') end to end via the work ledger — decompose into items, one session per item, read worker status as data, verify claims with the acceptance evaluator, decide each round until done. Use when handed such a goal.",
-  "stars": 5081,
+  "stars": 5147,
   "category": "data",
-  "commit": "ba5506578fb19a9e74c8381aa4d902ef666f2177",
-  "contentHash": "953a9414bde64d09234093250fcdd516c768b633ca46152417fa856cc5614e40",
+  "commit": "6c30750d3dcbc4e7b8c06dc3f789d75a6a642827",
+  "contentHash": "d3cba634ab5b28c6ba7ddef99537c4883f9be8ee663ccc59ac476f1f346d40c3",
   "repoCreatedAt": "2026-07-16T21:21:54Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-25T11:49:36.262Z",
+  "scannedAt": "2026-11-30T12:29:43.957Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
+        "file": "src/kiro_crew/builtin_skills/goal-conductor/references/tools-and-evaluator.md",
+        "line": 34,
+        "excerpt": "with no `kiro_crew` importable, the script falls back to plain `subprocess.run`.",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
         "file": "src/kiro_crew/builtin_skills/goal-conductor/scripts/accept_eval.py",
-        "line": 70,
+        "line": 82,
         "excerpt": "No model-authored argv ever reaches subprocess.",
         "disclosed": true,
         "automatic": false
@@ -27,7 +35,7 @@
       {
         "ruleId": "shell",
         "file": "src/kiro_crew/builtin_skills/goal-conductor/scripts/accept_eval.py",
-        "line": 103,
+        "line": 115,
         "excerpt": "- No shell. argv arrays only, subprocess.run(shell=False).",
         "disclosed": true,
         "automatic": false
@@ -35,22 +43,46 @@
       {
         "ruleId": "shell",
         "file": "src/kiro_crew/builtin_skills/goal-conductor/scripts/accept_eval.py",
-        "line": 236,
-        "excerpt": "proc = subprocess.run(  # noqa: S603 - argv array, no shell, script-built",
+        "line": 233,
+        "excerpt": "\"\"\"``subprocess.run``, except that on Windows a timeout also ends the child's tree.",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "src/kiro_crew/builtin_skills/goal-conductor/scripts/accept_eval.py",
-        "line": 251,
+        "line": 240,
+        "excerpt": "``kiro_crew`` importable, this is plain ``subprocess.run``, so the script",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "src/kiro_crew/builtin_skills/goal-conductor/scripts/accept_eval.py",
+        "line": 247,
+        "excerpt": "run = getattr(platform_compat, \"run_killing_tree_on_timeout\", subprocess.run)",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "src/kiro_crew/builtin_skills/goal-conductor/scripts/accept_eval.py",
+        "line": 249,
+        "excerpt": "run = subprocess.run",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "src/kiro_crew/builtin_skills/goal-conductor/scripts/accept_eval.py",
+        "line": 291,
         "excerpt": "except subprocess.TimeoutExpired:",
         "disclosed": true,
         "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 4
+      "shell": 8
     },
     "score": 97,
     "band": "low",
@@ -80,6 +112,12 @@
     {
       "commit": "ba5506578fb19a9e74c8381aa4d902ef666f2177",
       "scannedAt": "2026-11-25T11:49:36.262Z",
+      "score": 97,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "6c30750d3dcbc4e7b8c06dc3f789d75a6a642827",
+      "scannedAt": "2026-11-30T12:29:43.957Z",
       "score": 97,
       "rulesVersion": "1.3.0"
     }

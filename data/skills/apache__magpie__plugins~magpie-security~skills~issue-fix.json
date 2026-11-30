@@ -5,47 +5,47 @@
   "path": "plugins/magpie-security/skills/issue-fix",
   "name": "issue-fix",
   "description": "Fix a tracked security issue in a public `<upstream>` PR: sync the\ntracker, propose a plan, and on confirmation write the change, open\nthe PR from the user's fork (on Subversion: share a private patch\nand commit once the team clears it), and update the tracker. Public\ncontent never reveals the CVE or the security nature of the change.",
-  "stars": 155,
+  "stars": 160,
   "category": "security",
-  "commit": "d4b9ec7bd72d068febb90c4ae81bc308655fe8c6",
-  "contentHash": "e1c5bab684028d7946db5bb8f5cbcf72077b65de699cd8a8bd0b03f59fa01692",
+  "commit": "dbdfc2b820739bda27da97eab127d53bc2592bbc",
+  "contentHash": "ff57316af6cd393fac8114c9af759267fa8d641396571df88b024313115fed52",
   "repoCreatedAt": "2026-04-28T18:59:46Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": false,
-  "scannedAt": "2026-11-25T11:49:36.262Z",
+  "incomplete": true,
+  "scannedAt": "2026-11-30T12:29:43.957Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": "plugins/magpie-security/skills/issue-fix/SKILL.md",
-        "line": 53,
-        "excerpt": "PYTHONPATH=\"$(python3 -I -c 'import hashlib,os,sys;h,d,m,i=sys.argv[1:];r=os.path.realpath(os.curdir);s=os.stat(r);p=os.path.join(h,d,hashlib.sha256(r.encode())",
+        "line": 52,
+        "excerpt": "PYTHONPATH=\"$(magpie-python -I -c 'import hashlib,os,sys;h,d,m,i=sys.argv[1:];r=os.path.realpath(os.curdir);s=os.stat(r);p=os.path.join(h,d,hashlib.sha256(r.enc",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/magpie-security/skills/issue-fix/SKILL.md",
-        "line": 224,
+        "line": 211,
         "excerpt": "uv run --project <framework>/tools/vcs magpie-vcs -C <working-copy> fix-flow --declared <source-control value>",
         "disclosed": true,
         "automatic": false
       },
       {
-        "ruleId": "shell",
-        "file": "plugins/magpie-security/skills/issue-fix/SKILL.md",
-        "line": 369,
-        "excerpt": "gh pr create --web --repo <upstream> --base <base-branch> \\",
-        "disclosed": true,
+        "ruleId": "writes-outside",
+        "file": "plugins/magpie-security/skills/issue-fix/handoff.md",
+        "line": 101,
+        "excerpt": "(umask 077 && mkdir -p ~/.cache/apache-magpie/handoff && chmod 700 ~/.cache/apache-magpie/handoff && set -C && : > ~/.cache/apache-magpie/handoff/<file>)",
+        "disclosed": false,
         "automatic": false
       },
       {
-        "ruleId": "shell",
-        "file": "plugins/magpie-security/skills/issue-fix/SKILL.md",
-        "line": 379,
-        "excerpt": "gh pr edit <PR-NUMBER> --repo <upstream> --add-label \"<backport-label>\"",
-        "disclosed": true,
+        "ruleId": "writes-outside",
+        "file": "plugins/magpie-security/skills/issue-fix/handoff.md",
+        "line": 116,
+        "excerpt": "5. When the PR is open, paste its URL back into this session, and remove the file (`rm ~/.cache/apache-magpie/handoff/<file>`).",
+        "disclosed": false,
         "automatic": false
       },
       {
@@ -58,40 +58,8 @@
       },
       {
         "ruleId": "downloads-code",
-        "file": "plugins/magpie-security/skills/issue-fix/vetted-git-publish.md",
-        "line": 17,
-        "excerpt": "uvx --from ~/.claude/magpie/vetted-ops vetted-op-git --caller security-issue-fix <operation> <param> …",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "plugins/magpie-security/skills/issue-fix/vetted-git-publish.md",
-        "line": 40,
-        "excerpt": "| Check | `uvx --from ~/.cache/apache-magpie/vetted-ops/current vetted-op-checks <worktree> <workspace>/<paths-file>`, inside the sandbox (it is never excluded ",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "plugins/magpie-security/skills/issue-fix/vetted-git-publish.md",
-        "line": 44,
-        "excerpt": "| Label it | `uvx --from ~/.claude/magpie/vetted-ops vetted-op --caller security-issue-fix pr-add-label <N> <label>`, once per label, from the sandbox: `<N>` is",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
         "file": "AGENTS.md",
-        "line": 418,
-        "excerpt": "| `<workspace>` | The vetted-ops workspace: the `workspace` the active vetted-ops policy names (`uvx --from ~/.claude/magpie/vetted-ops vetted-op-read policy` p",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "AGENTS.md",
-        "line": 466,
+        "line": 193,
         "excerpt": "uv tool install prek   # or: pipx install prek",
         "disclosed": false,
         "automatic": false
@@ -99,7 +67,7 @@
       {
         "ruleId": "downloads-code",
         "file": "AGENTS.md",
-        "line": 530,
+        "line": 239,
         "excerpt": "`uvx --from ~/.claude/magpie/vetted-ops …`, and `uvx --from ~/.claude/magpie/adversarial-review adversarial-review …`.",
         "disclosed": false,
         "automatic": false
@@ -133,7 +101,7 @@
         "file": "tools/adversarial-review/README.md",
         "line": 111,
         "excerpt": "| `grok` | `grok --tools read_file,grep,list_dir --no-subagents --disable-web-search --deny Bash --deny Edit --deny Write --deny WebFetch --deny MCPTool --outpu",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": false,
         "hosts": []
       },
@@ -142,7 +110,7 @@
         "file": "tools/adversarial-review/README.md",
         "line": 112,
         "excerpt": "| `claude` | `claude -p --output-format json --strict-mcp-config --disallowedTools Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch,Task` (prompt on stdin) |",
-        "disclosed": false,
+        "disclosed": true,
         "automatic": false,
         "hosts": []
       },
@@ -155,115 +123,9 @@
         "automatic": false
       },
       {
-        "ruleId": "network",
-        "file": "tools/vetted-ops/README.md",
-        "line": 51,
-        "excerpt": "HTTP operations do not use `gh` or `curl`; they use the `urllib.request` standard library module.",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "shell",
-        "file": "tools/vetted-ops/README.md",
-        "line": 89,
-        "excerpt": "with `subprocess.run(..., shell=False)`. There is no string interpolation",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "network",
-        "file": "tools/vetted-ops/README.md",
-        "line": 127,
-        "excerpt": "The `urllib.request` implementation automatically obeys `HTTP_PROXY` and `HTTPS_PROXY` environment variables (egress gateway).",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "writes-outside",
-        "file": "tools/vetted-ops/README.md",
-        "line": 474,
-        "excerpt": "mkdir -p ~/.config/apache-magpie/vetted-ops && cp .apache-magpie-overrides/tools/vetted-ops/config.toml ~/.config/apache-magpie/vetted-ops/<project>.toml",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "tools/vetted-ops/README.md",
-        "line": 532,
-        "excerpt": "uvx --from ~/.claude/magpie/vetted-ops vetted-op-read source",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "tools/vetted-ops/README.md",
-        "line": 552,
-        "excerpt": "uvx --from ~/.claude/magpie/vetted-ops vetted-op-read approval-status",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "tools/vetted-ops/README.md",
-        "line": 849,
-        "excerpt": "`uvx --from` the module runs from a wheel in a cache the agent can write to,",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "tools/vetted-ops/README.md",
-        "line": 968,
-        "excerpt": "uvx --from ~/.cache/apache-magpie/vetted-ops/current vetted-op-checks ~/code/project/.worktrees/fix-thing \\",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "tools/vetted-ops/README.md",
-        "line": 973,
-        "excerpt": "uvx --from ~/.claude/magpie/vetted-ops vetted-op-git --caller <skill> git-push-branch \\",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "tools/vetted-ops/README.md",
-        "line": 1107,
-        "excerpt": "\"Bash(uvx --from ~/.claude/magpie/vetted-ops vetted-op-read *)\"",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "tools/vetted-ops/README.md",
-        "line": 1112,
-        "excerpt": "\"Bash(uvx --from ~/.claude/magpie/vetted-ops vetted-op *)\",",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "tools/vetted-ops/README.md",
-        "line": 1114,
-        "excerpt": "\"Bash(uvx --from ~/.claude/magpie/vetted-ops vetted-op-tracker *)\",",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "tools/vetted-ops/README.md",
-        "line": 1116,
-        "excerpt": "\"Bash(uvx --from ~/.claude/magpie/vetted-ops vetted-op-git *)\"",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
         "ruleId": "shell",
         "file": "plugins/magpie-security/hooks/public-surface-scrub.test.ts",
-        "line": 405,
+        "line": 466,
         "excerpt": "'bash -c \\'git commit -m \"fix(cve-allocate): grant amend\"\\'',",
         "disclosed": true,
         "automatic": true
@@ -271,7 +133,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/magpie-security/hooks/public-surface-scrub.test.ts",
-        "line": 1748,
+        "line": 1809,
         "excerpt": "test('fails closed on bash -c invoking git', async () => {",
         "disclosed": true,
         "automatic": true
@@ -279,7 +141,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/magpie-security/hooks/public-surface-scrub.test.ts",
-        "line": 1749,
+        "line": 1810,
         "excerpt": "const cmd = 'bash -c \"git commit -m \\\\\"Routine functional change\\\\\"\"';",
         "disclosed": true,
         "automatic": true
@@ -287,7 +149,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/magpie-security/hooks/public-surface-scrub.test.ts",
-        "line": 2522,
+        "line": 2583,
         "excerpt": "test('bash -c and eval invoking git or gh get no cwd exemption', async () => {",
         "disclosed": true,
         "automatic": true
@@ -295,7 +157,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/magpie-security/hooks/public-surface-scrub.test.ts",
-        "line": 2524,
+        "line": 2585,
         "excerpt": "`bash -c 'cd /home/dev/upstream; git commit -m \"CVE-2026-1234\"'`,",
         "disclosed": true,
         "automatic": true
@@ -303,23 +165,23 @@
       {
         "ruleId": "shell",
         "file": "plugins/magpie-security/hooks/public-surface-scrub.test.ts",
-        "line": 2525,
+        "line": 2586,
         "excerpt": "`sh -c 'gh issue create -t \"CVE-2026-1234\" -b d'`,",
         "disclosed": true,
         "automatic": true
       }
     ],
     "findingTotals": {
-      "shell": 11,
-      "downloads-code": 24,
-      "network": 4,
-      "writes-outside": 1
+      "shell": 8,
+      "writes-outside": 2,
+      "downloads-code": 7,
+      "network": 2
     },
-    "score": 67,
+    "score": 69,
     "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 31,
-    "filesSkipped": 0
+    "filesScanned": 17,
+    "filesSkipped": 17
   },
   "history": [
     {
@@ -356,6 +218,12 @@
       "commit": "d4b9ec7bd72d068febb90c4ae81bc308655fe8c6",
       "scannedAt": "2026-11-25T11:49:36.262Z",
       "score": 67,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "dbdfc2b820739bda27da97eab127d53bc2592bbc",
+      "scannedAt": "2026-11-30T12:29:43.957Z",
+      "score": 69,
       "rulesVersion": "1.3.0"
     }
   ]

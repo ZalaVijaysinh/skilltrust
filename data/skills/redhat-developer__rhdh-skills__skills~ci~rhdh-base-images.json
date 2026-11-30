@@ -4,22 +4,22 @@
   "repo": "rhdh-skills",
   "path": "skills/ci/rhdh-base-images",
   "name": "rhdh-base-images",
-  "description": "Analyzes and updates the `FROM` base images, Node headers, Go toolchain, and `rpms.lock.yaml` files in rhdh, rhdh-operator, and rhdh-must-gather; pin plugin-catalog `builder.Containerfile` / `.nvm/` / `konflux.additional-tags`; and bump overlays `versions.json` `node` on `main` or a `release-1.10` branch. Use for weekly base-image maintenance, a UBI or RHEL bump, an RPM lockfile refresh, \"which base images are out of date\", node-v*-headers.tar.gz, catalog builder FROM, builder PipelineRun BASE_IMAGES, catalog release suffix, overlays Node version, UBI minor skew inside a Containerfile, or an OpenShift clients `N-el9-beta` / `4.21-el9-beta` RPM 404.",
+  "description": "Analyzes and updates the `FROM` base images, Node headers, Go toolchain, and `rpms.lock.yaml` files in rhdh, rhdh-operator, and rhdh-must-gather; pin plugin-catalog `builder.Containerfile` / `.nvm/` / `konflux.additional-tags`; and bump overlays `versions.json` `node` on `main` or a `release-1.10` branch. Use for weekly base-image maintenance, a UBI or RHEL bump, an RPM lockfile refresh, \"which base images are out of date\", node-v*-headers.tar.gz, catalog builder FROM, builder PipelineRun BASE_IMAGES, catalog release suffix, a stale `helm_version` pin, overlays Node version, UBI minor skew inside a Containerfile, or an OpenShift clients `N-el9-beta` / `4.21-el9-beta` RPM 404. After a catalog builder bump merges and publishes, rebuild the GitLab runner image and re-pin .gitlab-ci.yml in rhdh and rhdh-plugin-catalog. Use for \"rebuild gitlab-runner\", \"bump the gitlab-runner tag\", gitlab-runner:2.x stale in .gitlab-ci.yml, or a GitLab pipeline failing on the pre-fix runner.",
   "stars": 21,
   "category": "media",
-  "commit": "eadaab51eca34f19dfc1671e95361d32f10864d4",
-  "contentHash": "1c52504cf3f9e2e5b6fcc1d6a157671ecdea94d2f888640c8b101e83759bd823",
+  "commit": "78a35153c3ae1a50505e1a33579cf18b17d105df",
+  "contentHash": "d49f4a8bdff8993c5f036174f7edf767220ec2f91f91f14d472dd2349db5fc0b",
   "repoCreatedAt": "2026-01-27T10:38:48Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-25T11:49:36.262Z",
+  "scannedAt": "2026-11-30T12:29:43.957Z",
   "scan": {
     "findings": [
       {
         "ruleId": "network",
         "file": "skills/ci/rhdh-base-images/scripts/base-images-and-rpms.sh",
-        "line": 301,
+        "line": 302,
         "excerpt": "curl -fsSL \"${url}\" -o \"${dest_dir}/${script_name}\"",
         "disclosed": false,
         "automatic": false,
@@ -28,7 +28,7 @@
       {
         "ruleId": "writes-outside",
         "file": "skills/ci/rhdh-base-images/scripts/base-images-and-rpms.sh",
-        "line": 338,
+        "line": 339,
         "excerpt": "mkdir -p \"${HOME}/.local/bin\"",
         "disclosed": false,
         "automatic": false
@@ -36,7 +36,7 @@
       {
         "ruleId": "downloads-code",
         "file": "skills/ci/rhdh-base-images/scripts/base-images-and-rpms.sh",
-        "line": 342,
+        "line": 343,
         "excerpt": "python3 -m pip install --user \\",
         "disclosed": false,
         "automatic": false
@@ -44,7 +44,7 @@
       {
         "ruleId": "network",
         "file": "skills/ci/rhdh-base-images/scripts/base-images-and-rpms.sh",
-        "line": 465,
+        "line": 466,
         "excerpt": "payload=$(curl -fsSL \"${OPENSHIFT_LIFECYCLE_PRODUCTS_URL}\") || return 1",
         "disclosed": false,
         "automatic": false,
@@ -53,7 +53,7 @@
       {
         "ruleId": "network",
         "file": "skills/ci/rhdh-base-images/scripts/base-images-and-rpms.sh",
-        "line": 501,
+        "line": 502,
         "excerpt": "listing=$(curl -fsSL 'https://mirror.openshift.com/pub/openshift-v4/amd64/dependencies/rpms/') || return 1",
         "disclosed": false,
         "automatic": false,
@@ -64,7 +64,7 @@
       {
         "ruleId": "network",
         "file": "skills/ci/rhdh-base-images/scripts/base-images-and-rpms.sh",
-        "line": 883,
+        "line": 958,
         "excerpt": "curl -fsSL \"https://nodejs.org/dist/v${node_plain}/node-v${node_plain}-headers.tar.gz\" \\",
         "disclosed": false,
         "automatic": false,
@@ -75,7 +75,7 @@
       {
         "ruleId": "network",
         "file": "skills/ci/rhdh-base-images/scripts/base-images-and-rpms.sh",
-        "line": 973,
+        "line": 1048,
         "excerpt": "curl -fsSL \"https://nodejs.org/dist/${node_version}/node-${node_version}-headers.tar.gz\" \\",
         "disclosed": false,
         "automatic": false,
@@ -100,23 +100,34 @@
         "automatic": false
       },
       {
+        "ruleId": "network",
+        "file": "skills/ci/rhdh-base-images/workflows/update-base-images.md",
+        "line": 229,
+        "excerpt": "4. Verify with `curl -fsSI \"https://get.helm.sh/helm-vX.Y.Z-linux-amd64.tar.gz\"`",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": [
+          "get.helm.sh"
+        ]
+      },
+      {
         "ruleId": "downloads-code",
         "file": "skills/ci/rhdh-base-images/workflows/update-base-images.md",
-        "line": 212,
+        "line": 243,
         "excerpt": "- Solving an `--installroot` Containerfile with `-f` (image rpmdb). openssl then lands without glibc/coreutils; hermetic `dnf install --installroot` fails with ",
         "disclosed": false,
         "automatic": false
       }
     ],
     "findingTotals": {
-      "network": 5,
+      "network": 6,
       "writes-outside": 1,
       "downloads-code": 4
     },
     "score": 70,
     "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 6,
+    "filesScanned": 9,
     "filesSkipped": 0
   },
   "history": [
@@ -135,6 +146,12 @@
     {
       "commit": "eadaab51eca34f19dfc1671e95361d32f10864d4",
       "scannedAt": "2026-11-25T11:49:36.262Z",
+      "score": 70,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "78a35153c3ae1a50505e1a33579cf18b17d105df",
+      "scannedAt": "2026-11-30T12:29:43.957Z",
       "score": 70,
       "rulesVersion": "1.3.0"
     }

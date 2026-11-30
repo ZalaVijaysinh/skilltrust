@@ -5,22 +5,174 @@
   "path": "packages/daemon/assets/plugins/openrig/skills/working-with-an-openrig-team",
   "name": "working-with-an-openrig-team",
   "description": "Use when you are a person's coding agent in an app such as Claude Code, Codex, Cursor or VS Code, connected through the OpenRig MCP server, and the person wants their OpenRig team to do some work, wants to know how that work is going, has a question from the team to answer, or wants to read what the team returned.",
-  "stars": 8977,
+  "stars": 9014,
   "category": "coding",
-  "commit": "90f8e0508b26e7d8775074fe64a3a0a9398e27a5",
-  "contentHash": "c8d90911055e23fd4b2d9f6522a197adb3fa130d347b6104fa478af2445ff7af",
+  "commit": "4be3acf796eb5aff995f41f87ee0ce6fcb350180",
+  "contentHash": "2527076effeed991851312f8ab1bded76e1149738882598a6c6f3e5d72a349d7",
   "repoCreatedAt": "2026-04-01T06:22:40Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-25T11:49:36.262Z",
+  "scannedAt": "2026-11-30T12:29:43.957Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/scripts/run-rig.cjs",
+        "line": 14,
+        "excerpt": "function launch(args, { env = process.env, spawnSync = require(\"node:child_process\").spawnSync, stderr = process.stderr, loginPath } = {}) {",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "packages/daemon/assets/plugins/openrig/scripts/run-rig.cjs",
+        "line": 23,
+        "excerpt": "+ \"lib/node_modules/@openrig/cli: npm install -g --prefix <that parent folder> @openrig/cli; a project's own install: \"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "packages/daemon/assets/plugins/openrig/scripts/run-rig.cjs",
+        "line": 26,
+        "excerpt": "+ \"npm install -g @openrig/cli, then rig daemon start. Then reconnect this server where the app has /mcp (openrig, \"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/scripts/run-rig.cjs",
+        "line": 31,
+        "excerpt": "const result = spawnSync(rig.bin, [...(rig.binArgs ?? []), ...args], { stdio: \"inherit\", env: rig.env });",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
         "file": "packages/daemon/assets/plugins/openrig/.claude-plugin/plugin.json",
-        "line": 16,
-        "excerpt": "\"command\": \"rig\",",
+        "line": 17,
+        "excerpt": "\"command\": \"node\",",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/claude.json",
+        "line": 8,
+        "excerpt": "\"command\": \"exec \\\"${OPENRIG_NODE:-node}\\\" \\\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/claude-hook-bridge.cjs\\\" conversation-waiter\",",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/claude.json",
+        "line": 20,
+        "excerpt": "\"command\": \"exec \\\"${OPENRIG_NODE:-node}\\\" \\\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/claude-hook-bridge.cjs\\\" conversation-waiter\",",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/claude.json",
+        "line": 32,
+        "excerpt": "\"command\": \"exec \\\"${OPENRIG_NODE:-node}\\\" \\\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/claude-hook-bridge.cjs\\\" conversation-turn\",",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/codex.json",
+        "line": 8,
+        "excerpt": "\"command\": \"exec \\\"${OPENRIG_NODE:-node}\\\" \\\"${PLUGIN_ROOT}/hooks/scripts/claude-hook-bridge.cjs\\\" codex-start\",",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/codex.json",
+        "line": 20,
+        "excerpt": "\"command\": \"exec \\\"${OPENRIG_NODE:-node}\\\" \\\"${PLUGIN_ROOT}/hooks/scripts/claude-hook-bridge.cjs\\\" codex-end\",",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/scripts/claude-hook-bridge.cjs",
+        "line": 219,
+        "excerpt": "const text = ps ? ps() : require(\"node:child_process\").execFileSync(\"ps\", [\"-A\", \"-o\", \"pid=\", \"-o\", \"ppid=\", \"-o\", \"lstart=\", \"-o\", \"comm=\"],",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/scripts/claude-hook-bridge.cjs",
+        "line": 381,
+        "excerpt": "function runRig(args, { env = process.env, bin = \"rig\", binArgs = [], spawnSync = require(\"node:child_process\").spawnSync } = {}) {",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/scripts/claude-hook-bridge.cjs",
+        "line": 385,
+        "excerpt": "const result = spawnSync(bin, [...binArgs, ...args], { env, encoding: \"utf8\", timeout: 30000, maxBuffer: Infinity, stdio: [\"ignore\", \"pipe\", \"ignore\"] });",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/scripts/claude-hook-bridge.cjs",
+        "line": 394,
+        "excerpt": "function loginShellPath({ env = process.env, spawnSync = require(\"node:child_process\").spawnSync } = {}) {",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/scripts/claude-hook-bridge.cjs",
+        "line": 398,
+        "excerpt": "const result = spawnSync(first(env.SHELL) || \"/bin/sh\", [\"-lc\", `printf '%s%s' '${mark}' \"$PATH\"`],",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/scripts/claude-hook-bridge.cjs",
+        "line": 442,
+        "excerpt": "+ \"`lib/node_modules/@openrig/cli`), run `npm install -g --prefix <that parent folder> @openrig/cli` from that terminal, \"",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/scripts/claude-hook-bridge.cjs",
+        "line": 446,
+        "excerpt": "+ \"prints where npm installs now, which needn't be where OpenRig went. Only if they never installed it: `npm install -g \"",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/scripts/claude-hook-bridge.cjs",
+        "line": 759,
+        "excerpt": "const spawn = deps.spawn ?? require(\"node:child_process\").spawn;",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/scripts/claude-hook-bridge.cjs",
+        "line": 806,
+        "excerpt": "function codexQueue(sessionId, text, { env = process.env, resume = true, spawnSync = require(\"node:child_process\").spawnSync } = {}) {",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "packages/daemon/assets/plugins/openrig/hooks/scripts/claude-hook-bridge.cjs",
+        "line": 808,
+        "excerpt": "const result = spawnSync(\"codex\", [\"queue\", \"--thread\", sessionId, \"--message\", text, ...(resume ? [\"--resume\"] : [])],",
         "disclosed": true,
         "automatic": true
       },
@@ -34,12 +186,13 @@
       }
     ],
     "findingTotals": {
-      "shell": 2
+      "shell": 17,
+      "downloads-code": 4
     },
-    "score": 97,
+    "score": 82,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 7,
+    "filesScanned": 11,
     "filesSkipped": 0
   },
   "history": [
@@ -77,6 +230,12 @@
       "commit": "90f8e0508b26e7d8775074fe64a3a0a9398e27a5",
       "scannedAt": "2026-11-25T11:49:36.262Z",
       "score": 97,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "4be3acf796eb5aff995f41f87ee0ce6fcb350180",
+      "scannedAt": "2026-11-30T12:29:43.957Z",
+      "score": 82,
       "rulesVersion": "1.3.0"
     }
   ]

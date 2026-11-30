@@ -1,0 +1,101 @@
+{
+  "id": "samueltauil__skills-hub__plugins~android-tombstone-symbolication~skills~android-tombstone-symbolication",
+  "owner": "samueltauil",
+  "repo": "skills-hub",
+  "path": "plugins/android-tombstone-symbolication/skills/android-tombstone-symbolication",
+  "name": "android-tombstone-symbolication",
+  "description": "Symbolicate the .NET runtime frames in an Android tombstone file. Extracts BuildIds and PC offsets from the native backtrace, downloads debug symbols from the Microsoft symbol server, and runs llvm-symbolizer to produce function names with source file and line numbers. USE FOR triaging a .NET MAUI or Mono Android app crash from a tombstone, resolving native backtrace frames in libmonosgen-2.0.so or libcoreclr.so to .NET runtime source code, or investigating SIGABRT, SIGSEGV, or other native signals originating from the .NET runtime on Android. DO NOT USE FOR pure Java/Kotlin crashes, managed .NET exceptions that are already captured in logcat, or iOS crash logs. INVOKES Symbolicate-Tombstone.ps1 script, llvm-symbolizer, Microsoft symbol server.",
+  "stars": 12,
+  "category": "coding",
+  "commit": "3afadacf4ad04cebf5bc871f74cb2073fdcdfdbe",
+  "contentHash": "ca099c2c8cf2d3b1a96218ed14318dd6cb74d3dceda6f81903142c506cba9d9b",
+  "repoCreatedAt": "2026-02-04T16:31:27Z",
+  "alsoFoundIn": [],
+  "status": "ok",
+  "incomplete": false,
+  "scannedAt": "2026-11-30T12:29:43.957Z",
+  "scan": {
+    "findings": [
+      {
+        "ruleId": "network",
+        "file": "plugins/android-tombstone-symbolication/skills/android-tombstone-symbolication/SKILL.md",
+        "line": 60,
+        "excerpt": "curl -sL \"https://msdl.microsoft.com/download/symbols/_.debug/elf-buildid-sym-1eb39fc72918c7c6c0c610b79eb3d3d47b2f81be/_.debug\" \\",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": [
+          "msdl.microsoft.com"
+        ]
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/android-tombstone-symbolication/skills/android-tombstone-symbolication/SKILL.md",
+        "line": 60,
+        "excerpt": "curl -sL \"https://msdl.microsoft.com/download/symbols/_.debug/elf-buildid-sym-1eb39fc72918c7c6c0c610b79eb3d3d47b2f81be/_.debug\" \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/android-tombstone-symbolication/skills/android-tombstone-symbolication/SKILL.md",
+        "line": 69,
+        "excerpt": "llvm-symbolizer --obj=libmonosgen-2.0.so.debug -f -C 0x222098",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "plugins/android-tombstone-symbolication/skills/android-tombstone-symbolication/SKILL.md",
+        "line": 107,
+        "excerpt": "Check the **Android NDK** first: `$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/*/bin/llvm-symbolizer` or `$ANDROID_HOME/ndk/*/toolchains/llvm/prebuilt/*/bin/llvm-",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/android-tombstone-symbolication/skills/android-tombstone-symbolication/scripts/Symbolicate-Tombstone.ps1",
+        "line": 225,
+        "excerpt": "Invoke-WebRequest -Uri $url -OutFile $debugFile -UseBasicParsing -TimeoutSec 120",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/android-tombstone-symbolication/skills/android-tombstone-symbolication/scripts/Symbolicate-Tombstone.ps1",
+        "line": 374,
+        "excerpt": "$indexJson = Invoke-RestMethod -Uri $indexUrl -TimeoutSec 15 -UseBasicParsing",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/android-tombstone-symbolication/skills/android-tombstone-symbolication/scripts/Symbolicate-Tombstone.ps1",
+        "line": 395,
+        "excerpt": "Invoke-WebRequest -Uri $nupkgUrl -OutFile $nupkgFile -UseBasicParsing -TimeoutSec 120",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      }
+    ],
+    "findingTotals": {
+      "network": 4,
+      "shell": 2,
+      "downloads-code": 1
+    },
+    "score": 77,
+    "band": "review",
+    "rulesVersion": "1.3.0",
+    "filesScanned": 3,
+    "filesSkipped": 0
+  },
+  "history": [
+    {
+      "commit": "3afadacf4ad04cebf5bc871f74cb2073fdcdfdbe",
+      "scannedAt": "2026-11-30T12:29:43.957Z",
+      "score": 77,
+      "rulesVersion": "1.3.0"
+    }
+  ]
+}
