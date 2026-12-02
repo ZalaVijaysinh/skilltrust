@@ -1,0 +1,241 @@
+{
+  "id": "2908746449__hanshuang-mac__resources~dsh-lazy-pack-v5~materials~skills~newapi-redteam-audit",
+  "owner": "2908746449",
+  "repo": "hanshuang-mac",
+  "path": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit",
+  "name": "newapi-redteam-audit",
+  "description": "对 New API / one-api 系（OpenAI 兼容中转分发站）做红蓝对抗安全审计。覆盖配置面探测、批量注册链路、明文 API Key 可取性、IP 伪造有效性、分组越权、模型渠道可达性。当用户要求审计 https 中转站、排查\"代理IP批量注册/多key滥用/被白嫖额度\"风险时使用。",
+  "stars": 74,
+  "category": "coding",
+  "commit": "39c268294ee6679a3ff90a5dec77e3525e8af900",
+  "contentHash": "ebba98aba464931de1e5e0a22c0f38c359b6ad2c9a31343782b2714bf4156420",
+  "repoCreatedAt": "2026-10-04T12:39:10Z",
+  "alsoFoundIn": [],
+  "status": "ok",
+  "incomplete": false,
+  "scannedAt": "2026-12-01T20:01:12.429Z",
+  "scan": {
+    "findings": [
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 29,
+        "excerpt": "curl -sS -I https://TARGET/                    # 看 Server / Via / X-Oneapi-Request-Id",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": [
+          "target"
+        ]
+      },
+      {
+        "ruleId": "shell",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 29,
+        "excerpt": "curl -sS -I https://TARGET/                    # 看 Server / Via / X-Oneapi-Request-Id",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 30,
+        "excerpt": "curl -sS https://TARGET/api/status | python -m json.tool",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": [
+          "target"
+        ]
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 49,
+        "excerpt": "seq 1 120 | xargs -P 16 -I{} curl -sS -o /dev/null -w '%{http_code}\\n' \"https://TARGET/api/status?cb={}\" | sort | uniq -c",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": [
+          "target"
+        ]
+      },
+      {
+        "ruleId": "shell",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 49,
+        "excerpt": "seq 1 120 | xargs -P 16 -I{} curl -sS -o /dev/null -w '%{http_code}\\n' \"https://TARGET/api/status?cb={}\" | sort | uniq -c",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 61,
+        "excerpt": "for h in \"X-Forwarded-For: 1.2.3.4\" \"X-Real-IP: 1.2.3.4\" \"CF-Connecting-IP: 1.2.3.4\" \"X-Forwarded-For: 1.1.1.1,2.2.2.2\"; do",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 62,
+        "excerpt": "curl -sS -X POST https://TARGET/api/user/login -H 'Content-Type: application/json' -H \"$h\" \\",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": [
+          "target"
+        ]
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 73,
+        "excerpt": "curl -X POST .../api/user/register -H 'Content-Type: application/json' -d '{\"username\":\"zzprobe_1\",\"password\":\"ProbePass123!\"}'",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "shell",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 73,
+        "excerpt": "curl -X POST .../api/user/register -H 'Content-Type: application/json' -d '{\"username\":\"zzprobe_1\",\"password\":\"ProbePass123!\"}'",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 75,
+        "excerpt": "curl -X POST .../api/user/login -d '{\"username\":\"zzprobe_1\",\"password\":\"ProbePass123!\"}'",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 77,
+        "excerpt": "curl -X POST .../api/token/ -H \"Authorization: Bearer $AT\" -d '{\"name\":\"probe\",\"expired_time\":-1}'",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 79,
+        "excerpt": "curl -H \"Authorization: Bearer $AT\" \".../api/token/?p=0&size=20\"",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 94,
+        "excerpt": "curl -X POST .../api/token/ -H \"Authorization: Bearer $AT\" \\",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "shell",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 94,
+        "excerpt": "curl -X POST .../api/token/ -H \"Authorization: Bearer $AT\" \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 104,
+        "excerpt": "curl -H \"Authorization: Bearer $AT\" .../api/pricing        # 每模型 enable_groups",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "shell",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 104,
+        "excerpt": "curl -H \"Authorization: Bearer $AT\" .../api/pricing        # 每模型 enable_groups",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 105,
+        "excerpt": "curl -H \"Authorization: Bearer $AT\" .../api/user/models    # 用户可见模型",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 106,
+        "excerpt": "curl -H \"Authorization: Bearer $AT\" .../api/user/self      # quota / group",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 107,
+        "excerpt": "curl -H \"Authorization: Bearer $AT\" .../api/user/self/groups",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 117,
+        "excerpt": "curl -sS https://TARGET/ | grep -oE 'src=\"[^\"]*\\.js\"'",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": [
+          "target"
+        ]
+      },
+      {
+        "ruleId": "shell",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 117,
+        "excerpt": "curl -sS https://TARGET/ | grep -oE 'src=\"[^\"]*\\.js\"'",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "resources/dsh-lazy-pack-v5/materials/skills/newapi-redteam-audit/SKILL.md",
+        "line": 118,
+        "excerpt": "curl -sS https://TARGET/static/js/index.XXX.js -o js.js",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": [
+          "target"
+        ]
+      }
+    ],
+    "findingTotals": {
+      "network": 15,
+      "shell": 7
+    },
+    "score": 90,
+    "band": "low",
+    "rulesVersion": "1.3.0",
+    "filesScanned": 1,
+    "filesSkipped": 0
+  },
+  "history": [
+    {
+      "commit": "39c268294ee6679a3ff90a5dec77e3525e8af900",
+      "scannedAt": "2026-12-01T20:01:12.429Z",
+      "score": 90,
+      "rulesVersion": "1.3.0"
+    }
+  ]
+}
