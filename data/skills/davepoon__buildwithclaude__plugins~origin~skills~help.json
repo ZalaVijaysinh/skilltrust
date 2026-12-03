@@ -5,15 +5,15 @@
   "path": "plugins/origin/skills/help",
   "name": "help",
   "description": "One-screen quick reference for the Origin plugin. Lists the daily verbs, the daily flow, where data lives, and how to view it without a GUI. Use when the user says \"help\", \"what can I do\", \"list origin commands\", \"how do I use origin\", or invokes `/help`.",
-  "stars": 3801,
+  "stars": 3823,
   "category": "coding",
-  "commit": "6d51950f183f4de7148b7cdf8c690f49ce35cbae",
+  "commit": "cc27b98dde1b6b83de6db1db76f52804dbcbd81a",
   "contentHash": "5a4650fb550740b7f6fa697bb264c5cbac3b644eb6fdc3d397f92c7e6a3d7f8a",
   "repoCreatedAt": "2025-07-25T02:26:45Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": true,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "incomplete": false,
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -23,16 +23,55 @@
         "excerpt": "ln -s ~/.origin/pages ~/Vault/origin   # symlink into Obsidian for graph view",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/origin/hooks/check-daemon.sh",
+        "line": 12,
+        "excerpt": "RESP=$(curl -fsS -m 1 \"$URL\" 2>/dev/null) || {",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "plugins/origin/hooks/check-daemon.sh",
+        "line": 33,
+        "excerpt": "curl -fsSL https://raw.githubusercontent.com/7xuanlu/origin/v${EXPECTED_VER}/install.sh | bash",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/origin/hooks/check-daemon.sh",
+        "line": 33,
+        "excerpt": "curl -fsSL https://raw.githubusercontent.com/7xuanlu/origin/v${EXPECTED_VER}/install.sh | bash",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": [
+          "raw.githubusercontent.com"
+        ]
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/origin/hooks/hooks.json",
+        "line": 8,
+        "excerpt": "\"command\": \"${CLAUDE_PLUGIN_ROOT}/hooks/check-daemon.sh\"",
+        "disclosed": false,
+        "automatic": true
       }
     ],
     "findingTotals": {
-      "writes-outside": 1
+      "writes-outside": 1,
+      "network": 2,
+      "downloads-code": 1,
+      "shell": 1
     },
-    "score": 90,
-    "band": "low",
+    "score": 65,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 1,
-    "filesSkipped": 3
+    "filesScanned": 4,
+    "filesSkipped": 0
   },
   "history": [
     {
@@ -75,6 +114,12 @@
       "commit": "6d51950f183f4de7148b7cdf8c690f49ce35cbae",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 90,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "cc27b98dde1b6b83de6db1db76f52804dbcbd81a",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 65,
       "rulesVersion": "1.3.0"
     }
   ]

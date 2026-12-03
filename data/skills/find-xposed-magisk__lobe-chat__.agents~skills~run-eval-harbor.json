@@ -4,18 +4,98 @@
   "repo": "lobe-chat",
   "path": ".agents/skills/run-eval-harbor",
   "name": "run-eval-harbor",
-  "description": "Run and diagnose existing Harbor evaluations against local production LobeHub or LobeHub Cloud. Use for eval infrastructure, target preflight, lh CLI injection, Harbor smoke or job runs, resume, and failure triage. Excludes authoring Harbor tasks and product acceptance.",
+  "description": "Run and diagnose existing Harbor or FrontierHarness evaluations against local production LobeHub or LobeHub Cloud, on a local Docker host, SSH worker, or Runta. Use for eval infrastructure, target preflight, lh CLI injection, Harbor smoke or job runs, resume, and failure triage. Excludes authoring Harbor tasks and product acceptance.",
   "stars": 31,
   "category": "devops",
-  "commit": "0b818186f793c289cc7e82797266b22bcfde1251",
-  "contentHash": "bb0162a0e3ca910b9db15e56a8996fd91adcb9b52b294a5057333b5b408b91e4",
+  "commit": "adcbe2d6efbc0c2ccf80b67aa10b8790e8684463",
+  "contentHash": "a1dafd3ec9c641ce0e92f0f819b82a8d3b962bf5c9aef3b9be87f70e40ed1a1e",
   "repoCreatedAt": "2024-08-05T23:24:26Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-14T09:34:23.329Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/run-eval-harbor/scripts/frontierharness-local.py",
+        "line": 109,
+        "excerpt": "subprocess.run([sys.executable, str(network_script), str(target / \"task.toml\"), \"public\"], check=True)",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/run-eval-harbor/scripts/frontierharness-local.py",
+        "line": 137,
+        "excerpt": "\"eval_commit\": subprocess.check_output([\"git\", \"-C\", str(eval_dir), \"rev-parse\", \"HEAD\"], text=True).strip(),",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/run-eval-harbor/scripts/frontierharness-local.py",
+        "line": 138,
+        "excerpt": "\"deep_swe_commit\": subprocess.check_output([\"git\", \"-C\", str(args.deep_swe), \"rev-parse\", \"HEAD\"], text=True).strip(),",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/run-eval-harbor/scripts/frontierharness-local.py",
+        "line": 157,
+        "excerpt": "process = subprocess.Popen(",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/run-eval-harbor/scripts/frontierharness-local.py",
+        "line": 159,
+        "excerpt": "stdin=subprocess.DEVNULL,",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/run-eval-harbor/scripts/frontierharness-local.py",
+        "line": 161,
+        "excerpt": "stderr=subprocess.STDOUT,",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/run-eval-harbor/scripts/frontierharness-local.py",
+        "line": 178,
+        "excerpt": "result = subprocess.run(command, cwd=run_dir, env=env, stdout=log, stderr=subprocess.STDOUT, check=False)",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/run-eval-harbor/scripts/frontierharness-local.py",
+        "line": 280,
+        "excerpt": "usage.extend(json.loads(subprocess.check_output(",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/run-eval-harbor/scripts/frontierharness-runta.py",
+        "line": 74,
+        "excerpt": "result = subprocess.run(args, check=False, text=True, capture_output=capture)",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/run-eval-harbor/scripts/frontierharness-runta.py",
+        "line": 529,
+        "excerpt": "result = subprocess.run(",
+        "disclosed": true,
+        "automatic": false
+      },
       {
         "ruleId": "writes-outside",
         "file": ".agents/skills/run-eval-harbor/scripts/lh/template/connect-lh.sh.j2",
@@ -86,15 +166,15 @@
       {
         "ruleId": "downloads-code",
         "file": ".agents/skills/run-eval-harbor/scripts/lh/template/install-lh.sh.j2",
-        "line": 36,
-        "excerpt": "DEBIAN_FRONTEND=noninteractive apt-get install -y supervisor",
+        "line": 37,
+        "excerpt": "DEBIAN_FRONTEND=noninteractive apt-get install -y supervisor procps",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "writes-outside",
         "file": ".agents/skills/run-eval-harbor/scripts/lh/template/install-lh.sh.j2",
-        "line": 41,
+        "line": 42,
         "excerpt": "[[ \"$bin_path\" == \"/usr/local/bin/$bin\" ]] || ln -sf \"$bin_path\" \"/usr/local/bin/$bin\"",
         "disclosed": false,
         "automatic": false
@@ -102,7 +182,7 @@
       {
         "ruleId": "downloads-code",
         "file": ".agents/skills/run-eval-harbor/scripts/lh/template/install-lh.sh.j2",
-        "line": 45,
+        "line": 56,
         "excerpt": "npm install -g \"$CLI_PACKAGE\"",
         "disclosed": false,
         "automatic": false
@@ -110,9 +190,17 @@
       {
         "ruleId": "writes-outside",
         "file": ".agents/skills/run-eval-harbor/scripts/lh/template/install-lh.sh.j2",
-        "line": 47,
+        "line": 58,
         "excerpt": "[[ \"$lh_path\" == \"/usr/local/bin/lh\" ]] || ln -sf \"$lh_path\" /usr/local/bin/lh",
         "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".agents/skills/run-eval-harbor/scripts/lh/template/run-agent.js",
+        "line": 7,
+        "excerpt": "const { spawn } = require('node:child_process');",
+        "disclosed": true,
         "automatic": false
       },
       {
@@ -126,14 +214,15 @@
       }
     ],
     "findingTotals": {
+      "shell": 11,
       "writes-outside": 7,
       "downloads-code": 4,
       "network": 2
     },
-    "score": 72,
+    "score": 69,
     "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 18,
+    "filesScanned": 24,
     "filesSkipped": 0
   },
   "history": [
@@ -141,6 +230,12 @@
       "commit": "0b818186f793c289cc7e82797266b22bcfde1251",
       "scannedAt": "2026-11-14T09:34:23.329Z",
       "score": 72,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "adcbe2d6efbc0c2ccf80b67aa10b8790e8684463",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 69,
       "rulesVersion": "1.3.0"
     }
   ]

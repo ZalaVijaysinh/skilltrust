@@ -4,16 +4,16 @@
   "repo": "claude-code-plugins",
   "path": "plugins/knowledge/skills/course-digest",
   "name": "course-digest",
-  "description": "Online video course (Dometrain, Teachable) extracted lesson by lesson and synthesized into recommendations for the current repository; Pluralsight and Udemy URLs are recognized but have no adapter yet. Use when the user gives a course URL or asks to digest a course, to analyze an already extracted course, or to check or resume a course digest in progress. One public video goes to /knowledge:video-digest.",
-  "stars": 32,
+  "description": "Extract an online video course (Dometrain, Teachable; Pluralsight/Udemy recognized without adapter) lesson by lesson into repository recommendations. Use when: 'digest a course', 'analyze an extracted course', 'resume a course digest', or given a course URL (extract/analyze/status/resume). Not for one public video: /knowledge:video-digest.",
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "9315c00d227ee050f98d9206acca7715ef791a65362263b81907fc32605be2b9",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "2f84e6fb85aa5d68df2ef00a2311bd75100f82bc79ecf95c046f5d7237ed7f52",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": true,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -30,14 +30,6 @@
         "line": 45,
         "excerpt": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/repo-visibility.mjs\" \"<work-root>\"",
         "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "plugins/knowledge/skills/course-digest/SKILL.md",
-        "line": 71,
-        "excerpt": "3. **ffmpeg**, required for video frame extraction (scene detection, interval capture). Check: `ffmpeg -version`. Install: `winget install Gyan.FFmpeg` (Windows",
-        "disclosed": false,
         "automatic": false
       },
       {
@@ -67,8 +59,16 @@
       {
         "ruleId": "shell",
         "file": "plugins/knowledge/skills/course-digest/SKILL.md",
-        "line": 127,
-        "excerpt": "nohup node \"${CLAUDE_PLUGIN_ROOT}/skills/course-digest/extraction/run.mjs\" --data-dir \"${CLAUDE_PLUGIN_DATA}\" extract-course.js --course-dir <course-dir> > <wor",
+        "line": 128,
+        "excerpt": "node \"${CLAUDE_PLUGIN_ROOT}/skills/course-digest/extraction/run.mjs\" --data-dir \"${CLAUDE_PLUGIN_DATA}\" extract-course.js --course-dir <course-dir> > <work-root",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/knowledge/skills/course-digest/SKILL.md",
+        "line": 136,
+        "excerpt": "tail -20 <work-root>/.work/<slug>/extraction.log",
         "disclosed": true,
         "automatic": false
       },
@@ -185,12 +185,22 @@
         "automatic": false
       },
       {
-        "ruleId": "shell",
-        "file": "plugins/knowledge/skills/course-digest/extraction/extract-course.js",
-        "line": 24,
-        "excerpt": "import { spawnSync } from \"node:child_process\";",
-        "disclosed": true,
-        "automatic": false
+        "ruleId": "network",
+        "file": "plugins/knowledge/skills/course-digest/extraction/lib/players/hotmart.js",
+        "line": 101,
+        "excerpt": "const resp = await fetch(url);",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/knowledge/skills/course-digest/extraction/lib/players/hotmart.js",
+        "line": 326,
+        "excerpt": "const resp = await fetch(url);",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
       },
       {
         "ruleId": "downloads-code",
@@ -202,14 +212,15 @@
       }
     ],
     "findingTotals": {
-      "shell": 25,
-      "downloads-code": 3
+      "shell": 26,
+      "downloads-code": 2,
+      "network": 2
     },
-    "score": 82,
-    "band": "low",
+    "score": 77,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 35,
-    "filesSkipped": 37
+    "filesScanned": 50,
+    "filesSkipped": 22
   },
   "history": [
     {
@@ -246,6 +257,12 @@
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 82,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 77,
       "rulesVersion": "1.3.0"
     }
   ]

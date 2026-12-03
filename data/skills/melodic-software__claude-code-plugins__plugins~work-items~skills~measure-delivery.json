@@ -4,30 +4,30 @@
   "repo": "claude-code-plugins",
   "path": "plugins/work-items/skills/measure-delivery",
   "name": "measure-delivery",
-  "description": "Read-only report of the five DORA delivery metrics (deployment frequency, change lead time, change fail rate, failed deployment recovery time, deployment rework rate) as a team trend from the default branch's history, never per person. Use when: 'measure delivery', 'DORA metrics', 'deployment frequency', 'change lead time', 'change fail rate', 'how fast do we ship', 'delivery trend'. Backlog counts are /work-items:track stats.",
-  "stars": 32,
-  "category": "devops",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "17631c002f30bfd90786d0ff93bbdf4e11d6a04dda2b9fbe2b645541b3232e1a",
+  "description": "Read-only report of the five DORA delivery metrics (deployment frequency, change lead time, change fail rate, failed deployment recovery time, rework rate) as a team trend from default-branch history, with opt-in PR open-to-merged cycle time and candidate-handoff/v1 output, never per person. Use when: 'measure delivery', 'DORA metrics', 'PR cycle time', 'how fast do we ship'. Not for backlog counts: /work-items:track stats.",
+  "stars": 34,
+  "category": "coding",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "9f1e566582b4db8aff6d878529e2a772d1803d9f6d00ff3498efa7bb9daeb972",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "incomplete": true,
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": "plugins/work-items/skills/measure-delivery/SKILL.md",
-        "line": 81,
-        "excerpt": "bash \"${CLAUDE_PLUGIN_ROOT}/skills/triage/scripts/parse-concern-value.sh\" \\",
+        "line": 90,
+        "excerpt": "HOME_DIR=\"$(bash \"${CLAUDE_PLUGIN_ROOT}/lib/resolve-convention-home.sh\" --root \"<repo root>\" 2>/dev/null || echo docs/conventions)\"",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/work-items/skills/measure-delivery/SKILL.md",
-        "line": 94,
+        "line": 104,
         "excerpt": "bash \"${CLAUDE_PLUGIN_ROOT}/skills/measure-delivery/scripts/delivery-metrics.sh\" \\",
         "disclosed": false,
         "automatic": false
@@ -35,7 +35,15 @@
       {
         "ruleId": "shell",
         "file": "plugins/work-items/skills/measure-delivery/SKILL.md",
-        "line": 124,
+        "line": 139,
+        "excerpt": "node \"${CLAUDE_PLUGIN_ROOT}/skills/measure-delivery/scripts/pr-cycle-time.mjs\" \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/work-items/skills/measure-delivery/SKILL.md",
+        "line": 158,
         "excerpt": "node \"${CLAUDE_PLUGIN_ROOT}/skills/measure-delivery/scripts/merge-risk-failures.mjs\" \\",
         "disclosed": false,
         "automatic": false
@@ -44,22 +52,22 @@
         "ruleId": "shell",
         "file": "plugins/work-items/skills/measure-delivery/scripts/merge-risk-failures.mjs",
         "line": 2,
-        "excerpt": "import { execFileSync } from \"node:child_process\";",
+        "excerpt": "import { execFileSync, spawnSync } from \"node:child_process\";",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/work-items/skills/measure-delivery/scripts/merge-risk-failures.mjs",
-        "line": 160,
-        "excerpt": "const text = execFileSync(\"gh\", args, { cwd, encoding: \"utf8\", maxBuffer: 1 << 28, stdio: [\"ignore\", \"pipe\", \"pipe\"] });",
+        "line": 30,
+        "excerpt": "const done = spawnSync(bash, args, { encoding: \"utf8\", timeout: 15_000, windowsHide: true });",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/work-items/skills/measure-delivery/scripts/merge-risk-failures.mjs",
-        "line": 182,
+        "line": 252,
         "excerpt": "const log = execFileSync(\"git\", [\"-C\", dir, \"log\", \"--first-parent\", `--since=@${since}`, \"--format=%H%x1f%ct%x1f%s%x1f%b%x1e\", branch], { encoding: \"utf8\", max",
         "disclosed": false,
         "automatic": false
@@ -67,20 +75,36 @@
       {
         "ruleId": "shell",
         "file": "plugins/work-items/skills/measure-delivery/scripts/merge-risk-failures.mjs",
-        "line": 262,
+        "line": 333,
         "excerpt": "const branch = opts.branch ?? execFileSync(\"git\", [\"-C\", opts.dir, \"symbolic-ref\", \"--quiet\", \"--short\", \"refs/remotes/origin/HEAD\"], { encoding: \"utf8\" }).trim",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/work-items/skills/measure-delivery/scripts/merge-risk-failures.test.mjs",
+        "line": 3,
+        "excerpt": "import { execFileSync } from \"node:child_process\";",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/work-items/skills/measure-delivery/scripts/merge-risk-failures.test.mjs",
+        "line": 222,
+        "excerpt": "execFileSync(\"git\", [\"-C\", root, \"-c\", \"commit.gpgsign=false\", \"-c\", \"core.hooksPath=/dev/null\", ...args], {",
         "disclosed": false,
         "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 7
+      "shell": 10
     },
     "score": 95,
     "band": "low",
     "rulesVersion": "1.3.0",
     "filesScanned": 8,
-    "filesSkipped": 0
+    "filesSkipped": 5
   },
   "history": [
     {
@@ -116,6 +140,12 @@
     {
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 95,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 95,
       "rulesVersion": "1.3.0"
     }

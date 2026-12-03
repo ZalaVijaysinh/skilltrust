@@ -5,77 +5,77 @@
   "path": "plugins/session-flow/skills/audit-friction",
   "name": "audit-friction",
   "description": "Audit Claude Code sessions for permission and autonomy friction (denials, approval prompts, hook blocks, hand-offs), traced to cause in one decision brief. Use when the agent keeps asking or handing off, auto mode denies, or re-measuring after permission fixes.",
-  "stars": 32,
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "afed5880a866fa06b09b893d8809520662b9074ae71619bfc31c7642963b7430",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "30f67f423574ce574a7d9246684d98b74532bafcd71a2423cd657dbda3d21f80",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": "plugins/session-flow/skills/audit-friction/SKILL.md",
-        "line": 88,
-        "excerpt": "F mine --data-dir \"<D>\" <scope flags> <collector options> --save-baseline --out \"<R>/friction.json\"",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/session-flow/skills/audit-friction/scripts/friction.py",
-        "line": 121,
-        "excerpt": "done = subprocess.run(",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/session-flow/skills/audit-friction/scripts/friction.py",
-        "line": 161,
-        "excerpt": "done = subprocess.run([exe, \"--list\", \"--quiet\", *flags], capture_output=True, timeout=30)",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/session-flow/skills/audit-friction/scripts/friction.py",
-        "line": 162,
-        "excerpt": "except (OSError, subprocess.SubprocessError):",
+        "line": 94,
+        "excerpt": "F mine --data-dir \"<D>\" <scope flags> <collector options> --sources-file '${user_config.transcript_sources_file}' --redact-identifiers '${user_config.redact_ide",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/session-flow/skills/audit-friction/scripts/tests/test_friction.py",
-        "line": 21,
-        "excerpt": "def run(script: Path, *args: str, siblings: str = \"\") -> subprocess.CompletedProcess[str]:",
+        "line": 40,
+        "excerpt": ") -> subprocess.CompletedProcess[str]:",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "reads-secrets",
+        "file": "plugins/session-flow/skills/audit-friction/scripts/tests/test_friction.py",
+        "line": 41,
+        "excerpt": "env = dict(os.environ)",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/session-flow/skills/audit-friction/scripts/tests/test_friction.py",
-        "line": 23,
-        "excerpt": "return subprocess.run([sys.executable, str(script), *args], capture_output=True, text=True, encoding=\"utf-8\",",
+        "line": 44,
+        "excerpt": "return subprocess.run(",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/session-flow/skills/audit-friction/scripts/tests/test_friction.py",
-        "line": 27,
-        "excerpt": "def friction(*args: str, siblings: str = \"\") -> subprocess.CompletedProcess[str]:",
+        "line": 54,
+        "excerpt": "def friction(*args: str) -> subprocess.CompletedProcess[str]:",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/session-flow/skills/audit-friction/scripts/tests/test_friction.py",
-        "line": 31,
+        "line": 64,
+        "excerpt": "def friction_published(tmp_path: Path, *args: str) -> subprocess.CompletedProcess[str]:",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/session-flow/skills/audit-friction/scripts/tests/test_friction.py",
+        "line": 90,
+        "excerpt": "return subprocess.run(",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/session-flow/skills/audit-friction/scripts/tests/test_friction.py",
+        "line": 107,
         "excerpt": "def data_of(result: subprocess.CompletedProcess[str]) -> dict:",
         "disclosed": false,
         "automatic": false
@@ -83,42 +83,18 @@
       {
         "ruleId": "shell",
         "file": "plugins/session-flow/skills/audit-friction/scripts/tests/test_friction.py",
-        "line": 251,
-        "excerpt": "return subprocess.CompletedProcess(argv, 0, stdout=next(outputs))",
+        "line": 708,
+        "excerpt": "again = subprocess.run(",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
-        "file": "plugins/session-flow/skills/audit-friction/scripts/tests/test_friction.py",
-        "line": 265,
-        "excerpt": "monkeypatch.setattr(module.subprocess, \"run\", lambda argv, **kw: subprocess.CompletedProcess(argv, 1, stdout=b\"x\"))",
+        "file": "plugins/session-flow/hooks/away-gate.mjs",
+        "line": 2,
+        "excerpt": "import { spawn } from \"node:child_process\";",
         "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "reads-secrets",
-        "file": "plugins/session-flow/scripts/collect.py",
-        "line": 588,
-        "excerpt": "self.bash = resolve_bash(dict(os.environ), sys.platform)",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/session-flow/scripts/collect.py",
-        "line": 612,
-        "excerpt": "done = subprocess.run(",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/session-flow/scripts/collect.py",
-        "line": 615,
-        "excerpt": "except (OSError, subprocess.SubprocessError) as exc:",
-        "disclosed": false,
-        "automatic": false
+        "automatic": true
       },
       {
         "ruleId": "shell",
@@ -147,7 +123,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/session-flow/hooks/hooks.json",
-        "line": 42,
+        "line": 43,
         "excerpt": "\"command\": \"node\",",
         "disclosed": false,
         "automatic": true
@@ -155,7 +131,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/session-flow/hooks/hooks.json",
-        "line": 58,
+        "line": 60,
         "excerpt": "\"command\": \"node\",",
         "disclosed": false,
         "automatic": true
@@ -163,7 +139,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/session-flow/hooks/hooks.json",
-        "line": 74,
+        "line": 77,
         "excerpt": "\"command\": \"node\",",
         "disclosed": false,
         "automatic": true
@@ -171,7 +147,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/session-flow/hooks/hooks.json",
-        "line": 88,
+        "line": 92,
         "excerpt": "\"command\": \"node\",",
         "disclosed": false,
         "automatic": true
@@ -179,7 +155,15 @@
       {
         "ruleId": "shell",
         "file": "plugins/session-flow/hooks/hooks.json",
-        "line": 104,
+        "line": 108,
+        "excerpt": "\"command\": \"node\",",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/session-flow/hooks/hooks.json",
+        "line": 125,
         "excerpt": "\"command\": \"node\",",
         "disclosed": false,
         "automatic": true
@@ -187,7 +171,7 @@
       {
         "ruleId": "network",
         "file": "plugins/session-flow/hooks/observer-live.test.ts",
-        "line": 502,
+        "line": 382,
         "excerpt": "w.replies.push(answer(FINDING.replace('gh pr merge ran', 'curl -H sk-abc123 ran')))",
         "disclosed": false,
         "automatic": true,
@@ -196,7 +180,7 @@
       {
         "ruleId": "network",
         "file": "plugins/session-flow/hooks/observer-live.test.ts",
-        "line": 507,
+        "line": 387,
         "excerpt": "expect(w.files[ledger]).toContain('curl -H <REDACTED: API key> ran')",
         "disclosed": false,
         "automatic": true,
@@ -204,14 +188,14 @@
       }
     ],
     "findingTotals": {
-      "shell": 21,
+      "shell": 18,
       "reads-secrets": 1,
       "network": 2
     },
     "score": 70,
     "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 37,
+    "filesScanned": 49,
     "filesSkipped": 0
   },
   "history": [
@@ -248,6 +232,12 @@
     {
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 70,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 70,
       "rulesVersion": "1.3.0"
     }

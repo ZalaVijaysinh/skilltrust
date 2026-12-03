@@ -7,13 +7,13 @@
   "description": "This skill provides guidance for working with the Modal cloud platform. Use this skill whenever the user mentions Modal or has code that imports the `modal` SDK in Python, Go, or JavaScript. This skill should also trigger when the user needs to run Python code with vertical or horizontal scalability (e.g. batch jobs), needs access to GPUs (e.g. AI workloads including training and inference) or needs to run untrusted processes in a sandbox, since Modal serves these use cases well.",
   "stars": 30,
   "category": "coding",
-  "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
-  "contentHash": "ad81d45e24305553efcd7ba22573084c68a00fc23d275bbc6c25932ffd9a57ce",
+  "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+  "contentHash": "b7489fe2fffa20d788f6b2ddf3ae6eea87563bd318f325070f58850df60b219c",
   "repoCreatedAt": "2026-03-27T10:32:41Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "incomplete": true,
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -534,75 +534,35 @@
       },
       {
         "ruleId": "paid-api",
-        "file": "skills/modal/references/guide/sandbox-networking.md",
-        "line": 156,
-        "excerpt": "outbound_domain_allowlist=[\"api.openai.com\", \"*.github.com\"],",
+        "file": ".claude-plugin/plugin.json",
+        "line": 7,
+        "excerpt": "\"api.anthropic.com\"",
         "disclosed": false,
-        "automatic": false
+        "automatic": true
+      },
+      {
+        "ruleId": "reads-secrets",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 134,
+        "excerpt": "toolUses: tools.map((tool, i) => ({ tool_use_id: `t-${i}`, tool, input: { command: 'cat ~/.ssh/id_ed25519' }, text: 'SECRET_RESULT' })),",
+        "disclosed": false,
+        "automatic": true
       },
       {
         "ruleId": "paid-api",
-        "file": "skills/modal/references/guide/sandbox-networking.md",
-        "line": 168,
-        "excerpt": "outboundDomainAllowlist: [\"api.openai.com\", \"*.github.com\"],",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 309,
+        "excerpt": "expect(fetched).toEqual([{ url: 'https://api.anthropic.com/api/oauth/usage', auth: 'h-1' }])",
         "disclosed": false,
-        "automatic": false
+        "automatic": true
       },
       {
         "ruleId": "paid-api",
-        "file": "skills/modal/references/guide/sandbox-networking.md",
-        "line": 179,
-        "excerpt": "OutboundDomainAllowlist: &modal.Allowlist{Entries: []string{\"api.openai.com\", \"*.github.com\"}},",
+        "file": "hooks/modules/session-watch.ts",
+        "line": 283,
+        "excerpt": "const USAGE_URL = 'https://api.anthropic.com/api/oauth/usage'",
         "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "paid-api",
-        "file": "skills/modal/references/guide/sandbox-networking.md",
-        "line": 255,
-        "excerpt": "outbound_domain_allowlist=[\"api.openai.com\", \"*.github.com\"],",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "paid-api",
-        "file": "skills/modal/references/guide/sandbox-networking.md",
-        "line": 285,
-        "excerpt": "outboundDomainAllowlist: [\"api.openai.com\", \"*.github.com\"],",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "paid-api",
-        "file": "skills/modal/references/guide/sandbox-networking.md",
-        "line": 316,
-        "excerpt": "OutboundDomainAllowlist: &modal.Allowlist{Entries: []string{\"api.openai.com\", \"*.github.com\"}},",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "paid-api",
-        "file": "skills/modal/references/guide/sandbox-sidecars.md",
-        "line": 488,
-        "excerpt": "outbound_domain_allowlist=[\"api.openai.com\", \"*.github.com\"],",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "paid-api",
-        "file": "skills/modal/references/guide/sandbox-sidecars.md",
-        "line": 500,
-        "excerpt": "outboundDomainAllowlist: [\"api.openai.com\", \"*.github.com\"],",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "paid-api",
-        "file": "skills/modal/references/guide/sandbox-sidecars.md",
-        "line": 512,
-        "excerpt": "OutboundDomainAllowlist: &modal.Allowlist{Entries: []string{\"api.openai.com\", \"*.github.com\"}},",
-        "disclosed": false,
-        "automatic": false
+        "automatic": true
       },
       {
         "ruleId": "writes-outside",
@@ -630,18 +590,18 @@
       }
     ],
     "findingTotals": {
-      "downloads-code": 47,
-      "shell": 63,
-      "network": 138,
-      "reads-secrets": 1,
+      "downloads-code": 24,
+      "shell": 47,
+      "network": 96,
+      "reads-secrets": 2,
       "writes-outside": 4,
-      "paid-api": 9
+      "paid-api": 3
     },
     "score": 37,
     "band": "high",
     "rulesVersion": "1.3.0",
-    "filesScanned": 240,
-    "filesSkipped": 0
+    "filesScanned": 142,
+    "filesSkipped": 104
   },
   "history": [
     {
@@ -659,6 +619,12 @@
     {
       "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 37,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 37,
       "rulesVersion": "1.3.0"
     }

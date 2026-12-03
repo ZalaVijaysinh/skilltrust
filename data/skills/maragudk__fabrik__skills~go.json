@@ -7,15 +7,23 @@
   "description": "ALWAYS invoke this skill as your FIRST action — before any Read, Write, Edit, or Bash — whenever a task involves Go in any way — creating or editing any `.go` file, `go.mod`, or `go test`; adding or changing handlers, structs, methods, interfaces, error handling, goroutines, channels, sqlc/database code, or gomponents views; or refactoring, reviewing, debugging, or testing Go. This is a hard requirement, not a suggestion — the user develops all Go through this skill, which encodes project-specific conventions (structure, error handling, testing, naming) that default Go habits violate. Do not start editing Go and consult it later — load it first. Skip only when no Go code is read or written (pure Python, shell, SQL, Dockerfiles, CI config, or conceptual Go questions with no code).",
   "stars": 30,
   "category": "coding",
-  "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
-  "contentHash": "1050cf8fa51e695d41acd7c715b2c7a5f2ce727f5e95efd1b5687a43a62a72dd",
+  "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+  "contentHash": "51b6409275e64916b14b1f6c8088e5ed18eeff5db13d42aa5a060d4cfc2fd596",
   "repoCreatedAt": "2026-03-27T10:32:41Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
+      {
+        "ruleId": "paid-api",
+        "file": ".claude-plugin/plugin.json",
+        "line": 7,
+        "excerpt": "\"api.anthropic.com\"",
+        "disclosed": false,
+        "automatic": true
+      },
       {
         "ruleId": "shell",
         "file": "hooks.json",
@@ -31,6 +39,39 @@
         "excerpt": "\"command\": \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/session-start.sh\",",
         "disclosed": true,
         "automatic": true
+      },
+      {
+        "ruleId": "reads-secrets",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 134,
+        "excerpt": "toolUses: tools.map((tool, i) => ({ tool_use_id: `t-${i}`, tool, input: { command: 'cat ~/.ssh/id_ed25519' }, text: 'SECRET_RESULT' })),",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 309,
+        "excerpt": "expect(fetched).toEqual([{ url: 'https://api.anthropic.com/api/oauth/usage', auth: 'h-1' }])",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "hooks/modules/session-watch.ts",
+        "line": 283,
+        "excerpt": "const USAGE_URL = 'https://api.anthropic.com/api/oauth/usage'",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "network",
+        "file": "hooks/modules/session-watch.ts",
+        "line": 297,
+        "excerpt": "const res = await $.http.fetch(USAGE_URL, {",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
       },
       {
         "ruleId": "writes-outside",
@@ -58,13 +99,16 @@
       }
     ],
     "findingTotals": {
+      "paid-api": 3,
       "shell": 2,
+      "reads-secrets": 1,
+      "network": 1,
       "writes-outside": 3
     },
-    "score": 87,
-    "band": "low",
+    "score": 62,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 26,
+    "filesScanned": 32,
     "filesSkipped": 0
   },
   "history": [
@@ -84,6 +128,12 @@
       "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 87,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 62,
       "rulesVersion": "1.3.0"
     }
   ]

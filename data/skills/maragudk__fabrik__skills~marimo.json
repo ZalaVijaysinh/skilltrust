@@ -7,13 +7,13 @@
   "description": "Guide for creating and working with marimo notebooks, the reactive Python notebook that stores as pure .py files. This skill should be used when creating, editing, running, or deploying marimo notebooks.",
   "stars": 30,
   "category": "coding",
-  "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
-  "contentHash": "d5f6a300decb1076d822535bf53547c8c0ec58111341dd4609377a7c47ba3f15",
+  "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+  "contentHash": "8fee63b474ebfb2db70544a3c5ea17ab161cd8aa60e38ba1c167caf31ebc8157",
   "repoCreatedAt": "2026-03-27T10:32:41Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -82,6 +82,14 @@
         "automatic": false
       },
       {
+        "ruleId": "paid-api",
+        "file": ".claude-plugin/plugin.json",
+        "line": 7,
+        "excerpt": "\"api.anthropic.com\"",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
         "ruleId": "shell",
         "file": "hooks.json",
         "line": 6,
@@ -96,6 +104,39 @@
         "excerpt": "\"command\": \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/session-start.sh\",",
         "disclosed": false,
         "automatic": true
+      },
+      {
+        "ruleId": "reads-secrets",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 134,
+        "excerpt": "toolUses: tools.map((tool, i) => ({ tool_use_id: `t-${i}`, tool, input: { command: 'cat ~/.ssh/id_ed25519' }, text: 'SECRET_RESULT' })),",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 309,
+        "excerpt": "expect(fetched).toEqual([{ url: 'https://api.anthropic.com/api/oauth/usage', auth: 'h-1' }])",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "hooks/modules/session-watch.ts",
+        "line": 283,
+        "excerpt": "const USAGE_URL = 'https://api.anthropic.com/api/oauth/usage'",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "network",
+        "file": "hooks/modules/session-watch.ts",
+        "line": 297,
+        "excerpt": "const res = await $.http.fetch(USAGE_URL, {",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
       },
       {
         "ruleId": "writes-outside",
@@ -125,13 +166,15 @@
     "findingTotals": {
       "downloads-code": 4,
       "shell": 5,
-      "network": 1,
+      "network": 2,
+      "paid-api": 3,
+      "reads-secrets": 1,
       "writes-outside": 3
     },
-    "score": 65,
-    "band": "review",
+    "score": 35,
+    "band": "high",
     "rulesVersion": "1.3.0",
-    "filesScanned": 44,
+    "filesScanned": 50,
     "filesSkipped": 0
   },
   "history": [
@@ -151,6 +194,12 @@
       "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 65,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 35,
       "rulesVersion": "1.3.0"
     }
   ]

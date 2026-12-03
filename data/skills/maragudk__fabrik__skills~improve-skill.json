@@ -4,25 +4,41 @@
   "repo": "fabrik",
   "path": "skills/improve-skill",
   "name": "improve-skill",
-  "description": "Review the current conversation for fabrik skills that could be improved (corrections, friction the user had to manually flag, missed triggers, anything else worth flagging) and ship the improvements back to the fabrik repo as a PR (concrete fixes) or issue (fuzzy observations / redesigns). Use when the user invokes /improve-skill or asks to make a skill better, smarter, or less friction-prone. May also be suggested at end of session if there's concrete signal that a skill underperformed; otherwise stay silent.",
+  "description": "Review the current conversation for fabrik skills, sub-agents, hooks, or injected guidance that could be improved (corrections, friction the user had to manually flag, missed triggers, anything else worth flagging), discuss the findings with the user, and fix the accepted ones on a branch in a worktree of the local fabrik checkout. Use when the user invokes /improve-skill or asks to make a skill (or another part of fabrik) better, smarter, or less friction-prone. May also be suggested at end of session if there's concrete signal that a skill or another part of fabrik underperformed; otherwise stay silent.",
   "stars": 30,
   "category": "other",
-  "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
-  "contentHash": "6b7ea8c222412a2af362c827a61fd40cb6fd8b249b3b6b66cd58bd30e2272999",
+  "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+  "contentHash": "d61dbb588f2a2c3c76f4ccfcfe361a282d248b7c71b7c2b7007deddf7c8c6350",
   "repoCreatedAt": "2026-03-27T10:32:41Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": "skills/improve-skill/SKILL.md",
-        "line": 79,
-        "excerpt": "git -C ~/Developer/fabrik worktree add ../fabrik-improve-skill-<slug> -b improve-skill/<slug>",
+        "line": 77,
+        "excerpt": "git -C <checkout> worktree add .claude/worktrees/improve-skill-<slug> -b improve-skill/<slug> main",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/improve-skill/SKILL.md",
+        "line": 81,
+        "excerpt": "git branch -m improve-skill/<slug>",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "paid-api",
+        "file": ".claude-plugin/plugin.json",
+        "line": 7,
+        "excerpt": "\"api.anthropic.com\"",
+        "disclosed": false,
+        "automatic": true
       },
       {
         "ruleId": "shell",
@@ -39,6 +55,39 @@
         "excerpt": "\"command\": \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/session-start.sh\",",
         "disclosed": false,
         "automatic": true
+      },
+      {
+        "ruleId": "reads-secrets",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 134,
+        "excerpt": "toolUses: tools.map((tool, i) => ({ tool_use_id: `t-${i}`, tool, input: { command: 'cat ~/.ssh/id_ed25519' }, text: 'SECRET_RESULT' })),",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 309,
+        "excerpt": "expect(fetched).toEqual([{ url: 'https://api.anthropic.com/api/oauth/usage', auth: 'h-1' }])",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "hooks/modules/session-watch.ts",
+        "line": 283,
+        "excerpt": "const USAGE_URL = 'https://api.anthropic.com/api/oauth/usage'",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "network",
+        "file": "hooks/modules/session-watch.ts",
+        "line": 297,
+        "excerpt": "const res = await $.http.fetch(USAGE_URL, {",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
       },
       {
         "ruleId": "writes-outside",
@@ -66,13 +115,16 @@
       }
     ],
     "findingTotals": {
-      "shell": 3,
+      "shell": 4,
+      "paid-api": 3,
+      "reads-secrets": 1,
+      "network": 1,
       "writes-outside": 3
     },
-    "score": 85,
-    "band": "low",
+    "score": 50,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 26,
+    "filesScanned": 32,
     "filesSkipped": 0
   },
   "history": [
@@ -92,6 +144,12 @@
       "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 85,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 50,
       "rulesVersion": "1.3.0"
     }
   ]

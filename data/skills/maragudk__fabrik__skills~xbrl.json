@@ -7,13 +7,13 @@
   "description": "Guide for working with XBRL, the standard for digital business and financial reporting -- reading and writing instance documents, Inline XBRL (iXBRL), xBRL-JSON and xBRL-CSV, taxonomies and linkbases, dimensions, contexts, units, and facts. Use this skill whenever the user touches XBRL in any form -- parsing or generating an instance, extracting figures from a filing or annual report, handling `xbrli:context`, `contextRef`, `unitRef`, `decimals`/`precision`, `ix:nonFraction`, `ix:nonNumeric`, `ix:hidden`, `xbrldi:explicitMember`, `xbrldi:typedMember`, hypercubes, DTS discovery, taxonomy or report packages, or the Open Information Model. Triggers even when the word \"XBRL\" never appears -- ESEF, iXBRL, SEC EDGAR company facts, `us-gaap:`/`ifrs-full:`/`dei:` prefixed tags, financial statement tagging, or a file arriving as `.xbrl`/`.xbri`/`.xbr` are all enough.",
   "stars": 30,
   "category": "writing",
-  "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
-  "contentHash": "8221440227b223ccb6f7ea11fa9ae9b8abe99d0561ce8c528677bc64f8cc0683",
+  "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+  "contentHash": "67add0884c8a3d30a5a6079b608d09e12d8435d975fe62ea022b1f949a8ad1d5",
   "repoCreatedAt": "2026-03-27T10:32:41Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -23,6 +23,14 @@
         "excerpt": "**[Arelle](https://arelle.org)** ([GitHub](https://github.com/Arelle/Arelle), `pip install arelle-release`) is the reference open-source XBRL processor and is e",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "paid-api",
+        "file": ".claude-plugin/plugin.json",
+        "line": 7,
+        "excerpt": "\"api.anthropic.com\"",
+        "disclosed": false,
+        "automatic": true
       },
       {
         "ruleId": "shell",
@@ -39,6 +47,39 @@
         "excerpt": "\"command\": \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/session-start.sh\",",
         "disclosed": true,
         "automatic": true
+      },
+      {
+        "ruleId": "reads-secrets",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 134,
+        "excerpt": "toolUses: tools.map((tool, i) => ({ tool_use_id: `t-${i}`, tool, input: { command: 'cat ~/.ssh/id_ed25519' }, text: 'SECRET_RESULT' })),",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 309,
+        "excerpt": "expect(fetched).toEqual([{ url: 'https://api.anthropic.com/api/oauth/usage', auth: 'h-1' }])",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "hooks/modules/session-watch.ts",
+        "line": 283,
+        "excerpt": "const USAGE_URL = 'https://api.anthropic.com/api/oauth/usage'",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "network",
+        "file": "hooks/modules/session-watch.ts",
+        "line": 297,
+        "excerpt": "const res = await $.http.fetch(USAGE_URL, {",
+        "disclosed": true,
+        "automatic": true,
+        "hosts": []
       },
       {
         "ruleId": "writes-outside",
@@ -67,13 +108,16 @@
     ],
     "findingTotals": {
       "downloads-code": 1,
+      "paid-api": 3,
       "shell": 2,
+      "reads-secrets": 1,
+      "network": 1,
       "writes-outside": 3
     },
-    "score": 72,
-    "band": "review",
+    "score": 39,
+    "band": "high",
     "rulesVersion": "1.3.0",
-    "filesScanned": 33,
+    "filesScanned": 39,
     "filesSkipped": 0
   },
   "history": [
@@ -93,6 +137,12 @@
       "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 72,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 39,
       "rulesVersion": "1.3.0"
     }
   ]

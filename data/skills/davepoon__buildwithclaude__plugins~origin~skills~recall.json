@@ -5,23 +5,64 @@
   "path": "plugins/origin/skills/recall",
   "name": "recall",
   "description": "Search Origin's local memory by query. Targeted lookup, not orientation. Invoked as `/recall <query>`. Use when the user asks \"do you remember\", \"what do you know about\", \"look up\".",
-  "stars": 3801,
+  "stars": 3823,
   "category": "coding",
-  "commit": "6d51950f183f4de7148b7cdf8c690f49ce35cbae",
+  "commit": "cc27b98dde1b6b83de6db1db76f52804dbcbd81a",
   "contentHash": "e007e02e15fcb61503b7f6a3ca6d0da1ee2279e1fafc09263d7ea427b83ea8fa",
   "repoCreatedAt": "2025-07-25T02:26:45Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": true,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "incomplete": false,
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
-    "findings": [],
-    "findingTotals": {},
-    "score": 100,
-    "band": "low",
+    "findings": [
+      {
+        "ruleId": "network",
+        "file": "plugins/origin/hooks/check-daemon.sh",
+        "line": 12,
+        "excerpt": "RESP=$(curl -fsS -m 1 \"$URL\" 2>/dev/null) || {",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "plugins/origin/hooks/check-daemon.sh",
+        "line": 33,
+        "excerpt": "curl -fsSL https://raw.githubusercontent.com/7xuanlu/origin/v${EXPECTED_VER}/install.sh | bash",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/origin/hooks/check-daemon.sh",
+        "line": 33,
+        "excerpt": "curl -fsSL https://raw.githubusercontent.com/7xuanlu/origin/v${EXPECTED_VER}/install.sh | bash",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": [
+          "raw.githubusercontent.com"
+        ]
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/origin/hooks/hooks.json",
+        "line": 8,
+        "excerpt": "\"command\": \"${CLAUDE_PLUGIN_ROOT}/hooks/check-daemon.sh\"",
+        "disclosed": false,
+        "automatic": true
+      }
+    ],
+    "findingTotals": {
+      "network": 2,
+      "downloads-code": 1,
+      "shell": 1
+    },
+    "score": 75,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 1,
-    "filesSkipped": 3
+    "filesScanned": 4,
+    "filesSkipped": 0
   },
   "history": [
     {
@@ -64,6 +105,12 @@
       "commit": "6d51950f183f4de7148b7cdf8c690f49ce35cbae",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 100,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "cc27b98dde1b6b83de6db1db76f52804dbcbd81a",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 75,
       "rulesVersion": "1.3.0"
     }
   ]

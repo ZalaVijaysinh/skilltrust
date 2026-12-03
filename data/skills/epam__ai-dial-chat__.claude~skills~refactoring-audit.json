@@ -4,22 +4,22 @@
   "repo": "ai-dial-chat",
   "path": ".claude/skills/refactoring-audit",
   "name": "refactoring-audit",
-  "description": "Deep codebase refactoring audit for AI DIAL Chat. Collects metrics, compares with prior local plans, detects dead-code candidates, and writes or updates refactoring-backend.md, refactoring-frontend.md, and refactoring.md index docs (git-excluded). Use when the user asks for a refactoring plan, tech-debt review, god-module analysis, dead/unused-code analysis, architecture audit, or updated refactoring documents.",
-  "stars": 501,
+  "description": "Deep codebase refactoring audit for AI DIAL Chat. Collects metrics, compares with prior local plans, detects dead-code candidates, audits the test suite for focused, skipped, duplicate, mergeable and stale tests, and writes or updates refactoring-backend.md, refactoring-frontend.md, and refactoring.md index docs (git-excluded). On explicit request it also merges and deletes the redundant tests it confirmed, guarded by test counts and coverage. Use when the user asks for a refactoring plan, tech-debt review, god-module analysis, dead/unused-code analysis, test-suite review or cleanup, architecture audit, or updated refactoring documents.",
+  "stars": 500,
   "category": "coding",
-  "commit": "e0fe148dcffb73627221cc0d3a0a827e605e1884",
-  "contentHash": "5cc50dbdbcbb2a8361ffb23eb4f7b2d6ccc4c9c55fcf6df74cfb0414ded26abd",
+  "commit": "09eefc70f9e7c6651cb8df3653c117428aa53b85",
+  "contentHash": "1e179c17b20e970735168377f1b36ab4f527e0fb5802158c0fa09c40785b1477",
   "repoCreatedAt": "2023-09-07T09:11:16Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": ".claude/skills/refactoring-audit/SKILL.md",
-        "line": 84,
+        "line": 89,
         "excerpt": "bash .claude/skills/refactoring-audit/scripts/collect-metrics.sh",
         "disclosed": false,
         "automatic": false
@@ -27,7 +27,7 @@
       {
         "ruleId": "shell",
         "file": ".claude/skills/refactoring-audit/SKILL.md",
-        "line": 92,
+        "line": 97,
         "excerpt": "bash .claude/skills/refactoring-audit/scripts/collect-dead-code.sh",
         "disclosed": false,
         "automatic": false
@@ -35,7 +35,15 @@
       {
         "ruleId": "shell",
         "file": ".claude/skills/refactoring-audit/SKILL.md",
-        "line": 98,
+        "line": 103,
+        "excerpt": "node .claude/skills/refactoring-audit/scripts/collect-test-health.mjs --json <scratchpad>/test-health.json",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".claude/skills/refactoring-audit/SKILL.md",
+        "line": 109,
         "excerpt": "npm exec nx test chat-api",
         "disclosed": false,
         "automatic": false
@@ -43,7 +51,7 @@
       {
         "ruleId": "shell",
         "file": ".claude/skills/refactoring-audit/SKILL.md",
-        "line": 105,
+        "line": 116,
         "excerpt": "npm exec nx show projects --type=lib",
         "disclosed": false,
         "automatic": false
@@ -51,7 +59,7 @@
       {
         "ruleId": "shell",
         "file": ".claude/skills/refactoring-audit/SKILL.md",
-        "line": 170,
+        "line": 182,
         "excerpt": "npm exec -- nx run-many --target=typecheck",
         "disclosed": false,
         "automatic": false
@@ -59,28 +67,100 @@
       {
         "ruleId": "shell",
         "file": ".claude/skills/refactoring-audit/SKILL.md",
-        "line": 177,
+        "line": 189,
         "excerpt": "npm exec -- nx graph --print \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".claude/skills/refactoring-audit/SKILL.md",
+        "line": 223,
+        "excerpt": "npm exec nx test <project> --skip-nx-cache -- --reporter=json --outputFile=<abs>/vitest.json",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".claude/skills/refactoring-audit/SKILL.md",
+        "line": 349,
+        "excerpt": "npm exec nx test <project> --skip-nx-cache -- <spec paths relative to the project root> \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".claude/skills/refactoring-audit/scripts/collect-test-health.mjs",
+        "line": 19,
+        "excerpt": "import { execFileSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".claude/skills/refactoring-audit/scripts/collect-test-health.mjs",
+        "line": 80,
+        "excerpt": "execFileSync('git', args, {",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".claude/skills/refactoring-audit/scripts/collect-test-health.spec.mjs",
+        "line": 2,
+        "excerpt": "import { execFileSync, spawnSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".claude/skills/refactoring-audit/scripts/collect-test-health.spec.mjs",
+        "line": 226,
+        "excerpt": "execFileSync('git', ['init', '-q'], { cwd: root });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".claude/skills/refactoring-audit/scripts/collect-test-health.spec.mjs",
+        "line": 228,
+        "excerpt": "execFileSync('git', ['add', '.'], { cwd: root });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".claude/skills/refactoring-audit/scripts/collect-test-health.spec.mjs",
+        "line": 232,
+        "excerpt": "stdout = execFileSync(",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": ".claude/skills/refactoring-audit/scripts/collect-test-health.spec.mjs",
+        "line": 382,
+        "excerpt": "const result = spawnSync(",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "downloads-code",
         "file": ".claude/skills/refactoring-audit/templates.md",
-        "line": 47,
+        "line": 48,
         "excerpt": "- Run `npx prettier --write refactoring*.md` after writing so table columns align.",
         "disclosed": false,
         "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 6,
+      "shell": 16,
       "downloads-code": 1
     },
     "score": 80,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 9,
+    "filesScanned": 11,
     "filesSkipped": 0
   },
   "history": [
@@ -105,6 +185,12 @@
     {
       "commit": "e0fe148dcffb73627221cc0d3a0a827e605e1884",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 80,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "09eefc70f9e7c6651cb8df3653c117428aa53b85",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 80,
       "rulesVersion": "1.3.0"
     }

@@ -4,16 +4,16 @@
   "repo": "claude-code-plugins",
   "path": "plugins/planning/skills/plan",
   "name": "plan",
-  "description": "Produce structured implementation plans with goal, approach, test strategy, blast radius, parallelism, and a user approval gate before any code is written, persisted as PLAN.md for fresh-session handoff. Use when: 'plan this', 'architect this', 'how should we implement', 'implementation plan', 'write a plan for this', 'what's the approach here', 'review this plan' (audits an existing plan's completeness), or proactively before executing without a formalized plan.",
-  "stars": 32,
+  "description": "Produce structured implementation plans (goal, approach, test strategy, blast radius, parallelism, approval gate before code) in PLAN.md for fresh-session handoff, plus `review` (audit existing plan) and `close-out`. Use to write implementation plan/approach ('plan this', 'architect this', 'review this plan'). Not for options: /planning:brainstorm.",
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "4eeb51086ec00ad3135dbdd039d1b713022c4b390461c5ec15dc5d5075dddbb4",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "2b7ca91b94df9a1c088b08150dc26b439c972ecf731c80c846378e11f411f0d2",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "incomplete": true,
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -57,17 +57,25 @@
         "excerpt": "const out = spawnSync(\"bash\", [join(HERE, \"state-key.sh\"), \"--root\", root ?? process.cwd()], { encoding: \"utf8\" });",
         "disclosed": true,
         "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/planning/lib/view-settings.mjs",
+        "line": 445,
+        "excerpt": "const bytes = execFileSync(\"git\", [\"-C\", root, \"show\", `${sha}:${relPath}`], { stdio: [\"ignore\", \"pipe\", \"ignore\"], maxBuffer: maxBytes + 1024 });",
+        "disclosed": true,
+        "automatic": false
       }
     ],
     "findingTotals": {
       "network": 2,
-      "shell": 3
+      "shell": 4
     },
     "score": 92,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 39,
-    "filesSkipped": 0
+    "filesScanned": 36,
+    "filesSkipped": 7
   },
   "history": [
     {
@@ -103,6 +111,12 @@
     {
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 92,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 92,
       "rulesVersion": "1.3.0"
     }

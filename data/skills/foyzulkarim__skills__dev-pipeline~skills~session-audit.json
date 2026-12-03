@@ -7,13 +7,13 @@
   "description": "Audit Claude Code session logs (~/.claude/projects) for token waste and produce a ranked, attributed efficiency report (habit / skill_file / config). Use when the user asks to audit session efficiency, analyze token waste or cost blowups, review Claude Code usage cost, or asks \"where are my tokens going\".",
   "stars": 43,
   "category": "coding",
-  "commit": "3b8ccca7c40f5865512ee1ef0920787e95e48154",
-  "contentHash": "7dc1959e6b5ec88e37bd772af15d1d246aa39a1c36b6b18249dc1af79b86f6ca",
+  "commit": "538d1d59034b60c753909659cc207b45496a656f",
+  "contentHash": "78c291b4cfa4775681a69aed315aae8d5eeaef5a23fabe21b4d9d7cc4705b894",
   "repoCreatedAt": "2026-03-01T20:39:25Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-07T22:05:48.475Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -51,7 +51,7 @@
       {
         "ruleId": "shell",
         "file": "dev-pipeline/skills/session-audit/SKILL.md",
-        "line": 52,
+        "line": 59,
         "excerpt": "node {base_directory}/bin/audit.js views",
         "disclosed": false,
         "automatic": false
@@ -59,7 +59,7 @@
       {
         "ruleId": "shell",
         "file": "dev-pipeline/skills/session-audit/SKILL.md",
-        "line": 73,
+        "line": 80,
         "excerpt": "node {base_directory}/bin/audit.js fetch <session-id> --kind <kind> [--limit N] [--max-bytes B] [--uuid U] [--radius K]",
         "disclosed": false,
         "automatic": false
@@ -67,7 +67,7 @@
       {
         "ruleId": "network",
         "file": "dev-pipeline/skills/session-audit/bin/audit.js",
-        "line": 40,
+        "line": 43,
         "excerpt": "else if (command === 'fetch') fetch();",
         "disclosed": false,
         "automatic": false,
@@ -76,22 +76,79 @@
       {
         "ruleId": "network",
         "file": "dev-pipeline/skills/session-audit/bin/audit.js",
-        "line": 277,
+        "line": 294,
         "excerpt": "function fetch() {",
         "disclosed": false,
         "automatic": false,
         "hosts": []
+      },
+      {
+        "ruleId": "shell",
+        "file": "dev-pipeline/skills/session-audit/test/audit.test.mjs",
+        "line": 2,
+        "excerpt": "import { execFileSync } from 'node:child_process';",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "dev-pipeline/skills/session-audit/test/audit.test.mjs",
+        "line": 39,
+        "excerpt": "assert.equal(formOf('npx --yes tsc'), 'npx tsc');",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "dev-pipeline/skills/session-audit/test/audit.test.mjs",
+        "line": 45,
+        "excerpt": "...bashCall('b', 'npx tsc', 'tsc: command not found'),",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "dev-pipeline/skills/session-audit/test/audit.test.mjs",
+        "line": 51,
+        "excerpt": "{ form: 'npx tsc', cls: 'command_missing', fix: 'tsc' },",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "dev-pipeline/skills/session-audit/test/audit.test.mjs",
+        "line": 143,
+        "excerpt": "const run = execFileSync(process.execPath, [audit, 'run'], { env, encoding: 'utf8' });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "dev-pipeline/skills/session-audit/test/audit.test.mjs",
+        "line": 161,
+        "excerpt": "const views = execFileSync(process.execPath, [audit, 'views'], { env, encoding: 'utf8' });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "dev-pipeline/skills/session-audit/test/audit.test.mjs",
+        "line": 167,
+        "excerpt": "const old = execFileSync(process.execPath, [audit, 'views'], { env, encoding: 'utf8' });",
+        "disclosed": false,
+        "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 5,
+      "shell": 9,
       "writes-outside": 1,
-      "network": 2
+      "network": 2,
+      "downloads-code": 3
     },
-    "score": 85,
-    "band": "low",
+    "score": 70,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 9,
+    "filesScanned": 13,
     "filesSkipped": 0
   },
   "history": [
@@ -99,6 +156,12 @@
       "commit": "3b8ccca7c40f5865512ee1ef0920787e95e48154",
       "scannedAt": "2026-11-07T22:05:48.475Z",
       "score": 85,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "538d1d59034b60c753909659cc207b45496a656f",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 70,
       "rulesVersion": "1.3.0"
     }
   ]

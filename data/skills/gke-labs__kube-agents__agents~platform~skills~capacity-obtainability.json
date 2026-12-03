@@ -4,22 +4,22 @@
   "repo": "kube-agents",
   "path": "agents/platform/skills/capacity-obtainability",
   "name": "capacity-obtainability",
-  "description": "Check GKE quota and live hardware obtainability before recommending capacity, and plan future capacity windows for deadline-bound batch jobs. Use when a cluster design, capacity plan, scale-up decision, GPU/TPU batch schedule, or a free-standing availability question needs live evidence: regional quota verification (gcloud compute regions describe), reservations, capacity obtainability advice (gcloud beta compute advice capacity / capacity-history) across zones and provisioning models, and future window advice (gcloud beta compute advice calendar-mode) for \"when will this shape be obtainable\". For handling an inbound cluster-autoscaler stockout alert end to end — triage, GitOps remediation, Pull Request — use the gke-stockout-investigator plugin skill instead.",
-  "stars": 130,
+  "description": "Check GKE quota, DR regional machine-family parity, and live hardware obtainability before recommending capacity or scaling up, and plan future capacity windows for deadline-bound batch jobs. Use when a cluster design, capacity plan, DR failover scale-up pre-check, GPU/TPU batch schedule, or a free-standing availability question needs live evidence: machine-type availability (gcloud compute machine-types list), regional quota verification (gcloud compute regions describe), reservations, capacity obtainability advice (gcloud beta compute advice capacity / capacity-history) across zones and provisioning models, and future window advice (gcloud beta compute advice calendar-mode) for \"when will this shape be obtainable\". For handling an inbound cluster-autoscaler stockout alert end to end — triage, GitOps remediation PR, or chat-only diagnostic report when no GitOps repository is configured — use the gke-stockout-investigator plugin skill instead.",
+  "stars": 132,
   "category": "design",
-  "commit": "e8e35821948bfdf9d05cb7e2256c199c3351ce83",
-  "contentHash": "8c4ffe02c48aedb59bdf9db54accce141619c3dcdb24992b07488acf0e71d16d",
+  "commit": "5cc207dcfe02a94dbc5accdf50b163fcdb0fe1f2",
+  "contentHash": "5d4392b03b9baff3714891326afc4e618a7bc1acadd9483125509acee14e1ab5",
   "repoCreatedAt": "2026-05-07T15:51:52Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": "agents/platform/skills/capacity-obtainability/SKILL.md",
-        "line": 353,
+        "line": 355,
         "excerpt": "gcloud compute regions describe us-central1 --format=\"json(quotas.filter(metric=CPUS))\"",
         "disclosed": true,
         "automatic": false
@@ -27,7 +27,7 @@
       {
         "ruleId": "shell",
         "file": "agents/platform/skills/capacity-obtainability/SKILL.md",
-        "line": 364,
+        "line": 366,
         "excerpt": "gcloud compute reservations list --format=\"json\"",
         "disclosed": true,
         "automatic": false
@@ -35,7 +35,7 @@
       {
         "ruleId": "shell",
         "file": "agents/platform/skills/capacity-obtainability/SKILL.md",
-        "line": 373,
+        "line": 375,
         "excerpt": "kubectl top node",
         "disclosed": true,
         "automatic": false
@@ -43,7 +43,7 @@
       {
         "ruleId": "shell",
         "file": "agents/platform/skills/capacity-obtainability/SKILL.md",
-        "line": 389,
+        "line": 391,
         "excerpt": "gcloud beta compute advice capacity \\",
         "disclosed": true,
         "automatic": false
@@ -51,7 +51,7 @@
       {
         "ruleId": "shell",
         "file": "agents/platform/skills/capacity-obtainability/SKILL.md",
-        "line": 404,
+        "line": 406,
         "excerpt": "gcloud beta compute advice capacity \\",
         "disclosed": true,
         "automatic": false
@@ -59,7 +59,7 @@
       {
         "ruleId": "shell",
         "file": "agents/platform/skills/capacity-obtainability/SKILL.md",
-        "line": 418,
+        "line": 420,
         "excerpt": "gcloud beta compute advice capacity \\",
         "disclosed": true,
         "automatic": false
@@ -67,7 +67,7 @@
       {
         "ruleId": "shell",
         "file": "agents/platform/skills/capacity-obtainability/SKILL.md",
-        "line": 431,
+        "line": 433,
         "excerpt": "gcloud beta compute advice capacity-history \\",
         "disclosed": true,
         "automatic": false
@@ -75,14 +75,22 @@
       {
         "ruleId": "shell",
         "file": "agents/platform/skills/capacity-obtainability/SKILL.md",
-        "line": 447,
+        "line": 449,
         "excerpt": "FROM=\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"              # now, this probe's clock",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "agents/platform/skills/capacity-obtainability/SKILL.md",
+        "line": 567,
+        "excerpt": "gcloud compute machine-types list --project=<project> --filter=\"zone ~ ^<dr-region>- AND deprecated.state!=OBSOLETE\" --format=\"json(name,zone,guestCpus,deprecat",
         "disclosed": true,
         "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 8
+      "shell": 9
     },
     "score": 97,
     "band": "low",
@@ -124,6 +132,12 @@
     {
       "commit": "e8e35821948bfdf9d05cb7e2256c199c3351ce83",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 97,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "5cc207dcfe02a94dbc5accdf50b163fcdb0fe1f2",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 97,
       "rulesVersion": "1.3.0"
     }

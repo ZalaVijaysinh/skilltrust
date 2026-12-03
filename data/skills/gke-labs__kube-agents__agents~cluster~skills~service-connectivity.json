@@ -4,22 +4,22 @@
   "repo": "kube-agents",
   "path": "agents/cluster/skills/service-connectivity",
   "name": "service-connectivity",
-  "description": "Finds why one workload cannot reach another service in the cluster. Use for connection timeouts, \"dial tcp i/o timeout\", \"connection refused\" to a Service, a Service with no endpoints, and traffic blocked by a NetworkPolicy. Reads the Service, its endpoints and the namespace's NetworkPolicies, and proposes the fix.",
-  "stars": 130,
+  "description": "Finds why one workload cannot reach another service in the cluster or hits DNS resolution failures. Use for connection timeouts, \"dial tcp i/o timeout\", \"connection refused\" to a Service, a Service with no endpoints, traffic blocked by a NetworkPolicy, and DNS resolution timeouts (\"lookup ... i/o timeout\", \"no such host\", \"Temporary failure in name resolution\", \"SERVFAIL\") or kube-dns saturation during rapid node scaling. Reads the Service, its endpoints, NetworkPolicies, and kube-system DNS components (kube-dns, kube-dns-autoscaler, node-local-dns) plus cluster DNS settings, and proposes the fix.",
+  "stars": 132,
   "category": "other",
-  "commit": "e8e35821948bfdf9d05cb7e2256c199c3351ce83",
-  "contentHash": "6695ef9b2b258f68d780c24ebbd977f05b653930ea685591438d29a47630eb45",
+  "commit": "5cc207dcfe02a94dbc5accdf50b163fcdb0fe1f2",
+  "contentHash": "5c8852c7f49ec55826e99b20b1f9226a72718ee2ca6087a5caec70a7fcc30137",
   "repoCreatedAt": "2026-05-07T15:51:52Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": "agents/cluster/skills/service-connectivity/SKILL.md",
-        "line": 15,
+        "line": 17,
         "excerpt": "kubectl get service <target_service> -n <target_namespace> -o custom-columns='NAME:.metadata.name,TYPE:.spec.type,SELECTOR:.spec.selector,PORTS:.spec.ports[*].p",
         "disclosed": true,
         "automatic": false
@@ -27,7 +27,7 @@
       {
         "ruleId": "shell",
         "file": "agents/cluster/skills/service-connectivity/SKILL.md",
-        "line": 22,
+        "line": 24,
         "excerpt": "kubectl get pods -n <target_namespace> -l <selector> -o custom-columns='NAME:.metadata.name,PHASE:.status.phase,READY:.status.containerStatuses[*].ready'",
         "disclosed": true,
         "automatic": false
@@ -35,14 +35,30 @@
       {
         "ruleId": "shell",
         "file": "agents/cluster/skills/service-connectivity/SKILL.md",
-        "line": 28,
+        "line": 30,
         "excerpt": "kubectl get networkpolicies -n <source_namespace> -o json | jq '[.items[] | {name: .metadata.name, podSelector: .spec.podSelector, policyTypes: .spec.policyType",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "agents/cluster/skills/service-connectivity/SKILL.md",
+        "line": 42,
+        "excerpt": "gcloud container clusters describe <cluster_name> --location <cluster_location> --project <project_id> --format=\"json(autopilot,networkConfig.dnsConfig,addonsCo",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "agents/cluster/skills/service-connectivity/SKILL.md",
+        "line": 55,
+        "excerpt": "kubectl get deployment kube-dns kube-dns-autoscaler -n kube-system --ignore-not-found -o custom-columns='NAME:.metadata.name,DESIRED:.spec.replicas,READY:.statu",
         "disclosed": true,
         "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 3
+      "shell": 5
     },
     "score": 97,
     "band": "low",
@@ -84,6 +100,12 @@
     {
       "commit": "e8e35821948bfdf9d05cb7e2256c199c3351ce83",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 97,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "5cc207dcfe02a94dbc5accdf50b163fcdb0fe1f2",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 97,
       "rulesVersion": "1.3.0"
     }

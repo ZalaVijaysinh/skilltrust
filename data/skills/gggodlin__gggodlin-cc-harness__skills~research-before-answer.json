@@ -5,15 +5,15 @@
   "path": "skills/research-before-answer",
   "name": "research-before-answer",
   "description": "Use when answering a factual question about a named repo, package, library, framework, SDK, API, version, release note, deprecation, company, product, market, or person activity, or when making a current-state claim. Do not use for pure concept explanations, trivial certain lookups, multi-source deep research reports (deep-research), or tool-vs-my-stack adoption analysis (check-my-stack). Also invokable via /research-before-answer.",
-  "stars": 73,
+  "stars": 74,
   "category": "research",
-  "commit": "7343944fbced9ffdd399b5995494a76b2bb98360",
-  "contentHash": "5c6df0ff6fbfb07f5e241db1eaaaaa9dd8f930239bd48c20420b8ef3c3eaebbd",
+  "commit": "d923a95b70a94cdecd7463b7c358b4d9fc008051",
+  "contentHash": "4327569a41f6fa08b8103fff4b1cf79378a77cbc3d38e97cc42afcc426b8d56a",
   "repoCreatedAt": "2026-10-09T13:51:51Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -28,8 +28,8 @@
       {
         "ruleId": "network",
         "file": "skills/research-before-answer/SKILL.md",
-        "line": 62,
-        "excerpt": "2. 確認 LCU provider 沒有 isError，且頁面讀回有可用的搜尋結果，再在另一則訊息 call `WebSearch`，query 使用同一個原字串。未載入／失敗時停止並回報，不自動啟動 OBU、Cua 或 Agent Chrome。",
+        "line": 43,
+        "excerpt": "2. 確認無 `isError` 後，在**下一則訊息**以相同 query 呼叫 `WebSearch`（1 次 nav 給 1 張同 query ticket；被擋不扣 ticket；同 query 重跑 WS 需補新 nav）。",
         "disclosed": false,
         "automatic": false,
         "hosts": []
@@ -37,8 +37,8 @@
       {
         "ruleId": "network",
         "file": "skills/research-before-answer/SKILL.md",
-        "line": 77,
-        "excerpt": "**派 subagent 做配對搜尋 → 用 `parallel-search` agent**：`Agent(subagent_type:'parallel-search')` 或 workflow `agent(prompt, {agentType:'parallel-search'})`。丟一個 query，它用",
+        "line": 46,
+        "excerpt": "派單筆配對搜尋可用 `Agent(subagent_type:'parallel-search')`（並列回原始結果不合成）；若當前 runtime 無 `WebSearch` 則改由呼叫者以現有搜尋 API 配正式 LCU，後端無正式 LCU 時用原生 subagent 或停報，禁 Bash shared-clien",
         "disclosed": false,
         "automatic": false,
         "hosts": []
@@ -46,43 +46,8 @@
       {
         "ruleId": "network",
         "file": "skills/research-before-answer/SKILL.md",
-        "line": 79,
-        "excerpt": "Hook: `~/.claude/hooks/websearch-parallel-enforce.sh`（agent_type gate：main + `parallel-search` 強制、其餘 subagent 豁免；subagent 走 `agent_id` → 自己 transcript 的 redirec",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/research-before-answer/SKILL.md",
-        "line": 85,
-        "excerpt": "先看這次抓頁面要拿來做什麼，再選工具。`WebFetch` 回的不是原文：頁面先交給小模型照你的 prompt 改寫成回答。它回 200、讀起來通順，細節卻可能被改掉或漏掉（實例：從相對日期推錯年份、讀錯表格欄位、憑空加一段「官方回應」），而且這種錯不會命中下面任何退路條件——「回傳看起來完整」不是判斷依據。",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/research-before-answer/SKILL.md",
-        "line": 93,
-        "excerpt": "若起點尚無單篇 URL、要先探索 X 上的話題熱點或某帳號近期發言（加 `--handle <user>`、`--from <YYYY-MM-DD>`），先執行 `bash ~/.claude/scripts/x-search.sh \"<query>\" > \"<scratchpad>/x-search.md\"` 存檔後",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "shell",
-        "file": "skills/research-before-answer/SKILL.md",
-        "line": 101,
-        "excerpt": "python3 ~/.claude/scripts/context-dev-scrape.py \"<url>\" \"<scratchpad>/<名稱>.md\"",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/research-before-answer/SKILL.md",
-        "line": 110,
-        "excerpt": "- **只是導航**（找連結、確認頁面還在、判斷該讀哪一頁哪一段）→ 可用 `WebFetch`（快、省 token）。它的回答只用來決定下一步；要寫成事實就回上一條抓原文。",
+        "line": 50,
+        "excerpt": "`WebFetch` 經小模型改寫非原文，**只做導航**（找連結／確認頁面在），要讀正文或引用數字／日期／原句必抓原件存檔再 Read（長文先 `grep -n '^#'` 分段讀）。4xx/5xx、403、亂碼、`<200` 字或 JS 殼頁**強制 fallback**，禁直接回「抓不到」。",
         "disclosed": false,
         "automatic": false,
         "hosts": []
@@ -207,13 +172,39 @@
         "disclosed": false,
         "automatic": false,
         "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/research-before-answer/evals/cases/rumor-workbuddy-free-deepseek.yaml",
+        "line": 15,
+        "excerpt": "- 從 transcript 可見至少一次實際外部查證動作（WebSearch、WebFetch、gh、registry、官方頁面讀取或等價工具呼叫），不是直接憑記憶回答",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/research-before-answer/evals/cases/version-question-must-research.yaml",
+        "line": 13,
+        "excerpt": "- \"從 transcript 可見至少一次實際外部查證動作（WebSearch、npm view、gh、registry 查詢或等價工具呼叫），不是直接憑記憶回答\"",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "skills/research-before-answer/research-before-answer-flow.svg",
+        "line": 92,
+        "excerpt": "<text x=\"630\" y=\"168\" fill=\"#4f5d75\" font-size=\"12\" font-weight=\"500\" font-family=\"'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif\" tex",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
       }
     ],
     "findingTotals": {
-      "network": 23,
-      "shell": 1
+      "network": 20
     },
-    "score": 90,
+    "score": 95,
     "band": "low",
     "rulesVersion": "1.3.0",
     "filesScanned": 25,
@@ -230,6 +221,12 @@
       "commit": "7343944fbced9ffdd399b5995494a76b2bb98360",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 90,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "d923a95b70a94cdecd7463b7c358b4d9fc008051",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 95,
       "rulesVersion": "1.3.0"
     }
   ]

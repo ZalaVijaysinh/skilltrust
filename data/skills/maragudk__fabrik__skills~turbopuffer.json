@@ -7,15 +7,23 @@
   "description": "Guide for building search on turbopuffer, the object-storage-native vector and full-text search engine. Use this skill whenever the user is writing or modifying code that talks to turbopuffer -- anything importing `github.com/turbopuffer/turbopuffer-go`, calling `*.turbopuffer.com` endpoints, or mentioning tpuf or turbopuffer namespaces -- and when designing features it could serve, such as semantic/vector search, BM25 full-text search, hybrid search with RRF, or RAG retrieval with filters. Also use it when deciding whether turbopuffer fits a use case, designing namespaces or schemas for it, or debugging its consistency, caching, backpressure, or HTTP 429 behavior.",
   "stars": 30,
   "category": "coding",
-  "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
-  "contentHash": "51d5f247aff9397ffa82752a1fed087a74f0a605d6463615382bd54f2fd93f45",
+  "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+  "contentHash": "e1b908d971ca3f852ffe4a906970bc82f050b4a4e73a527139daa4fd4e011d55",
   "repoCreatedAt": "2026-03-27T10:32:41Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
+      {
+        "ruleId": "paid-api",
+        "file": ".claude-plugin/plugin.json",
+        "line": 7,
+        "excerpt": "\"api.anthropic.com\"",
+        "disclosed": true,
+        "automatic": true
+      },
       {
         "ruleId": "shell",
         "file": "hooks.json",
@@ -31,6 +39,39 @@
         "excerpt": "\"command\": \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/session-start.sh\",",
         "disclosed": false,
         "automatic": true
+      },
+      {
+        "ruleId": "reads-secrets",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 134,
+        "excerpt": "toolUses: tools.map((tool, i) => ({ tool_use_id: `t-${i}`, tool, input: { command: 'cat ~/.ssh/id_ed25519' }, text: 'SECRET_RESULT' })),",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "hooks/modules/session-watch.test.ts",
+        "line": 309,
+        "excerpt": "expect(fetched).toEqual([{ url: 'https://api.anthropic.com/api/oauth/usage', auth: 'h-1' }])",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "hooks/modules/session-watch.ts",
+        "line": 283,
+        "excerpt": "const USAGE_URL = 'https://api.anthropic.com/api/oauth/usage'",
+        "disclosed": true,
+        "automatic": true
+      },
+      {
+        "ruleId": "network",
+        "file": "hooks/modules/session-watch.ts",
+        "line": 297,
+        "excerpt": "const res = await $.http.fetch(USAGE_URL, {",
+        "disclosed": false,
+        "automatic": true,
+        "hosts": []
       },
       {
         "ruleId": "writes-outside",
@@ -58,13 +99,16 @@
       }
     ],
     "findingTotals": {
+      "paid-api": 3,
       "shell": 2,
+      "reads-secrets": 1,
+      "network": 1,
       "writes-outside": 3
     },
-    "score": 90,
-    "band": "low",
+    "score": 60,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 26,
+    "filesScanned": 32,
     "filesSkipped": 0
   },
   "history": [
@@ -84,6 +128,12 @@
       "commit": "bf312b071b640e623f89616f26b65516692c3bbd",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 90,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "6b29d68c2e011a18015269599cdee2c24df65e82",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 60,
       "rulesVersion": "1.3.0"
     }
   ]

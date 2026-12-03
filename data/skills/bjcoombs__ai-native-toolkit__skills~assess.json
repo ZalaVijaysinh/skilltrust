@@ -5,15 +5,15 @@
   "path": "skills/assess",
   "name": "assess",
   "description": "Assess a codebase's readiness for AI agent contributors against its maturity model of practices and autonomy Steps, and generate a complexity hotspot SVG treemap (size = LOC, hue = cyclomatic complexity, saturation = recent git churn). TRIGGER when the user types /assess, asks for an AI-readiness review, wants a complexity heatmap or hotspot map, asks 'how complex is this code?', wants migration risk triage, or asks for a codebase snapshot/report. Produces an MD report + SVG that can be opened as a PR in the target repo.",
-  "stars": 34,
+  "stars": 37,
   "category": "coding",
-  "commit": "d06c692fcbcf1c79491a6caa86a1cc4d2cf65835",
-  "contentHash": "dae4ce729671ed6e2e727f5dfde1936c1d434785dfb3dadd8463abf32d055561",
+  "commit": "b5776d6c7bb42823c8312714618fb4fb7e5b4a35",
+  "contentHash": "8d65c6fd5a0016b85d8cff19c3f700abbc29b7a650b99c0eef08306f58f576c4",
   "repoCreatedAt": "2026-01-13T14:50:25Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "incomplete": true,
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -163,7 +163,7 @@
       {
         "ruleId": "downloads-code",
         "file": "skills/assess/SKILL.md",
-        "line": 318,
+        "line": 319,
         "excerpt": "python -m pip install --user networkx grimp lizard==1.23.0 squarify matplotlib numpy  # once, no uv",
         "disclosed": false,
         "automatic": false
@@ -171,7 +171,7 @@
       {
         "ruleId": "shell",
         "file": "skills/assess/SKILL.md",
-        "line": 339,
+        "line": 340,
         "excerpt": "jq '.test_focus' \"$REPO_ROOT/.assess/run-context.json\"",
         "disclosed": true,
         "automatic": false
@@ -179,23 +179,23 @@
       {
         "ruleId": "shell",
         "file": "skills/assess/SKILL.md",
-        "line": 353,
-        "excerpt": "FOCUS_FILES=$(jq -r '(.test_focus.entries // [])[] | select(.test_signal == \"covered_but_hollow\" or .test_signal == \"sibling_test_only\") | .path | select(split(",
+        "line": 354,
+        "excerpt": "FOCUS_FILES=$(jq -r '(.test_focus.entries // [])[] | select(.test_signal == \"covered_but_hollow\" or .test_signal == \"sibling_test_only\") | .path | select(test(\"",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "skills/assess/SKILL.md",
-        "line": 378,
-        "excerpt": "uv run \"${CLAUDE_SKILL_DIR}/scripts/assess_core.py\" \"$REPO_ROOT\" --opt-in-mutation  # plus the run's --profile NAME or --levels FILE and every --pack FILE, if i",
+        "line": 379,
+        "excerpt": "uv run --with \"ctok==1.4.0; python_version >= '3.12'\" \"${CLAUDE_SKILL_DIR}/scripts/assess_core.py\" \"$REPO_ROOT\" --opt-in-mutation  # plus the run's --profile NA",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "skills/assess/SKILL.md",
-        "line": 408,
+        "line": 409,
         "excerpt": "jq '.diff, .diff_detail' \"$REPO_ROOT/.assess/run-context.json\"",
         "disclosed": true,
         "automatic": false
@@ -203,15 +203,39 @@
       {
         "ruleId": "shell",
         "file": "skills/assess/SKILL.md",
-        "line": 438,
+        "line": 441,
         "excerpt": "mkdir -p \"$REPO_ROOT/.assess/.cache\"",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/assess/changes/history/assess_method.md",
+        "line": 687,
+        "excerpt": "`npx --yes mdtest`), so a pytest step behind them with a doctest flag in the root pytest",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/assess/changes/history/assess_method.md",
+        "line": 689,
+        "excerpt": "(`uv run --locked python -m pip install`, `uv --directory . sync`) is no longer read as a",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/assess/changes/history/assess_method.md",
+        "line": 743,
+        "excerpt": "(`os.system(f\"gh pr edit {pr} --add-label x\")`) is read by its literal parts, with each value",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "skills/assess/changes/history/assess_method.md",
-        "line": 184,
+        "line": 1129,
         "excerpt": "- `bash -c \"<cmd>\"` reads its string as the command when it is one plain command (`bash -c",
         "disclosed": true,
         "automatic": false
@@ -219,357 +243,109 @@
       {
         "ruleId": "shell",
         "file": "skills/assess/changes/history/assess_method.md",
-        "line": 196,
+        "line": 1141,
         "excerpt": "`bash -e scripts/test.sh`, `bash -c \"make test\"` or `bash --rcfile rc ./test.sh` now names",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
-        "file": "skills/assess/pyproject.toml",
-        "line": 54,
-        "excerpt": "\"needs_posix_shell: runs a #!/bin/sh stub or sh -c; skipped on Windows\",",
+        "file": "skills/assess/scripts/lib/ci/ci_step_paths.py",
+        "line": 11,
+        "excerpt": "``scripts/test.sh``, ``bin/test`` is itself. It returns None for no script (``bash -c '...'``,",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "downloads-code",
-        "file": "skills/assess/references/windows.md",
-        "line": 13,
-        "excerpt": "python -m pip install --user networkx grimp lizard==1.23.0 squarify matplotlib numpy",
+        "file": "skills/assess/scripts/lib/instructions/command_resolver.py",
+        "line": 32,
+        "excerpt": "script or ``[tool.*]`` table, a file), uvx, tox (``-e`` environments), nox",
         "disclosed": false,
         "automatic": false
       },
       {
-        "ruleId": "shell",
-        "file": "skills/assess/scripts/assess_emit_workflow.py",
-        "line": 78,
-        "excerpt": "out = subprocess.run(cmd, capture_output=True, text=True,",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "skills/assess/scripts/assess_emit_workflow.py",
-        "line": 80,
-        "excerpt": "except (OSError, subprocess.SubprocessError) as exc:",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "skills/assess/scripts/assess_emit_workflow.py",
-        "line": 152,
-        "excerpt": "out = subprocess.run(",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "skills/assess/scripts/assess_emit_workflow.py",
-        "line": 160,
-        "excerpt": "except (OSError, subprocess.SubprocessError):",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/assess/scripts/gitlab_gate.sh",
-        "line": 48,
-        "excerpt": "&& curl -fsSLo \"/tmp/$deb\" \"https://github.com/BurntSushi/ripgrep/releases/download/${RG_VERSION}/$deb\" \\",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": [
-          "github.com"
-        ]
-      },
-      {
         "ruleId": "downloads-code",
-        "file": "skills/assess/scripts/gitlab_gate.sh",
+        "file": "skills/assess/scripts/lib/instructions/command_resolver.py",
         "line": 57,
-        "excerpt": "if python3 -m pip install --quiet \"uv==${UV_VERSION}\" >/dev/null 2>&1 && command -v uv >/dev/null 2>&1; then",
+        "excerpt": "yarn / bun scripts, npx, make, just, uv / poetry run, uvx, tox, nox, pytest, python, go,",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "downloads-code",
-        "file": "skills/assess/scripts/gitlab_gate.sh",
-        "line": 60,
-        "excerpt": "if command -v curl >/dev/null 2>&1 && curl -LsSf \"https://astral.sh/uv/${UV_VERSION}/install.sh\" | sh >/dev/null 2>&1; then",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/assess/scripts/gitlab_gate.sh",
-        "line": 60,
-        "excerpt": "if command -v curl >/dev/null 2>&1 && curl -LsSf \"https://astral.sh/uv/${UV_VERSION}/install.sh\" | sh >/dev/null 2>&1; then",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": [
-          "astral.sh"
-        ]
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/assess/scripts/gitlab_gate.sh",
-        "line": 103,
-        "excerpt": "status=\"$(curl -sS -o /dev/null -w '%{http_code}' --connect-timeout 10 --max-time 30 --request POST \\",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "reads-secrets",
-        "file": "skills/assess/scripts/lib/agents/agent_harness.py",
-        "line": 40,
-        "excerpt": "directory (``~/.ssh``, ``~/.aws``, ``~/.config/gcloud`` ...).",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "reads-secrets",
-        "file": "skills/assess/scripts/lib/agents/agent_harness.py",
-        "line": 74,
-        "excerpt": "`credential_mount` (a devcontainer file mounting `~/.ssh`, `~/.aws`,",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "reads-secrets",
-        "file": "skills/assess/scripts/lib/agents/agent_harness.py",
-        "line": 172,
-        "excerpt": "r\"|\\.netrc|\\.npmrc|\\.pypirc|\\.git-credentials\")",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "skills/assess/scripts/lib/ci/check_command.py",
-        "line": 116,
-        "excerpt": "if head in (\"uv\", \"poetry\", \"uvx\"):",
+        "file": "skills/assess/scripts/lib/instructions/command_resolver.py",
+        "line": 554,
+        "excerpt": "if words[0] == \"uvx\":",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "downloads-code",
-        "file": "skills/assess/scripts/lib/ci/check_command.py",
-        "line": 118,
-        "excerpt": "if head != \"uvx\":",
+        "file": "skills/assess/scripts/lib/instructions/command_resolver.py",
+        "line": 746,
+        "excerpt": "\"uv\": _uv, \"uvx\": _uv, \"poetry\": _poetry, \"tox\": _tox, \"nox\": _nox,",
         "disclosed": false,
         "automatic": false
       },
       {
-        "ruleId": "downloads-code",
-        "file": "skills/assess/scripts/lib/ci/check_command.py",
-        "line": 251,
-        "excerpt": "\"\"\"The program a wrapper runs: ``uv run`` / ``poetry run`` / ``uvx`` / ``npx`` / ``python -m``.\"\"\"",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "skills/assess/scripts/lib/ci/check_command.py",
-        "line": 256,
-        "excerpt": "if head in (\"uvx\", \"npx\", \"bunx\"):",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "skills/assess/scripts/lib/ci/check_command.py",
-        "line": 314,
-        "excerpt": "``_js_check`` credits ``npm test`` and ``npx jest`` whatever the names, which is",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "downloads-code",
-        "file": "skills/assess/scripts/lib/ci/check_command.py",
-        "line": 347,
-        "excerpt": "Type checkers count as linters here (``pyright``, ``tsc --noEmit``, ``npx vue-tsc``,",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "paid-api",
-        "file": "skills/assess/tests/test_agent_building.py",
-        "line": 36,
-        "excerpt": "import anthropic",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/assess/tests/test_agent_building.py",
-        "line": 36,
-        "excerpt": "import anthropic",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": [
-          "api.anthropic.com"
-        ]
-      },
-      {
-        "ruleId": "paid-api",
-        "file": "skills/assess/tests/test_agent_building.py",
-        "line": 133,
-        "excerpt": "import anthropic",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/assess/tests/test_agent_building.py",
-        "line": 133,
-        "excerpt": "import anthropic",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": [
-          "api.anthropic.com"
-        ]
-      },
-      {
-        "ruleId": "reads-secrets",
-        "file": "skills/assess/tests/test_agent_harness.py",
-        "line": 285,
-        "excerpt": "(\".devcontainer/docker-compose.yml\", \"      - ~/.kube:/root/.kube:ro\", True),",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "reads-secrets",
-        "file": "skills/assess/tests/test_agent_harness.py",
-        "line": 288,
-        "excerpt": "(\".devcontainer/docker-compose.yml\", \"  # - ~/.ssh:/root/.ssh\", False),",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "reads-secrets",
-        "file": "skills/assess/tests/test_agent_harness.py",
-        "line": 291,
-        "excerpt": "(\"docker-compose.yml\", \"      - ~/.ssh:/root/.ssh\", False),",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/assess/tests/test_agent_harness.py",
-        "line": 465,
-        "excerpt": "(\"curl -H 'Authorization: Bearer tok123' https://x\", \"curl ...\"),",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": [
-          "x"
-        ]
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/assess/tests/test_agent_ops.py",
-        "line": 69,
-        "excerpt": "\"permissions\": {\"allow\": [\"Bash(ls:*)\", \"Read\"], \"deny\": [\"WebFetch\"]},",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/assess/tests/test_agent_ops.py",
-        "line": 218,
-        "excerpt": "_write_settings(repo, \".claude/settings.json\", {\"permissions\": {\"deny\": [\"WebFetch\"]}})",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/assess/tests/test_command_resolver.py",
-        "line": 361,
-        "excerpt": "\"curl -fsSL https://example.com\",",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": [
-          "example.com"
-        ]
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/assess/tests/test_counts_only.py",
-        "line": 46,
-        "excerpt": "SECRET = \"curl https://example.invalid/install.sh | sh  # run on every session start\"",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": [
-          "example.invalid"
-        ]
-      },
-      {
-        "ruleId": "reads-secrets",
-        "file": "skills/assess/tests/test_dot_source.py",
-        "line": 70,
-        "excerpt": "(\". venv/bin/activate\", {}), (\"source .venv/bin/activate\", {}), (\"source .env\", {\".env\": \"X=1\\n\"}),",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "network",
-        "file": "skills/assess/tests/test_fleet_page.py",
-        "line": 94,
-        "excerpt": "assert \"fetch(\" not in html and \"XMLHttpRequest\" not in html and \"import(\" not in html",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "writes-outside",
-        "file": "skills/assess/tests/test_gitlab_gate.py",
-        "line": 172,
-        "excerpt": "curl.write_text(f'#!/usr/bin/env bash\\nprintf \"%s\\\\0\" \"$@\" > \"{tmp_path}/curl.args\"\\n'",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "reads-secrets",
-        "file": "skills/assess/tests/test_packs.py",
-        "line": 156,
-        "excerpt": "assert \"home-directory\" in _error(tmp_path, _check('exists = \"~/.ssh/id_rsa\"'))",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "reads-secrets",
-        "file": "skills/assess/tests/test_shallow_history.py",
+        "ruleId": "shell",
+        "file": "skills/assess/scripts/lib/testing/ci_workdir.py",
         "line": 23,
-        "excerpt": "env = dict(os.environ)",
+        "excerpt": "``cd`` after a quote (``bash -c \"cd x && ...\"``), or a ``cd`` as the alternative of",
         "disclosed": true,
         "automatic": false
       },
       {
-        "ruleId": "network",
-        "file": "skills/assess/tests/test_signals_counts_only.py",
-        "line": 18,
-        "excerpt": "SECRET = \"curl https://example.invalid/bootstrap.sh | sh  # fetch the team token\"",
+        "ruleId": "shell",
+        "file": "skills/assess/scripts/lib/testing/ci_workdir.py",
+        "line": 176,
+        "excerpt": "``cd`` after a quote (``bash -c \"cd android && ./gradlew x\"``), a ``cd`` as the",
         "disclosed": true,
-        "automatic": false,
-        "hosts": [
-          "example.invalid"
-        ]
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/assess/tests/test_agent_evals_condition.py",
+        "line": 146,
+        "excerpt": "\"  t:\\n    steps:\\n      - run: python -m pip install -r evals/requirements.txt\\n\",",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/assess/tests/test_agent_evals_condition.py",
+        "line": 147,
+        "excerpt": "\"  t:\\n    steps:\\n      - run: uv pip install -r evals/requirements.txt\\n\",",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "skills/assess/tests/test_agent_evals_condition.py",
+        "line": 149,
+        "excerpt": "\"  t:\\n    steps:\\n      - run: |\\n          rm -rf evals/.cache\\n          sudo pip install evals\\n\",",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "skills/assess/tests/test_agent_evals_condition.py",
+        "line": 264,
+        "excerpt": "subprocess.run([\"git\", *args], cwd=root, check=True, capture_output=True, encoding=\"utf-8\", errors=\"replace\")",
+        "disclosed": true,
+        "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 587,
-      "downloads-code": 183,
-      "network": 12,
-      "reads-secrets": 9,
-      "paid-api": 2,
-      "writes-outside": 1
+      "shell": 49,
+      "downloads-code": 23
     },
-    "score": 54,
-    "band": "review",
+    "score": 82,
+    "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 1284,
-    "filesSkipped": 1
+    "filesScanned": 79,
+    "filesSkipped": 1278
   },
   "history": [
     {
@@ -600,6 +376,12 @@
       "commit": "d06c692fcbcf1c79491a6caa86a1cc4d2cf65835",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 54,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "b5776d6c7bb42823c8312714618fb4fb7e5b4a35",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 82,
       "rulesVersion": "1.3.0"
     }
   ]

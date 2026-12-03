@@ -4,16 +4,16 @@
   "repo": "claude-code-plugins",
   "path": "plugins/repo-hygiene/skills/clean",
   "name": "clean",
-  "description": "Repo hygiene action-router: scan (inventory), caches, build, git (prune/branch audit), stash (stash audit/triage), tree (destructive fresh-pull reset), tree-batch (multi-repo tree reset with skip-list + dirty guard), all, and fleet batch forms of the selective tiers (caches-batch / build-batch / git-batch / all-batch over many repos behind one gate). Bare invocation detects intent from conversation or shows a menu. Dry-run-first; destructive actions require explicit confirmation. Use when reclaiming disk space in a repo, clearing tool caches or build artifacts, pruning git metadata, auditing stale branches or stashes, or resetting a working tree to match origin, in one repository or across a fleet: 'clean', 'free up disk space', 'fresh pull', 'stale branches', 'clear out old stashes', 'drop stale stashes', 'repo hygiene'. Skip: removing git worktree directories (a worktree-management tool handles those).",
-  "stars": 32,
+  "description": "Clean one repo or many repos (*-batch, skip list, dirty guard): scan, caches, build, git (prune/branch), stash (clear/drop old stashes), working tree (fresh-pull reset), all; bare detects intent/menu; dry-run-first, confirm destructive. Use when: 'clean repo', 'stale branches', 'free up disk space'. Not for worktree dirs: use a worktree tool.",
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "bdeee22fe48a7a2dbff166d9e27986606e43c4f5d99c3cc471092504219613a8",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "a4080330cfa9cffcc048786081bd34e120aa8874c5814f1410c096db2ef7fd75",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "incomplete": true,
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -27,7 +27,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/repo-hygiene/skills/clean/SKILL.md",
-        "line": 74,
+        "line": 76,
         "excerpt": "${CLAUDE_SKILL_DIR}/scripts/resolve-clean-action.sh $ARGUMENTS",
         "disclosed": true,
         "automatic": false
@@ -35,7 +35,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/repo-hygiene/skills/clean/SKILL.md",
-        "line": 115,
+        "line": 117,
         "excerpt": "**Session-scoped destructive guard (frontmatter hook).** A per-session run marker scopes the guard to the run, whatever the host does with the hook registration",
         "disclosed": true,
         "automatic": false
@@ -43,7 +43,7 @@
       {
         "ruleId": "writes-outside",
         "file": "plugins/repo-hygiene/skills/clean/scripts/clean-batch.test.sh",
-        "line": 12,
+        "line": 13,
         "excerpt": "mkdir -p \"$HOME\"",
         "disclosed": true,
         "automatic": false
@@ -192,43 +192,18 @@
         "disclosed": false,
         "automatic": false,
         "hosts": []
-      },
-      {
-        "ruleId": "reads-secrets",
-        "file": "plugins/repo-hygiene/skills/clean/scripts/remove-path.test.sh",
-        "line": 164,
-        "excerpt": "printf 'key\\n' >\"$ROOT/aws-repo/.aws/credentials\"",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "writes-outside",
-        "file": "plugins/repo-hygiene/skills/clean/scripts/remove-path.test.sh",
-        "line": 199,
-        "excerpt": "mkdir -p \"$ROOT/synth-dir/.claude/skills/notes/data\"",
-        "disclosed": true,
-        "automatic": false
-      },
-      {
-        "ruleId": "writes-outside",
-        "file": "plugins/repo-hygiene/skills/clean/scripts/remove-path.test.sh",
-        "line": 208,
-        "excerpt": "mkdir -p \"$ROOT/skill-repo/.claude/skills/notes/data\"",
-        "disclosed": true,
-        "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 95,
-      "writes-outside": 3,
-      "network": 1,
-      "reads-secrets": 1
+      "shell": 90,
+      "writes-outside": 1,
+      "network": 1
     },
-    "score": 67,
-    "band": "review",
+    "score": 87,
+    "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 52,
-    "filesSkipped": 0
+    "filesScanned": 36,
+    "filesSkipped": 16
   },
   "history": [
     {
@@ -265,6 +240,12 @@
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 67,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 87,
       "rulesVersion": "1.3.0"
     }
   ]

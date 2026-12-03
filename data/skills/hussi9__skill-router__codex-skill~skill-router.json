@@ -5,15 +5,15 @@
   "path": "codex-skill/skill-router",
   "name": "skill-router",
   "description": "Route non-trivial Codex tasks to the right local execution lane and capability set. Use when Codex needs to decide between direct execution, a local skill, an enabled plugin, or an MCP/tool surface; when the user asks which skill or workflow to use; when you want to inspect the local Codex inventory; or when a task needs a compact lane + capability + verification recommendation before work begins.",
-  "stars": 40,
+  "stars": 41,
   "category": "coding",
-  "commit": "2fbf29097a9a3537f5fc6b6431b81b5a6ec06c3e",
-  "contentHash": "427022ba239abce53f46c682a3d8531966c924571907bdaa073e6290467be7ad",
+  "commit": "f82714c0e11eae96303df977dfdfc6cb4776d19c",
+  "contentHash": "1cb16c8c5dc437c2699d22adc3ce913104755d5a5fec5aa1e9c57c44804a79f5",
   "repoCreatedAt": "2026-04-13T19:14:55Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-07T22:05:48.475Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -23,15 +23,120 @@
         "excerpt": "python3 scripts/scan_codex_inventory.py",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "paid-api",
+        "file": ".claude-plugin/plugin.json",
+        "line": 31,
+        "excerpt": "\"generativelanguage.googleapis.com\",",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "paid-api",
+        "file": ".claude-plugin/plugin.json",
+        "line": 34,
+        "excerpt": "\"api.anthropic.com\"",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "hooks/hooks.json",
+        "line": 9,
+        "excerpt": "\"command\": \"out=$(SKILL_ROUTER_HOOK_MODE=1 python3 \\\"${CLAUDE_PLUGIN_ROOT}/scripts/router.py\\\" 2>/dev/null); [ -z \\\"$out\\\" ] && exit 0; jq -n --arg msg \\\"$out\\\"",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "hooks/hooks.json",
+        "line": 21,
+        "excerpt": "\"command\": \"python3 \\\"${CLAUDE_PLUGIN_ROOT}/scripts/iron_rule_hook.py\\\" pre\",",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "hooks/hooks.json",
+        "line": 31,
+        "excerpt": "\"command\": \"SKILL_ROUTER_HOOK_MODE=1 python3 \\\"${CLAUDE_PLUGIN_ROOT}/scripts/task_brief.py\\\"\",",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "hooks/hooks.json",
+        "line": 43,
+        "excerpt": "\"command\": \"python3 \\\"${CLAUDE_PLUGIN_ROOT}/scripts/skill_invoked.py\\\"\",",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "hooks/hooks.json",
+        "line": 53,
+        "excerpt": "\"command\": \"in=$(cat); case \\\"$in\\\" in *pytest*|*vitest*|*jest*|*\\\"npm test\\\"*|*\\\"go test\\\"*|*\\\"cargo test\\\"*) printf '%s' \\\"$in\\\" | python3 \\\"${CLAUDE_PLUGIN_R",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "hooks/hooks.json",
+        "line": 65,
+        "excerpt": "\"command\": \"in=$(cat); case \\\"$in\\\" in *pytest*|*vitest*|*jest*|*\\\"npm test\\\"*|*\\\"go test\\\"*|*\\\"cargo test\\\"*) printf '%s' \\\"$in\\\" | python3 \\\"${CLAUDE_PLUGIN_R",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "hooks/hooks.json",
+        "line": 76,
+        "excerpt": "\"command\": \"python3 \\\"${CLAUDE_PLUGIN_ROOT}/scripts/iron_rule_hook.py\\\" stop\",",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "hooks/hooks.json",
+        "line": 87,
+        "excerpt": "\"command\": \"python3 \\\"${CLAUDE_PLUGIN_ROOT}/scripts/subagent_brief.py\\\"\",",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "hooks/hooks.json",
+        "line": 99,
+        "excerpt": "\"command\": \"python3 \\\"${CLAUDE_PLUGIN_ROOT}/scripts/session_brief.py\\\"\",",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "hooks/hooks.json",
+        "line": 109,
+        "excerpt": "\"command\": \"python3 \\\"${CLAUDE_PLUGIN_ROOT}/scripts/startup_maintenance.py\\\" --hook\",",
+        "disclosed": false,
+        "automatic": true
+      },
+      {
+        "ruleId": "shell",
+        "file": "hooks/hooks.json",
+        "line": 120,
+        "excerpt": "\"command\": \"r=\\\"${CLAUDE_PLUGIN_ROOT}/scripts\\\"; python3 \\\"$r/build_index.py\\\" --quiet --enrich >/dev/null 2>&1; python3 \\\"$r/refresh_env.py\\\" >/dev/null 2>&1; ",
+        "disclosed": false,
+        "automatic": true
       }
     ],
     "findingTotals": {
-      "shell": 1
+      "shell": 12,
+      "paid-api": 2
     },
-    "score": 95,
+    "score": 85,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 5,
+    "filesScanned": 7,
     "filesSkipped": 0
   },
   "history": [
@@ -39,6 +144,12 @@
       "commit": "2fbf29097a9a3537f5fc6b6431b81b5a6ec06c3e",
       "scannedAt": "2026-11-07T22:05:48.475Z",
       "score": 95,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "f82714c0e11eae96303df977dfdfc6cb4776d19c",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 85,
       "rulesVersion": "1.3.0"
     }
   ]

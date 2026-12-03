@@ -1,0 +1,145 @@
+{
+  "id": "samin12__skills__content-cascade",
+  "owner": "Samin12",
+  "repo": "skills",
+  "path": "content-cascade",
+  "name": "content-cascade",
+  "description": "Generate blog post, Twitter thread, and LinkedIn post from a YouTube video. Fetches transcript, generates all three content pieces following your voice/style guidelines, and optionally saves as drafts to Supabase. Trigger on phrases like 'generate content for this video', 'content cascade for', 'write a blog post from my video', 'create content from YouTube', 'run content cascade on my latest video', or any request to turn a YouTube video into blog/social content.",
+  "stars": 10,
+  "category": "media",
+  "commit": "146e978b30bc38c9dc6737a07438a3943056974e",
+  "contentHash": "7a53467e0ce003ca035ce8d66d85f4cdc1132b78d8a46c27cb91260151f61479",
+  "repoCreatedAt": "2026-03-10T03:43:17Z",
+  "alsoFoundIn": [],
+  "status": "ok",
+  "incomplete": false,
+  "scannedAt": "2026-12-03T01:11:19.258Z",
+  "scan": {
+    "findings": [
+      {
+        "ruleId": "shell",
+        "file": "content-cascade/SKILL.md",
+        "line": 45,
+        "excerpt": "yt-dlp --flat-playlist --playlist-end 1 --print url --print title \"https://www.youtube.com/channel/YOUR_CHANNEL_ID/videos\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "content-cascade/SKILL.md",
+        "line": 56,
+        "excerpt": "node \"${CLAUDE_PLUGIN_ROOT}/skills/content-cascade/scripts/fetch-transcript-apify.js\" \"<youtube-url>\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "content-cascade/SKILL.md",
+        "line": 62,
+        "excerpt": "node \"${CLAUDE_PLUGIN_ROOT}/skills/content-cascade/scripts/fetch-transcript.js\" \"<youtube-url>\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "content-cascade/SKILL.md",
+        "line": 70,
+        "excerpt": "yt-dlp --write-sub --sub-lang en-orig --skip-download --sub-format json3 -o \"$TEMP/yt-transcript\" \"<youtube-url>\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "content-cascade/SKILL.md",
+        "line": 75,
+        "excerpt": "yt-dlp --write-auto-sub --sub-lang en --skip-download --sub-format json3 -o \"$TEMP/yt-transcript\" \"<youtube-url>\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "content-cascade/SKILL.md",
+        "line": 80,
+        "excerpt": "node -e \"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "content-cascade/SKILL.md",
+        "line": 105,
+        "excerpt": "yt-dlp --get-title \"<youtube-url>\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "content-cascade/SKILL.md",
+        "line": 158,
+        "excerpt": "curl -s \"YOUR_SUPABASE_URL/rest/v1/posts?youtube_video_id=eq.VIDEO_ID_HERE&select=id\" \\",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "shell",
+        "file": "content-cascade/SKILL.md",
+        "line": 158,
+        "excerpt": "curl -s \"YOUR_SUPABASE_URL/rest/v1/posts?youtube_video_id=eq.VIDEO_ID_HERE&select=id\" \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "content-cascade/SKILL.md",
+        "line": 170,
+        "excerpt": "curl -s \"YOUR_SUPABASE_URL/rest/v1/posts\" \\",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "shell",
+        "file": "content-cascade/SKILL.md",
+        "line": 170,
+        "excerpt": "curl -s \"YOUR_SUPABASE_URL/rest/v1/posts\" \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "content-cascade/SKILL.md",
+        "line": 203,
+        "excerpt": "node \"${CLAUDE_PLUGIN_ROOT}/skills/content-cascade/scripts/post-thread.js\" \"$TEMP/thread.txt\" \"https://youtu.be/VIDEO_ID_HERE\"",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "content-cascade/scripts/fetch-transcript-apify.js",
+        "line": 66,
+        "excerpt": "fetch(url, {",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      }
+    ],
+    "findingTotals": {
+      "shell": 10,
+      "network": 3
+    },
+    "score": 92,
+    "band": "low",
+    "rulesVersion": "1.3.0",
+    "filesScanned": 12,
+    "filesSkipped": 0
+  },
+  "history": [
+    {
+      "commit": "146e978b30bc38c9dc6737a07438a3943056974e",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 92,
+      "rulesVersion": "1.3.0"
+    }
+  ]
+}

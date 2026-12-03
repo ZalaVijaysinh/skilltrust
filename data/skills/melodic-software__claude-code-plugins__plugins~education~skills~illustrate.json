@@ -4,16 +4,16 @@
   "repo": "claude-code-plugins",
   "path": "plugins/education/skills/illustrate",
   "name": "illustrate",
-  "description": "Visual explainer for a concept or codebase topic, one idea per diagram, grounded in the real artifact and written as a markdown record plus an interactive page (markdown only on request). Presets: newcomer (default) and zero-knowledge (ELI5). Options: an STE register, and a video view too when explainer-video is installed. Use when the user says 'ELI5', 'explain like I'm five', 'illustrate this', 'picture explainer', 'show me a diagram of this', 'explain this visually' or 'explainer video'. A prose drop to plainer words is education:explain; restructuring a dense message is adhd:clarify (if installed).",
-  "stars": 32,
+  "description": "Visual picture explainer (grounded diagrams, concept/codebase): markdown record + page (markdown only on request); newcomer (default), zero-knowledge (ELI5), STE, video via explainer-video (if installed). Use when: 'ELI5', 'show me a diagram', 'illustrate this'. Not for prose: /education:explain; restructures: /adhd:clarify (if installed).",
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "4e65d78064ae458b5566761595f511b5db3a18ebf58be4f53410eb093901a443",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "5fc6113c978f751393ba7f676fdddb37c1695928fbad2a6612523b1a5dc8fdfd",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -35,7 +35,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/education/skills/illustrate/scripts/build-explainer.test.sh",
-        "line": 19,
+        "line": 21,
         "excerpt": "import { spawnSync } from \"node:child_process\";",
         "disclosed": true,
         "automatic": false
@@ -43,8 +43,32 @@
       {
         "ruleId": "shell",
         "file": "plugins/education/skills/illustrate/scripts/build-explainer.test.sh",
-        "line": 420,
+        "line": 433,
         "excerpt": "const run = (args, input) => spawnSync(process.execPath, [builderPath, ...args], { input, encoding: \"utf8\" });",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/skills/illustrate/scripts/build-explainer.test.sh",
+        "line": 564,
+        "excerpt": "spawnSync(\"git\", [\"init\", \"-q\", brandRepo], { encoding: \"utf8\" });",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/skills/illustrate/scripts/build-explainer.test.sh",
+        "line": 583,
+        "excerpt": "const brandedOut = spawnSync(process.execPath, [builderPath, \"--record\", `${work}/brand-rec/explainer.md`, \"--page\", brandedPagePath], { input: JSON.stringify(m",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/skills/illustrate/scripts/build-explainer.test.sh",
+        "line": 601,
+        "excerpt": "const optOut = spawnSync(process.execPath, [builderPath, \"--record\", `${work}/brand-rec/opt-explainer.md`, \"--page\", optPagePath, \"--branding-option\", '{\"logo\":",
         "disclosed": true,
         "automatic": false
       },
@@ -89,16 +113,24 @@
         "excerpt": "const out = spawnSync(\"bash\", [join(HERE, \"state-key.sh\"), \"--root\", root ?? process.cwd()], { encoding: \"utf8\" });",
         "disclosed": true,
         "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/lib/view-settings.mjs",
+        "line": 445,
+        "excerpt": "const bytes = execFileSync(\"git\", [\"-C\", root, \"show\", `${sha}:${relPath}`], { stdio: [\"ignore\", \"pipe\", \"ignore\"], maxBuffer: maxBytes + 1024 });",
+        "disclosed": true,
+        "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 7,
+      "shell": 11,
       "network": 2
     },
     "score": 92,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 13,
+    "filesScanned": 16,
     "filesSkipped": 0
   },
   "history": [
@@ -135,6 +167,12 @@
     {
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 92,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 92,
       "rulesVersion": "1.3.0"
     }

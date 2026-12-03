@@ -4,22 +4,22 @@
   "repo": "claude-code-plugins",
   "path": "plugins/guardrails/skills/setup",
   "name": "setup",
-  "description": "Verify the guardrails hooks' runtime prerequisites, per-guard toggle state and git-hook entries for this machine, and register those entries. Use when: 'set up guardrails', 'configure guardrails', 'is guardrails working', 'which guards are on', a guard failed open with a jq notice, after tuning guard toggles, a hook reported a drifted git hook, or 'install the guardrails git hooks' / 'enforce the commit convention for every committer' / 'check secrets and hardcoded paths on every commit'. Actions: check (read-only, default) | check inspect (read-only) | apply (resolve what check found) | apply install-git-hooks [scope=local|shared|user] (register the commit-msg convention, pre-commit and pre-push content entries with the repository's hook manager; user: the commit-msg entry as a git config hook under an includeIf) | apply read-deny (opt-in: print Read() deny rules for .env, with user also ~/.ssh and ~/.aws, and add or remove them in the chosen settings file). Re-runnable.",
-  "stars": 32,
+  "description": "Verify guardrails prerequisites, toggles, and hooks (check [inspect]), or apply fixes, git hooks, read-deny rules, and identity-domains.",
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "71127d0789b64eac053d4ebf2ca7088af10c2c78647d21ff15d3ef3da70968e9",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "24acce78dacd20319cde89d3c09531a2ec590da1ee72c2e0f7739c2a6420836d",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
         "ruleId": "reads-secrets",
         "file": "plugins/guardrails/skills/setup/SKILL.md",
-        "line": 263,
+        "line": 265,
         "excerpt": "interpreter that opens the file itself (`python3 -c \"open('.env')\"`). Pointer:",
         "disclosed": true,
         "automatic": false
@@ -44,15 +44,15 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 104,
-        "excerpt": "| **block-foreground-wait** | PreToolUse · Bash | **Blocks** (exit 2) | A foreground call that waits: an `until` keyword where a command starts, or an unquoted ",
+        "line": 105,
+        "excerpt": "| **block-foreground-wait** | PreToolUse · Bash \\| Monitor; PreSkillShellCommand | **Blocks** (exit 2) | A foreground Bash call or injected skill command that w",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 105,
+        "line": 106,
         "excerpt": "| **block-pr-poller** | PreToolUse · Monitor \\| Bash | **Blocks** (exit 2) | A Monitor command, or a Bash command whose `run_in_background` is true, that loops ",
         "disclosed": true,
         "automatic": false
@@ -60,7 +60,7 @@
       {
         "ruleId": "obfuscated",
         "file": "plugins/guardrails/README.md",
-        "line": 106,
+        "line": 107,
         "excerpt": "| **block-root-delete-target** | PreToolUse · Bash \\| PowerShell | **Blocks** (exit 2); **asks** instead when the session is attended, `GUARDRAILS_SESSION_UNWAT",
         "disclosed": false,
         "automatic": false
@@ -68,7 +68,7 @@
       {
         "ruleId": "writes-outside",
         "file": "plugins/guardrails/README.md",
-        "line": 106,
+        "line": 107,
         "excerpt": "| **block-root-delete-target** | PreToolUse · Bash \\| PowerShell | **Blocks** (exit 2); **asks** instead when the session is attended, `GUARDRAILS_SESSION_UNWAT",
         "disclosed": true,
         "automatic": false
@@ -76,7 +76,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 106,
+        "line": 107,
         "excerpt": "| **block-root-delete-target** | PreToolUse · Bash \\| PowerShell | **Blocks** (exit 2); **asks** instead when the session is attended, `GUARDRAILS_SESSION_UNWAT",
         "disclosed": true,
         "automatic": false
@@ -84,7 +84,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 108,
+        "line": 109,
         "excerpt": "| **block-cross-domain** | PreToolUse · Bash \\| PowerShell | **Blocks** (a `deny` decision on stdout, exit 0); a malformed map is reported to the user once per ",
         "disclosed": true,
         "automatic": false
@@ -92,7 +92,7 @@
       {
         "ruleId": "network",
         "file": "plugins/guardrails/README.md",
-        "line": 109,
+        "line": 110,
         "excerpt": "| **merge-guard** | PreToolUse · Bash \\| PowerShell **and** `mcp__<server>__merge_pull_request` \\| `mcp__<server>__enable_pr_auto_merge` | **Blocks** (exit 2) |",
         "disclosed": false,
         "automatic": false,
@@ -101,7 +101,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 110,
+        "line": 111,
         "excerpt": "| **block-lane-pr-disable-auto** | PreToolUse · Bash | **Blocks** (exit 2) | Turning off auto-merge on a pull request the lanes App named by `block_lane_pr_disa",
         "disclosed": true,
         "automatic": false
@@ -109,7 +109,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 112,
+        "line": 113,
         "excerpt": "| **block-github-post-content** | PreToolUse · Bash \\| PowerShell | **Blocks** (exit 2) | A command that posts a secret or a hardcoded machine-specific path to ",
         "disclosed": true,
         "automatic": false
@@ -117,7 +117,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 359,
+        "line": 360,
         "excerpt": "- **`wsl` / `wsl.exe` is read like `bash -c`** (since **0.38.11**). It runs its",
         "disclosed": true,
         "automatic": false
@@ -125,7 +125,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 361,
+        "line": 362,
         "excerpt": "`sh -c` operand (`block-no-verify`, `block-dangerous-git`,",
         "disclosed": true,
         "automatic": false
@@ -133,7 +133,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 369,
+        "line": 370,
         "excerpt": "double-quoted, so `wsl bash -c 'git reset --hard'` blocks while",
         "disclosed": true,
         "automatic": false
@@ -141,7 +141,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 402,
+        "line": 403,
         "excerpt": "and Node's `child_process` **refuses** a NUL-bearing string outright.",
         "disclosed": true,
         "automatic": false
@@ -149,7 +149,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 678,
+        "line": 679,
         "excerpt": "parsed in-process as a `bash -c` operand is, and an `echo`'s escapes and a `printf`'s output are",
         "disclosed": true,
         "automatic": false
@@ -157,7 +157,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 687,
+        "line": 688,
         "excerpt": "was 19 to 66 ms (median 33) and hyperfine's `bash -c :` floor 128 ms. Fan-out harness, 15 interleaved",
         "disclosed": true,
         "automatic": false
@@ -165,7 +165,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 719,
+        "line": 720,
         "excerpt": "was 24 to 26 ms and hyperfine's `bash -c :` floor 93 ms. Fan-out harness, 15 interleaved rounds of `--runs 7`, S = 20 ms",
         "disclosed": true,
         "automatic": false
@@ -173,7 +173,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 746,
+        "line": 747,
         "excerpt": "`eval`, a `-c` operand or a here-string hands a shell is parsed in-process as a `bash -c` operand is.",
         "disclosed": true,
         "automatic": false
@@ -181,7 +181,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 761,
+        "line": 762,
         "excerpt": "code runs is parsed in-process as a `bash -c` operand is. So a call with no interpreter delete keeps",
         "disclosed": true,
         "automatic": false
@@ -189,7 +189,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 818,
+        "line": 819,
         "excerpt": "alternating blocks; its own `bash -c :` floor is 62 ms, a cold start where the harness times a fork",
         "disclosed": true,
         "automatic": false
@@ -197,7 +197,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 925,
+        "line": 926,
         "excerpt": "`EPOCHREALTIME` beside a `bash -c :` floor (S median 1.0 ms), arm order rotated, five runs",
         "disclosed": true,
         "automatic": false
@@ -205,7 +205,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 975,
+        "line": 976,
         "excerpt": "(`bash -c \"<hooks.json command>\"`, PreToolUse payload on stdin), which counts",
         "disclosed": true,
         "automatic": false
@@ -213,7 +213,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/guardrails/README.md",
-        "line": 979,
+        "line": 980,
         "excerpt": "**880 ms -> 297 ms** (n=5). The three that remain are the harness's `bash -c`,",
         "disclosed": true,
         "automatic": false
@@ -221,7 +221,7 @@
       {
         "ruleId": "network",
         "file": "plugins/guardrails/README.md",
-        "line": 1849,
+        "line": 1850,
         "excerpt": "drive-root `\\tmp`, PowerShell `/tmp`, and the file-path lane still are. `curl -o`/`--output` and",
         "disclosed": false,
         "automatic": false,
@@ -230,7 +230,7 @@
       {
         "ruleId": "network",
         "file": "plugins/guardrails/README.md",
-        "line": 1850,
+        "line": 1851,
         "excerpt": "`wget -O`/`--output-document` destinations are judged the same way as cp/mv.",
         "disclosed": false,
         "automatic": false,
@@ -239,7 +239,7 @@
       {
         "ruleId": "writes-outside",
         "file": "plugins/guardrails/README.md",
-        "line": 1875,
+        "line": 1876,
         "excerpt": "`block_root_delete_target_allowed_roots` (`rm -rf ../../..`, `rm -rf ~/Documents/x`,",
         "disclosed": true,
         "automatic": false
@@ -563,7 +563,7 @@
       {
         "ruleId": "downloads-code",
         "file": "plugins/guardrails/hooks/block-dangerous-git.test.sh",
-        "line": 1438,
+        "line": 1447,
         "excerpt": "run_pwsh \"PS cmp: npx of the compared value (blocked)\" \\",
         "disclosed": false,
         "automatic": true
@@ -690,7 +690,7 @@
       {
         "ruleId": "downloads-code",
         "file": "plugins/guardrails/hooks/block-foreground-wait.test.sh",
-        "line": 54,
+        "line": 55,
         "excerpt": "deny_watch \"--watch with an env prefix\" 'NODE_ENV=test npx jest --watch'",
         "disclosed": false,
         "automatic": true
@@ -898,17 +898,17 @@
       }
     ],
     "findingTotals": {
-      "reads-secrets": 37,
-      "network": 60,
-      "shell": 213,
+      "reads-secrets": 41,
+      "network": 61,
+      "shell": 220,
       "obfuscated": 21,
-      "writes-outside": 105,
+      "writes-outside": 110,
       "downloads-code": 4
     },
     "score": 37,
     "band": "high",
     "rulesVersion": "1.3.0",
-    "filesScanned": 141,
+    "filesScanned": 158,
     "filesSkipped": 0
   },
   "history": [
@@ -945,6 +945,12 @@
     {
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 37,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 37,
       "rulesVersion": "1.3.0"
     }

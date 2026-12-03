@@ -1,0 +1,121 @@
+{
+  "id": "glebis__claude-skills__audiogram",
+  "owner": "glebis",
+  "repo": "claude-skills",
+  "path": "audiogram",
+  "name": "audiogram",
+  "description": "This skill should be used to turn podcast or voice audio into a social-media video (MP4) with a waveform per voice and optional word-by-word captions — vertical 9:16 for Reels / TikTok / Shorts, square 1:1, or 16:9. Works best on podcast-briefing episode folders (one lane per speaker from the per-voice stems, captions timed from the script); any audio file also works as a single lane, with captions from Groq Whisper. Triggers on \"make a video from this podcast\", \"audiogram\", \"waveform video\", \"turn this episode into a Reel / TikTok / Short\", \"add captions to this audio for Instagram\", or \"cut a clip of the episode for social\".",
+  "stars": 418,
+  "category": "media",
+  "commit": "41c8f6566b2577477fdcd54895590273873d2ba5",
+  "contentHash": "d8cb0f657255e1982652acde106dbeb501602639994287e81923ef54792b431e",
+  "repoCreatedAt": "2025-10-25T14:58:50Z",
+  "alsoFoundIn": [],
+  "status": "ok",
+  "incomplete": false,
+  "scannedAt": "2026-12-03T01:11:19.258Z",
+  "scan": {
+    "findings": [
+      {
+        "ruleId": "shell",
+        "file": "audiogram/scripts/audio.py",
+        "line": 9,
+        "excerpt": "raw = subprocess.run([\"ffmpeg\", \"-hide_banner\", \"-nostats\", \"-i\", str(path), \"-ac\", \"1\", \"-ar\", str(sr),",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "audiogram/scripts/audio.py",
+        "line": 15,
+        "excerpt": "return float(subprocess.check_output([\"ffprobe\", \"-v\", \"error\", \"-show_entries\", \"format=duration\",",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "audiogram/scripts/audio.py",
+        "line": 59,
+        "excerpt": "r = subprocess.run([\"python3\", str(pb), \"remix\", str(ep_dir)], capture_output=True, text=True)",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "audiogram/scripts/captions.py",
+        "line": 67,
+        "excerpt": "r = subprocess.run([\"sops\", \"-d\", \"--extract\", f'[\"{name}\"]', str(sops)], capture_output=True, text=True, env=env)",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "audiogram/scripts/captions.py",
+        "line": 83,
+        "excerpt": "r = requests.post(\"https://api.groq.com/openai/v1/audio/transcriptions\",",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": [
+          "api.groq.com"
+        ]
+      },
+      {
+        "ruleId": "shell",
+        "file": "audiogram/scripts/render.py",
+        "line": 363,
+        "excerpt": "p = subprocess.Popen([\"ffmpeg\", \"-y\", \"-hide_banner\", \"-loglevel\", \"error\", *_x264(scene.W, scene.H, fps),",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "audiogram/scripts/render.py",
+        "line": 365,
+        "excerpt": "\"-profile:v\", \"high\", path], stdin=subprocess.PIPE)",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "audiogram/scripts/render.py",
+        "line": 394,
+        "excerpt": "subprocess.run([\"ffmpeg\", \"-y\", \"-hide_banner\", \"-loglevel\", \"error\", \"-f\", \"concat\", \"-safe\", \"0\",",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "audiogram/tests/test_audiogram.py",
+        "line": 71,
+        "excerpt": "subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-i\", tmp_path / \"stems/A.wav\", tmp_path / \"episode.mp3\"], check=True)",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "audiogram/tests/test_audiogram.py",
+        "line": 106,
+        "excerpt": "d = float(subprocess.check_output([\"ffprobe\", \"-v\", \"error\", \"-show_entries\", \"format=duration\",",
+        "disclosed": false,
+        "automatic": false
+      }
+    ],
+    "findingTotals": {
+      "shell": 9,
+      "network": 1
+    },
+    "score": 92,
+    "band": "low",
+    "rulesVersion": "1.3.0",
+    "filesScanned": 7,
+    "filesSkipped": 0
+  },
+  "history": [
+    {
+      "commit": "41c8f6566b2577477fdcd54895590273873d2ba5",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 92,
+      "rulesVersion": "1.3.0"
+    }
+  ]
+}

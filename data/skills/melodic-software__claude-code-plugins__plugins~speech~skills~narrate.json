@@ -4,16 +4,16 @@
   "repo": "claude-code-plugins",
   "path": "plugins/speech/skills/narrate",
   "name": "narrate",
-  "description": "Text-to-speech: turn a narration script into narration.wav plus words.json with per-word start and end times, so video, captions or a page can sync to the voice. The default kokoro backend runs locally. The optional elevenlabs backend sends the script text to the third-party ElevenLabs API, only after showing the character count against remaining quota and getting the user's go-ahead. Use when: 'narrate this script', 'text to speech', 'read this aloud', 'make a voiceover', 'generate narration audio', 'TTS with word timings', 'I need audio for this explainer', 'narrate with elevenlabs'. Not for transcribing existing audio.",
-  "stars": 32,
+  "description": "Text-to-speech (TTS): turn a narration script into narration.wav audio and words.json word timings. Local kokoro is default; optional elevenlabs sends text to ElevenLabs API only when named, after quota check and user go-ahead. Use when: 'narrate this script', 'read this aloud', 'make a voiceover'. Not for transcribing existing audio.",
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "21fa25a2110055923737798994841167b83b59a9e546cd07e3ac967bd67bb7ca",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "6564336d3a424808e491bc5f342ae7f110f1a7f13fbb49493a27de42566c363c",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -35,7 +35,7 @@
       {
         "ruleId": "paid-api",
         "file": "plugins/speech/skills/narrate/SKILL.md",
-        "line": 92,
+        "line": 104,
         "excerpt": "Third-party egress: the script text goes to `api.elevenlabs.io`, and ElevenLabs bills the call",
         "disclosed": true,
         "automatic": false
@@ -43,18 +43,54 @@
       {
         "ruleId": "shell",
         "file": "plugins/speech/skills/narrate/SKILL.md",
-        "line": 104,
+        "line": 116,
         "excerpt": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/elevenlabs.py\" --data-dir \"${CLAUDE_PLUGIN_DATA}\" \\",
         "disclosed": false,
         "automatic": false
       },
       {
+        "ruleId": "network",
+        "file": "plugins/speech/scripts/check.py",
+        "line": 25,
+        "excerpt": "import urllib.request",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
         "ruleId": "shell",
         "file": "plugins/speech/scripts/check.py",
-        "line": 49,
-        "excerpt": "r = subprocess.run([found, *v['args']], capture_output=True, text=True)",
+        "line": 65,
+        "excerpt": "r = subprocess.run([found, *v[\"args\"]], capture_output=True, text=True)",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/speech/scripts/check.py",
+        "line": 114,
+        "excerpt": "def openai_model_row(model, key, fetch=urllib.request.urlopen, today=None):",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/speech/scripts/check.py",
+        "line": 122,
+        "excerpt": "req = urllib.request.Request(",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/speech/scripts/check.py",
+        "line": 127,
+        "excerpt": "with fetch(req, timeout=20) as r:",
+        "disclosed": false,
+        "automatic": false,
+        "hosts": []
       },
       {
         "ruleId": "paid-api",
@@ -67,7 +103,7 @@
       {
         "ruleId": "network",
         "file": "plugins/speech/scripts/elevenlabs.py",
-        "line": 44,
+        "line": 45,
         "excerpt": "import urllib.request",
         "disclosed": false,
         "automatic": false,
@@ -76,26 +112,24 @@
       {
         "ruleId": "paid-api",
         "file": "plugins/speech/scripts/elevenlabs.py",
-        "line": 50,
-        "excerpt": "HOST = 'api.elevenlabs.io'",
+        "line": 51,
+        "excerpt": "HOST = \"api.elevenlabs.io\"",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "network",
         "file": "plugins/speech/scripts/elevenlabs.py",
-        "line": 176,
-        "excerpt": "req = urllib.request.Request(f'https://{HOST}{path}', data=data, method=method, headers={",
+        "line": 224,
+        "excerpt": "req = urllib.request.Request(",
         "disclosed": false,
         "automatic": false,
-        "hosts": [
-          "{host}{path}"
-        ]
+        "hosts": []
       },
       {
         "ruleId": "network",
         "file": "plugins/speech/scripts/elevenlabs.py",
-        "line": 179,
+        "line": 235,
         "excerpt": "with urllib.request.urlopen(req, timeout=left) as r:",
         "disclosed": false,
         "automatic": false,
@@ -104,76 +138,71 @@
       {
         "ruleId": "shell",
         "file": "plugins/speech/scripts/elevenlabs.py",
-        "line": 402,
-        "excerpt": "r = subprocess.run(cmd, env={**os.environ, CHILD_VAR: '1'}, stderr=subprocess.PIPE, text=True)",
+        "line": 538,
+        "excerpt": "r = subprocess.run(",
         "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "network",
-        "file": "plugins/speech/scripts/narrate.py",
-        "line": 53,
-        "excerpt": "import urllib.request",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": []
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/speech/scripts/narrate.py",
-        "line": 87,
-        "excerpt": "r = subprocess.run([exe, '-q', '--ipa', '-v', lang], input=word, capture_output=True, text=True,",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "paid-api",
-        "file": "plugins/speech/scripts/narrate.py",
-        "line": 233,
-        "excerpt": "OPENAI_HOST, OPENAI_MODEL, OPENAI_VOICE = 'api.openai.com', 'gpt-4o-mini-tts', 'marin'",
-        "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
-        "file": "plugins/speech/scripts/narrate.py",
-        "line": 310,
-        "excerpt": "p = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,",
+        "file": "plugins/speech/scripts/elevenlabs.py",
+        "line": 539,
+        "excerpt": "cmd, env={**os.environ, CHILD_VAR: \"1\"}, stderr=subprocess.PIPE, text=True",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/speech/scripts/narrate.py",
-        "line": 316,
+        "line": 102,
+        "excerpt": "r = subprocess.run(",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/speech/scripts/narrate.py",
+        "line": 380,
+        "excerpt": "p = subprocess.Popen(",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/speech/scripts/narrate.py",
+        "line": 382,
+        "excerpt": "stdin=subprocess.DEVNULL,",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/speech/scripts/narrate.py",
+        "line": 383,
+        "excerpt": "stdout=subprocess.DEVNULL,",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/speech/scripts/narrate.py",
+        "line": 384,
+        "excerpt": "stderr=subprocess.PIPE,",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/speech/scripts/narrate.py",
+        "line": 391,
         "excerpt": "except subprocess.TimeoutExpired:",
         "disclosed": false,
         "automatic": false
       },
       {
-        "ruleId": "network",
-        "file": "plugins/speech/scripts/narrate.py",
-        "line": 415,
-        "excerpt": "req = urllib.request.Request(f'https://{OPENAI_HOST}/v1/audio/speech', data=body.encode('utf-8'),",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": [
-          "{openai_host}"
-        ]
-      },
-      {
-        "ruleId": "network",
-        "file": "plugins/speech/scripts/narrate.py",
-        "line": 419,
-        "excerpt": "with urllib.request.urlopen(req, timeout=timeout) as r:",
-        "disclosed": false,
-        "automatic": false,
-        "hosts": []
-      },
-      {
         "ruleId": "paid-api",
         "file": "plugins/speech/scripts/narrate.py",
-        "line": 440,
+        "line": 563,
         "excerpt": "import elevenlabs",
         "disclosed": true,
         "automatic": false
@@ -181,7 +210,7 @@
       {
         "ruleId": "network",
         "file": "plugins/speech/scripts/narrate.py",
-        "line": 440,
+        "line": 563,
         "excerpt": "import elevenlabs",
         "disclosed": false,
         "automatic": false,
@@ -192,7 +221,7 @@
       {
         "ruleId": "paid-api",
         "file": "plugins/speech/scripts/narrate.py",
-        "line": 449,
+        "line": 587,
         "excerpt": "import elevenlabs",
         "disclosed": true,
         "automatic": false
@@ -200,7 +229,7 @@
       {
         "ruleId": "network",
         "file": "plugins/speech/scripts/narrate.py",
-        "line": 449,
+        "line": 587,
         "excerpt": "import elevenlabs",
         "disclosed": false,
         "automatic": false,
@@ -211,7 +240,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/speech/scripts/narrate.py",
-        "line": 659,
+        "line": 985,
         "excerpt": "except (ValueError, OSError, subprocess.CalledProcessError) as e:",
         "disclosed": false,
         "automatic": false
@@ -219,15 +248,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/speech/scripts/pydeps.py",
-        "line": 134,
-        "excerpt": "r = subprocess.run([sys.executable, '-S', '-P', '-c', 'import ' + ', '.join(probe)],",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/speech/scripts/pydeps.py",
-        "line": 173,
+        "line": 149,
         "excerpt": "r = subprocess.run(",
         "disclosed": false,
         "automatic": false
@@ -235,7 +256,15 @@
       {
         "ruleId": "shell",
         "file": "plugins/speech/scripts/pydeps.py",
-        "line": 179,
+        "line": 198,
+        "excerpt": "r = subprocess.run(",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/speech/scripts/pydeps.py",
+        "line": 223,
         "excerpt": "except subprocess.TimeoutExpired:",
         "disclosed": false,
         "automatic": false
@@ -243,78 +272,62 @@
       {
         "ruleId": "downloads-code",
         "file": "plugins/speech/scripts/pydeps.py",
-        "line": 180,
-        "excerpt": "raise Broken(f'pip install did not finish in {PIP_TIMEOUT_S} s')",
+        "line": 224,
+        "excerpt": "raise Broken(f\"pip install did not finish in {PIP_TIMEOUT_S} s\")",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "downloads-code",
         "file": "plugins/speech/scripts/pydeps.py",
-        "line": 187,
-        "excerpt": "raise Broken(f'pip install --require-hashes failed: {tail}{hint}')",
+        "line": 234,
+        "excerpt": "raise Broken(f\"pip install --require-hashes failed: {tail}{hint}\")",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/speech/scripts/pydeps.py",
-        "line": 246,
-        "excerpt": "code = subprocess.run([sys.executable, '-S', *script_args], env=_env(target)).returncode",
+        "line": 299,
+        "excerpt": "code = subprocess.run(",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/speech/scripts/pydeps.py",
-        "line": 281,
-        "excerpt": "return subprocess.run([path, '-I', '-c', probe], env=_foreign_env(), capture_output=True).returncode == 0",
+        "line": 360,
+        "excerpt": "subprocess.run(",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/speech/scripts/pydeps.py",
-        "line": 294,
-        "excerpt": "r = subprocess.run([launcher, '-0p'], env=_foreign_env(), capture_output=True, text=True, errors='replace')",
+        "line": 377,
+        "excerpt": "r = subprocess.run(",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/speech/scripts/pydeps.py",
-        "line": 318,
-        "excerpt": "return subprocess.run([chosen, str(Path(__file__).resolve()), *argv],",
+        "line": 413,
+        "excerpt": "return subprocess.run(",
         "disclosed": false,
         "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/speech/hooks/exec-bash.mjs",
-        "line": 4,
-        "excerpt": "import { spawn, spawnSync } from \"node:child_process\";",
-        "disclosed": false,
-        "automatic": true
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/speech/hooks/hooks.json",
-        "line": 9,
-        "excerpt": "\"command\": \"sh \\\"${CLAUDE_PLUGIN_ROOT}/lib/node-or-skip.sh\\\" \\\"${CLAUDE_PLUGIN_ROOT}/hooks/exec-bash.mjs\\\" \\\"${CLAUDE_PLUGIN_ROOT}/hooks/install-python-deps.sh\\",
-        "disclosed": false,
-        "automatic": true
       }
     ],
     "findingTotals": {
-      "shell": 18,
-      "paid-api": 6,
-      "network": 8,
+      "shell": 22,
+      "paid-api": 5,
+      "network": 9,
       "downloads-code": 2
     },
     "score": 70,
     "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 16,
+    "filesScanned": 17,
     "filesSkipped": 0
   },
   "history": [
@@ -351,6 +364,12 @@
     {
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 70,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 70,
       "rulesVersion": "1.3.0"
     }

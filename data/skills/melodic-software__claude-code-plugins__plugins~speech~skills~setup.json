@@ -4,30 +4,38 @@
   "repo": "claude-code-plugins",
   "path": "plugins/speech/skills/setup",
   "name": "setup",
-  "description": "Set up the speech plugin's text-to-speech prerequisites: check reports Python, espeak-ng, the hook-installed Python packages and the Kokoro model files; apply install-model downloads the pinned Kokoro-82M model, tokenizer and English voices (about 340 MB) into the plugin data directory, or the model_dir option's folder. Use when: 'set up speech', 'set up text to speech', 'download the kokoro model', 'is narrate ready', or /speech:narrate stopped with exit 2. Never installs espeak-ng.",
-  "stars": 32,
+  "description": "Check speech TTS prerequisites (Python, espeak-ng, packages, Kokoro) or run apply install-model to fetch Kokoro-82M assets; never installs espeak-ng.",
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "944d2baca466101e3f60fac6c4757551fbd89560eda79c50bf9938ade418d0b7",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "fe809c381a337f8c57c5987b66d7882c17cbe82a010abd478e3a7c2b0f4365bb",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": "plugins/speech/skills/setup/SKILL.md",
-        "line": 29,
+        "line": 32,
         "excerpt": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/check.py\" --data-dir \"${CLAUDE_PLUGIN_DATA}\" \\",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "paid-api",
+        "file": "plugins/speech/skills/setup/SKILL.md",
+        "line": 43,
+        "excerpt": "OpenAI (`GET api.openai.com/v1/models/<openai_model>`) whether the configured model is still served:",
         "disclosed": false,
         "automatic": false
       },
       {
         "ruleId": "shell",
         "file": "plugins/speech/skills/setup/SKILL.md",
-        "line": 49,
+        "line": 55,
         "excerpt": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/assets.py\" fetch --data-dir \"${CLAUDE_PLUGIN_DATA}\" \\",
         "disclosed": false,
         "automatic": false
@@ -35,7 +43,7 @@
       {
         "ruleId": "network",
         "file": "plugins/speech/scripts/assets.py",
-        "line": 21,
+        "line": 22,
         "excerpt": "import urllib.request",
         "disclosed": true,
         "automatic": false,
@@ -44,7 +52,7 @@
       {
         "ruleId": "network",
         "file": "plugins/speech/scripts/assets.py",
-        "line": 60,
+        "line": 64,
         "excerpt": "def fetch(data, m=None, log=sys.stderr, model_dir=None):",
         "disclosed": true,
         "automatic": false,
@@ -53,8 +61,8 @@
       {
         "ruleId": "network",
         "file": "plugins/speech/scripts/assets.py",
-        "line": 76,
-        "excerpt": "with urllib.request.urlopen(url, timeout=60) as response, open(partial, 'wb') as out:",
+        "line": 83,
+        "excerpt": "urllib.request.urlopen(url, timeout=60) as response,",
         "disclosed": true,
         "automatic": false,
         "hosts": []
@@ -62,8 +70,17 @@
       {
         "ruleId": "network",
         "file": "plugins/speech/scripts/assets.py",
-        "line": 102,
+        "line": 113,
         "excerpt": "fetch(data, model_dir=a.model_dir)",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/speech/scripts/check.py",
+        "line": 25,
+        "excerpt": "import urllib.request",
         "disclosed": true,
         "automatic": false,
         "hosts": []
@@ -71,10 +88,37 @@
       {
         "ruleId": "shell",
         "file": "plugins/speech/scripts/check.py",
-        "line": 49,
-        "excerpt": "r = subprocess.run([found, *v['args']], capture_output=True, text=True)",
+        "line": 65,
+        "excerpt": "r = subprocess.run([found, *v[\"args\"]], capture_output=True, text=True)",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/speech/scripts/check.py",
+        "line": 114,
+        "excerpt": "def openai_model_row(model, key, fetch=urllib.request.urlopen, today=None):",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/speech/scripts/check.py",
+        "line": 122,
+        "excerpt": "req = urllib.request.Request(",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      },
+      {
+        "ruleId": "network",
+        "file": "plugins/speech/scripts/check.py",
+        "line": 127,
+        "excerpt": "with fetch(req, timeout=20) as r:",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
       },
       {
         "ruleId": "shell",
@@ -95,12 +139,13 @@
     ],
     "findingTotals": {
       "shell": 5,
-      "network": 4
+      "paid-api": 1,
+      "network": 8
     },
-    "score": 92,
+    "score": 82,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 12,
+    "filesScanned": 13,
     "filesSkipped": 0
   },
   "history": [
@@ -138,6 +183,12 @@
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 92,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 82,
       "rulesVersion": "1.3.0"
     }
   ]

@@ -4,22 +4,22 @@
   "repo": "claude-code-plugins",
   "path": "plugins/formal-verification/skills/setup",
   "name": "setup",
-  "description": "Set up the formal-verification toolchain: check reports the script runtime, Java, the TLC jar and the renderer; apply install-model-checker or install-renderer downloads the pinned file into the plugin data directory, kept only on a checksum match. Use when: 'set up formal verification', 'install TLC', or /formal-verification:chart reported blocked: toolchain missing. Never installs Java.",
-  "stars": 32,
+  "description": "Check runtime, Java, TLC, and renderer (check), or apply install-model-checker|install-renderer (checksum-verified); never installs Java.",
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "6432ee7e792d3985cc49e1b07db606aa0ec2dfc837c3f0c8c0ae4f62badf6a03",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "25b0e12da47e0a5fb3d8c349b66483f799b1b25f79c11fc5cd060502efd3233d",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": true,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "incomplete": false,
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
         "ruleId": "shell",
         "file": "plugins/formal-verification/skills/setup/SKILL.md",
-        "line": 39,
+        "line": 41,
         "excerpt": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/toolchain.mjs\" check --data-dir \"${CLAUDE_PLUGIN_DATA}\" --project-dir \"$PWD\" --jar '${user_config.model_checker_jar}' --java",
         "disclosed": false,
         "automatic": false
@@ -27,7 +27,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/formal-verification/skills/setup/SKILL.md",
-        "line": 50,
+        "line": 52,
         "excerpt": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/settings.mjs\" --project-dir \"$PWD\"",
         "disclosed": false,
         "automatic": false
@@ -35,7 +35,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/formal-verification/skills/setup/SKILL.md",
-        "line": 64,
+        "line": 66,
         "excerpt": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/toolchain.mjs\" install model-checker --data-dir \"${CLAUDE_PLUGIN_DATA}\" --project-dir \"$PWD\"",
         "disclosed": false,
         "automatic": false
@@ -43,7 +43,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/formal-verification/skills/setup/SKILL.md",
-        "line": 76,
+        "line": 78,
         "excerpt": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/toolchain.mjs\" install renderer --data-dir \"${CLAUDE_PLUGIN_DATA}\" --project-dir \"$PWD\"",
         "disclosed": false,
         "automatic": false
@@ -79,16 +79,48 @@
         "excerpt": "const r = spawnSync(process.execPath, [installer, \"verify\", \"--quiet\", \"--repo\", repo, \"--plugin-root\", root], {",
         "disclosed": false,
         "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/formal-verification/scripts/toolchain.mjs",
+        "line": 2,
+        "excerpt": "import { spawnSync } from \"node:child_process\";",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/formal-verification/scripts/toolchain.mjs",
+        "line": 75,
+        "excerpt": "const r = spawnSync(fromCaller(java), [\"-version\"], { encoding: \"utf8\", cwd: here });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/formal-verification/scripts/toolchain.mjs",
+        "line": 85,
+        "excerpt": "const r = spawnSync(fromCaller(runtime), [\"--version\"], { encoding: \"utf8\", cwd: here });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/formal-verification/scripts/toolchain.mjs",
+        "line": 189,
+        "excerpt": "const x = spawnSync(\"tar\", [\"-xzf\", tarball, \"-C\", target, \"--strip-components=1\", \"--no-same-owner\"], { encoding: \"utf8\", cwd: here });",
+        "disclosed": false,
+        "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 8
+      "shell": 12
     },
     "score": 95,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 9,
-    "filesSkipped": 1
+    "filesScanned": 10,
+    "filesSkipped": 0
   },
   "history": [
     {
@@ -106,6 +138,12 @@
     {
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 95,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 95,
       "rulesVersion": "1.3.0"
     }

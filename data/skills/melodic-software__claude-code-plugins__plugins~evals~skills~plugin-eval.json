@@ -4,16 +4,16 @@
   "repo": "claude-code-plugins",
   "path": "plugins/evals/skills/plugin-eval",
   "name": "plugin-eval",
-  "description": "Run and read `claude plugin eval`: preflight, no-spend validation, cost estimate, the run, its validity verdict and the with-versus-without delta. Use when: a pasted validity verdict or noise-report line with a question about reporting or posting its number, 'run my plugin evals', 'evaluate this plugin', 'eval my skill', 'does my skill actually fire', 'did my change make the skill better', 'is this gain real', comparing runs or arm scores, aggregate-result.json, an eval CI gate, headless `claude -p` launches, missing socat or bubblewrap, `--allow-tools` order, worktree refusals, eval cost, measuring CLAUDE.md or rules. Load it before answering any of these. Not criteria design (/evals:design) or skill-creator JSON evals.",
-  "stars": 32,
+  "description": "Run/read claude plugin eval: preflight, cost, validity verdict, noise-report, arm delta, aggregate-result.json, CI gate, headless claude -p, socat/bubblewrap, --allow-tools, worktree refusal, CLAUDE.md/rules. Load before answering: 'run my plugin evals', 'eval my skill', 'is this gain real'. Not for design: /evals:design; or skill-creator JSON.",
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "b6cf0f72eec478e18d327463dcd3595a3c9bbf71386f6760d44706e7d4ac63de",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "76b5e54f80d1c3277d7fed5a7c1d38de461361d6d1880f0cd93009bb9cdd5a36",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": true,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -58,17 +58,17 @@
       },
       {
         "ruleId": "shell",
-        "file": "plugins/evals/skills/plugin-eval/SKILL.md",
-        "line": 404,
-        "excerpt": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/plugin-eval/scripts/calibrate-judge.py\" build --suite <eval-dir> --out <empty dir outside the repo>",
+        "file": "plugins/evals/skills/plugin-eval/reference/sandboxes.md",
+        "line": 175,
+        "excerpt": "e=$(realpath \"$HOME/.ev\"); for d in '<run-root>'; do d=${d%/}; r=$(realpath \"$d\"); if [ -L \"$d\" ] || [ ! -d \"$d\" ] || [ \"$(dirname \"$r\")\" != \"$e\" ]; then echo \"",
         "disclosed": true,
         "automatic": false
       },
       {
         "ruleId": "shell",
-        "file": "plugins/evals/skills/plugin-eval/reference/sandboxes.md",
-        "line": 162,
-        "excerpt": "e=$(realpath \"$HOME/.ev\"); for d in '<run-root>'; do d=${d%/}; r=$(realpath \"$d\"); if [ -L \"$d\" ] || [ ! -d \"$d\" ] || [ \"$(dirname \"$r\")\" != \"$e\" ]; then echo \"",
+        "file": "plugins/evals/skills/plugin-eval/reference/select.md",
+        "line": 41,
+        "excerpt": "runs a string (`eval`, `bash -c`, `trap`, `alias`) or sources a stream (`/dev/stdin`, `<(...)`, a here-string) gets no single-quote",
         "disclosed": true,
         "automatic": false
       },
@@ -83,7 +83,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/evals/skills/plugin-eval/scripts/convert-evals-json.py",
-        "line": 435,
+        "line": 448,
         "excerpt": "{\"answer\": bash(\"bash -c '%s'\" % command), \"why\": \"run through bash -c\"},",
         "disclosed": true,
         "automatic": false
@@ -91,23 +91,15 @@
       {
         "ruleId": "shell",
         "file": "plugins/evals/skills/plugin-eval/scripts/docker-links.py",
-        "line": 62,
+        "line": 66,
         "excerpt": "os.execvp(sys.argv[2], sys.argv[2:])",
         "disclosed": true,
         "automatic": false
       },
       {
-        "ruleId": "writes-outside",
-        "file": "plugins/evals/skills/plugin-eval/scripts/docker-links.py",
-        "line": 83,
-        "excerpt": "with open(Path.home() / \".docker-link-swap.lock\", \"a\", encoding=\"utf-8\") as lock:",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
         "ruleId": "shell",
         "file": "plugins/evals/skills/plugin-eval/scripts/docker-links.py",
-        "line": 293,
+        "line": 366,
         "excerpt": "children: \"list[subprocess.Popen[bytes]]\" = []",
         "disclosed": true,
         "automatic": false
@@ -115,21 +107,10 @@
       {
         "ruleId": "shell",
         "file": "plugins/evals/skills/plugin-eval/scripts/docker-links.py",
-        "line": 314,
+        "line": 387,
         "excerpt": "subprocess.Popen(",
         "disclosed": true,
         "automatic": false
-      },
-      {
-        "ruleId": "network",
-        "file": "plugins/evals/skills/plugin-eval/scripts/fixtures/run-validity/traces/network-denied.jsonl",
-        "line": 2,
-        "excerpt": "{\"type\":\"assistant\",\"message\":{\"content\":[{\"type\":\"tool_use\",\"id\":\"n1\",\"name\":\"Bash\",\"input\":{\"command\":\"curl -sS -o /dev/null -w '%{http_code} exit=%{exitcode}",
-        "disclosed": true,
-        "automatic": false,
-        "hosts": [
-          "xtomd.com"
-        ]
       },
       {
         "ruleId": "shell",
@@ -154,34 +135,17 @@
         "excerpt": "proc = subprocess.run(",
         "disclosed": true,
         "automatic": false
-      },
-      {
-        "ruleId": "writes-outside",
-        "file": "plugins/evals/skills/plugin-eval/scripts/test_select_cases.py",
-        "line": 158,
-        "excerpt": "path.write_text(\"#!/usr/bin/env bash\\necho updated\\n\", encoding=\"utf-8\")",
-        "disclosed": false,
-        "automatic": false
-      },
-      {
-        "ruleId": "shell",
-        "file": "plugins/evals/skills/plugin-eval/scripts/test_select_cases.py",
-        "line": 467,
-        "excerpt": "res = subprocess.run(",
-        "disclosed": true,
-        "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 15,
-      "writes-outside": 3,
-      "network": 1
+      "shell": 14,
+      "writes-outside": 1
     },
-    "score": 84,
+    "score": 87,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 41,
-    "filesSkipped": 22
+    "filesScanned": 21,
+    "filesSkipped": 47
   },
   "history": [
     {
@@ -218,6 +182,12 @@
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 84,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 87,
       "rulesVersion": "1.3.0"
     }
   ]

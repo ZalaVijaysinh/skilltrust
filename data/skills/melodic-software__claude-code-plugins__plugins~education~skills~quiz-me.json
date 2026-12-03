@@ -4,16 +4,16 @@
   "repo": "claude-code-plugins",
   "path": "plugins/education/skills/quiz-me",
   "name": "quiz-me",
-  "description": "Post-work comprehension check: a self-contained HTML report of a completed change (context, intuition, decisions) with a quiz at the bottom that tests the human, not the artifact; also recalls prior quizzed work. Non-gating by default; the quiz_policy userConfig tunes offer cadence. Use when the user says 'quiz me', 'quiz me on this change', 'do I understand this change', 'comprehension check', 'a quiz at the bottom that I must pass', 'I want to make sure I understand everything that happened' or 'what did we do on TICKET'. Verifying the artifact is verification:confirm (if installed); coaching a subject is education:teach; a one-shot explainer is education:explain.",
-  "stars": 32,
+  "description": "Post-work HTML report (context, decisions) + human quiz to check you understand a completed change; recalls prior work; non-gating (quiz_policy). Use when: 'quiz me on this change', 'comprehension check', 'what did we do on TICKET'. Not for artifacts: /verification:confirm (if installed), coaching: /education:teach, prose: /education:explain.",
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "c767bf288987b46428b3e5f365df23c609b0ac7567d9ec0f338e58c33e26cbd3",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "4fc9f8c686e0f17998eb03fb74656aa41eb5f3d12dc4bf8b32e13d57f29a726e",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -35,7 +35,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/education/skills/quiz-me/scripts/build-report.test.sh",
-        "line": 19,
+        "line": 21,
         "excerpt": "import { spawnSync } from \"node:child_process\";",
         "disclosed": false,
         "automatic": false
@@ -43,7 +43,39 @@
       {
         "ruleId": "shell",
         "file": "plugins/education/skills/quiz-me/scripts/build-report.test.sh",
-        "line": 119,
+        "line": 127,
+        "excerpt": "spawnSync(\"git\", [\"init\", \"-q\", brandRepo], { encoding: \"utf8\" });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/skills/quiz-me/scripts/build-report.test.sh",
+        "line": 144,
+        "excerpt": "const brandedCli = spawnSync(process.execPath, [builderPath], { input: JSON.stringify(model), encoding: \"utf8\", env: brandEnv });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/skills/quiz-me/scripts/build-report.test.sh",
+        "line": 159,
+        "excerpt": "const optCli = spawnSync(process.execPath, [builderPath, \"--branding-option\", '{\"logo\":{\"label\":\"CLI Quiz\",\"svg\":\"<svg viewBox=\\\\\"0 0 16 16\\\\\" xmlns=\\\\\"http://w",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/skills/quiz-me/scripts/build-report.test.sh",
+        "line": 186,
+        "excerpt": "const cachedCli = spawnSync(process.execPath, [`${cachedPlugin}/skills/quiz-me/scripts/build-report.mjs`], { input: JSON.stringify(model), encoding: \"utf8\", env",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/skills/quiz-me/scripts/build-report.test.sh",
+        "line": 190,
         "excerpt": "const cli = spawnSync(process.execPath, [builderPath], { input: JSON.stringify(model), encoding: \"utf8\" });",
         "disclosed": false,
         "automatic": false
@@ -51,7 +83,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/education/skills/quiz-me/scripts/build-report.test.sh",
-        "line": 121,
+        "line": 192,
         "excerpt": "check(\"invalid JSON exits 2\", spawnSync(process.execPath, [builderPath], { input: \"{\", encoding: \"utf8\" }).status === 2);",
         "disclosed": false,
         "automatic": false
@@ -59,7 +91,7 @@
       {
         "ruleId": "shell",
         "file": "plugins/education/skills/quiz-me/scripts/build-report.test.sh",
-        "line": 123,
+        "line": 194,
         "excerpt": "check(\"--check accepts a builder page\", spawnSync(process.execPath, [builderPath, \"--check\", `${work}/page.html`]).status === 0);",
         "disclosed": false,
         "automatic": false
@@ -67,19 +99,51 @@
       {
         "ruleId": "shell",
         "file": "plugins/education/skills/quiz-me/scripts/build-report.test.sh",
-        "line": 125,
+        "line": 196,
         "excerpt": "check(\"--check flags a hand-written page\", spawnSync(process.execPath, [builderPath, \"--check\", `${work}/hand.html`]).status === 1);",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/lib/view-settings.mjs",
+        "line": 4,
+        "excerpt": "import { execFileSync, spawnSync } from \"node:child_process\";",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/lib/view-settings.mjs",
+        "line": 48,
+        "excerpt": "return execFileSync(\"git\", [\"-C\", root, ...args], { encoding: \"utf8\", stdio: [\"ignore\", \"pipe\", \"ignore\"] });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/lib/view-settings.mjs",
+        "line": 122,
+        "excerpt": "const out = spawnSync(\"bash\", [join(HERE, \"state-key.sh\"), \"--root\", root ?? process.cwd()], { encoding: \"utf8\" });",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/education/lib/view-settings.mjs",
+        "line": 445,
+        "excerpt": "const bytes = execFileSync(\"git\", [\"-C\", root, \"show\", `${sha}:${relPath}`], { stdio: [\"ignore\", \"pipe\", \"ignore\"], maxBuffer: maxBytes + 1024 });",
         "disclosed": false,
         "automatic": false
       }
     ],
     "findingTotals": {
-      "shell": 7
+      "shell": 15
     },
     "score": 95,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 7,
+    "filesScanned": 15,
     "filesSkipped": 0
   },
   "history": [
@@ -116,6 +180,12 @@
     {
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
+      "score": 95,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
       "score": 95,
       "rulesVersion": "1.3.0"
     }

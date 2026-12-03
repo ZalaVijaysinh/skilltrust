@@ -4,24 +4,142 @@
   "repo": "dcc-mcp-core",
   "path": "python/dcc_mcp_core/skills/media",
   "name": "media",
-  "description": "",
-  "stars": 76,
+  "description": "Infrastructure skill - DCC-agnostic media probing, transcoding, thumbnails, frame extraction, and image-sequence-to-MP4 conversion through installed FFmpeg. Use when agents need to preflight, inspect, or share media outputs. Not for arbitrary shell or vx execution - use typed media tools only.",
+  "stars": 78,
   "category": "coding",
-  "commit": "09808ba8b7d4bb956bc3dec2ba88f018d48f0dd1",
+  "commit": "23fd89481706a8cfad3488adf3c13516a1453252",
   "contentHash": "8752b3348a8dc05e0e1fb4e3777635c77b228e67cc770ed472042e94aa017999",
   "repoCreatedAt": "2025-03-18T13:06:36Z",
   "alsoFoundIn": [],
   "status": "ok",
-  "incomplete": true,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "incomplete": false,
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
-    "findings": [],
-    "findingTotals": {},
-    "score": 100,
-    "band": "low",
+    "findings": [
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/SKILL.md",
+        "line": 45,
+        "excerpt": "resolved FFmpeg or FFprobe executable without `shell=True`, validates paths",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_media_audio_process.py",
+        "line": 42,
+        "excerpt": "result = subprocess.run(",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_media_audio_process.py",
+        "line": 44,
+        "excerpt": "stdout=subprocess.DEVNULL,",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_media_audio_process.py",
+        "line": 45,
+        "excerpt": "stderr=subprocess.DEVNULL,",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_media_audio_process.py",
+        "line": 55,
+        "excerpt": "except (OSError, subprocess.SubprocessError) as exc:",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_media_audio_process.py",
+        "line": 85,
+        "excerpt": "options = {\"start_new_session\": True} if os.name != \"nt\" else {\"creationflags\": subprocess.CREATE_NEW_PROCESS_GROUP}",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_media_audio_process.py",
+        "line": 87,
+        "excerpt": "process = subprocess.Popen(",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_media_audio_process.py",
+        "line": 88,
+        "excerpt": "command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **options",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_media_common.py",
+        "line": 656,
+        "excerpt": "result = subprocess.run(",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_media_common.py",
+        "line": 671,
+        "excerpt": "except subprocess.TimeoutExpired as exc:",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_vx_bootstrap.py",
+        "line": 41,
+        "excerpt": "result = subprocess.run(",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_vx_bootstrap.py",
+        "line": 55,
+        "excerpt": "except subprocess.TimeoutExpired as exc:",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "downloads-code",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_vx_bootstrap.py",
+        "line": 105,
+        "excerpt": "return [\"bash\", \"-lc\", f\"curl -fsSL {VX_INSTALL_SH_URL} | bash\"]",
+        "disclosed": false,
+        "automatic": false
+      },
+      {
+        "ruleId": "network",
+        "file": "python/dcc_mcp_core/skills/media/scripts/_vx_bootstrap.py",
+        "line": 105,
+        "excerpt": "return [\"bash\", \"-lc\", f\"curl -fsSL {VX_INSTALL_SH_URL} | bash\"]",
+        "disclosed": true,
+        "automatic": false,
+        "hosts": []
+      }
+    ],
+    "findingTotals": {
+      "shell": 12,
+      "downloads-code": 1,
+      "network": 1
+    },
+    "score": 79,
+    "band": "review",
     "rulesVersion": "1.3.0",
-    "filesScanned": 0,
-    "filesSkipped": 16
+    "filesScanned": 16,
+    "filesSkipped": 0
   },
   "history": [
     {
@@ -34,6 +152,12 @@
       "commit": "09808ba8b7d4bb956bc3dec2ba88f018d48f0dd1",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 100,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "23fd89481706a8cfad3488adf3c13516a1453252",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 79,
       "rulesVersion": "1.3.0"
     }
   ]

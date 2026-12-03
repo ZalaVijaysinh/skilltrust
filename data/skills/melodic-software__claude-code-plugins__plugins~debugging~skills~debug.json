@@ -4,16 +4,16 @@
   "repo": "claude-code-plugins",
   "path": "plugins/debugging/skills/debug",
   "name": "debug",
-  "description": "Debug broken behavior via a disciplined six-phase loop: build feedback loop → reproduce → hypothesize → instrument → fix + regression test → cleanup. Use when: the user reports an OBSERVED FAILURE with no pre-existing reproduction, in any of three shapes: wrong or broken behavior ('debug this', 'why is X broken', 'X is throwing'), a performance regression ('this is slow'), or an intermittent or flaky failure, whether seen in the UI, logs, production, or a screenshot. Phase 1 builds the loop; no phase proceeds without a fast, deterministic signal. Action diagnose ('diagnose this', 'just find the cause') stops at the confirmed cause at file:line, changing no code. Skip when: the symptom is already a failing test with no reproduction gap. Cycle it directly. Skip when a captured profile, trace or heap snapshot is in hand and the failure does not reproduce (`/debugging:analyze-profile`). Outputs: reproduction loop, root-cause hypothesis, regression test or documented seam gap, cleaned fix, post-mortem finding.",
-  "stars": 32,
+  "description": "Reproduce and fix (or diagnose at file:line, no edits) an observed failure (wrong/broken/throwing, slowness, flaky/intermittent in UI, logs, production, screenshot). Use when 'debug this', 'why is X broken', 'diagnose this'. Not for failing tests (/testing:fix-failing) or captured profile/trace/snapshot with no repro (/debugging:analyze-profile).",
+  "stars": 34,
   "category": "coding",
-  "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
-  "contentHash": "3f2d394a485294fbe51eb10e72eb66e47519ed7c4297d33e3187e6a161bee337",
+  "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+  "contentHash": "43d9e535d1f06061a786aa59a793ddeaacf4192dd45d482cb48da76f88fee71a",
   "repoCreatedAt": "2026-06-22T18:28:56Z",
   "alsoFoundIn": [],
   "status": "ok",
   "incomplete": false,
-  "scannedAt": "2026-11-26T11:36:54.718Z",
+  "scannedAt": "2026-12-03T01:11:19.258Z",
   "scan": {
     "findings": [
       {
@@ -33,15 +33,48 @@
         "disclosed": true,
         "automatic": false,
         "hosts": []
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/debugging/lib/view-settings.mjs",
+        "line": 4,
+        "excerpt": "import { execFileSync, spawnSync } from \"node:child_process\";",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/debugging/lib/view-settings.mjs",
+        "line": 48,
+        "excerpt": "return execFileSync(\"git\", [\"-C\", root, ...args], { encoding: \"utf8\", stdio: [\"ignore\", \"pipe\", \"ignore\"] });",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/debugging/lib/view-settings.mjs",
+        "line": 122,
+        "excerpt": "const out = spawnSync(\"bash\", [join(HERE, \"state-key.sh\"), \"--root\", root ?? process.cwd()], { encoding: \"utf8\" });",
+        "disclosed": true,
+        "automatic": false
+      },
+      {
+        "ruleId": "shell",
+        "file": "plugins/debugging/lib/view-settings.mjs",
+        "line": 445,
+        "excerpt": "const bytes = execFileSync(\"git\", [\"-C\", root, \"show\", `${sha}:${relPath}`], { stdio: [\"ignore\", \"pipe\", \"ignore\"], maxBuffer: maxBytes + 1024 });",
+        "disclosed": true,
+        "automatic": false
       }
     ],
     "findingTotals": {
-      "network": 2
+      "network": 2,
+      "shell": 4
     },
-    "score": 97,
+    "score": 94,
     "band": "low",
     "rulesVersion": "1.3.0",
-    "filesScanned": 15,
+    "filesScanned": 22,
     "filesSkipped": 0
   },
   "history": [
@@ -79,6 +112,12 @@
       "commit": "0c5e2cc8c7cba7867033a16ac15f5f8f49f1d2c7",
       "scannedAt": "2026-11-26T11:36:54.718Z",
       "score": 97,
+      "rulesVersion": "1.3.0"
+    },
+    {
+      "commit": "86dd52f76599ce2c2a7fdd0e447fcf66650921f7",
+      "scannedAt": "2026-12-03T01:11:19.258Z",
+      "score": 94,
       "rulesVersion": "1.3.0"
     }
   ]
